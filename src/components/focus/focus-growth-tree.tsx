@@ -35,12 +35,13 @@ function Blossom({
       opacity={0.15 + open * 0.75}
       transform={`translate(${x} ${y}) scale(${s.toFixed(3)})`}
     >
-      <ellipse cx="0" cy="-2.8" rx="1.55" ry="2.35" fill="var(--fg-blossom)" opacity={0.88} />
-      <ellipse cx="2.55" cy="-0.85" rx="1.55" ry="2.35" fill="var(--fg-blossom)" opacity={0.82} transform="rotate(72 2.55 -0.85)" />
-      <ellipse cx="1.55" cy="2.35" rx="1.55" ry="2.35" fill="var(--fg-blossom)" opacity={0.8} transform="rotate(144 1.55 2.35)" />
-      <ellipse cx="-1.55" cy="2.35" rx="1.55" ry="2.35" fill="var(--fg-blossom)" opacity={0.8} transform="rotate(216 -1.55 2.35)" />
-      <ellipse cx="-2.55" cy="-0.85" rx="1.55" ry="2.35" fill="var(--fg-blossom)" opacity={0.82} transform="rotate(288 -2.55 -0.85)" />
-      <circle cx="0" cy="0" r="1.55" fill="var(--fg-blossom-heart)" opacity={0.92} />
+      <ellipse cx="0" cy="-2.8" rx="1.55" ry="2.35" fill="var(--fg-blossom)" opacity={0.9} />
+      <ellipse cx="2.55" cy="-0.85" rx="1.55" ry="2.35" fill="var(--fg-blossom)" opacity={0.84} transform="rotate(72 2.55 -0.85)" />
+      <ellipse cx="1.55" cy="2.35" rx="1.55" ry="2.35" fill="var(--fg-blossom)" opacity={0.82} transform="rotate(144 1.55 2.35)" />
+      <ellipse cx="-1.55" cy="2.35" rx="1.55" ry="2.35" fill="var(--fg-blossom)" opacity={0.82} transform="rotate(216 -1.55 2.35)" />
+      <ellipse cx="-2.55" cy="-0.85" rx="1.55" ry="2.35" fill="var(--fg-blossom)" opacity={0.84} transform="rotate(288 -2.55 -0.85)" />
+      <circle cx="0" cy="0" r="1.55" fill="var(--fg-blossom-heart)" opacity={0.94} />
+      <circle cx="-0.35" cy="-0.4" r="0.45" fill="white" opacity={0.35} />
     </g>
   );
 }
@@ -195,7 +196,8 @@ function Leaf({
   breeze?: number;
 }) {
   if (open <= 0.01) return null;
-  const s = 0.22 + open * 0.78;
+  // Slightly smaller silhouette so foliage hugs wood instead of floating blobs.
+  const s = 0.2 + open * 0.68;
   const fold = (1 - open) * 18;
   const fill =
     tone === "lit"
@@ -236,11 +238,23 @@ function Leaf({
                C -8.8 -10 -5 -3.8 0 0 Z"
             fill={fill}
           />
+          {/* Thin rim — keeps leaves readable on busy washes */}
+          <path
+            d="M0 0
+               C 5 -3.8 8.8 -10 8 -17
+               C 7.2 -22.5 3.6 -27.2 0 -28.8
+               C -3.6 -27.2 -7.2 -22.5 -8 -17
+               C -8.8 -10 -5 -3.8 0 0 Z"
+            fill="none"
+            stroke="var(--fg-leaf-shade)"
+            strokeWidth="0.35"
+            opacity={0.22 * open}
+          />
           {/* Slight highlight lobe */}
           <path
             d="M -1.2 -4 C 0.8 -8 2.2 -14 1.6 -20 C 0.4 -18 -0.6 -12 -1.2 -4 Z"
             fill="var(--fg-leaf-lit)"
-            opacity={0.35 * open}
+            opacity={0.42 * open}
           />
           <path
             d="M0 -1.2 C 0.55 -9 0.35 -17.5 0 -26"
@@ -248,7 +262,24 @@ function Leaf({
             strokeWidth="0.55"
             strokeLinecap="round"
             fill="none"
-            opacity={0.4 * open}
+            opacity={0.45 * open}
+          />
+          {/* Side vein forks — a little more botanical structure */}
+          <path
+            d="M0.1 -8 C 2.2 -10.5 3.4 -12.8 4.2 -15.2"
+            stroke="var(--fg-vein)"
+            strokeWidth="0.32"
+            strokeLinecap="round"
+            fill="none"
+            opacity={0.28 * open}
+          />
+          <path
+            d="M-0.1 -12 C -2 -14.2 -3 -16.5 -3.6 -18.5"
+            stroke="var(--fg-vein)"
+            strokeWidth="0.28"
+            strokeLinecap="round"
+            fill="none"
+            opacity={0.22 * open}
           />
         </g>
       </g>
@@ -282,34 +313,34 @@ function LeafTuft({
         x={0}
         y={0}
         rot={side * -8}
-        scale={1.12}
+        scale={0.98}
         open={reveal(open, 0, 0.5)}
         tone="lit"
         breeze={b}
       />
       <Leaf
-        x={side * -8}
-        y={6}
-        rot={side * -42}
-        scale={0.95}
+        x={side * -7}
+        y={5}
+        rot={side * -40}
+        scale={0.84}
         open={reveal(open, 0.1, 0.48)}
         tone="mid"
         breeze={b + 1}
       />
       <Leaf
-        x={side * 8}
-        y={5}
-        rot={side * 38}
-        scale={0.98}
+        x={side * 7}
+        y={4}
+        rot={side * 36}
+        scale={0.86}
         open={reveal(open, 0.18, 0.48)}
         tone="shade"
         breeze={b + 2}
       />
       <Leaf
-        x={side * -3}
-        y={13}
-        rot={side * -20}
-        scale={0.78}
+        x={side * -2.5}
+        y={11}
+        rot={side * -18}
+        scale={0.68}
         open={reveal(open, 0.32, 0.45)}
         tone="mid"
         breeze={b}
@@ -317,19 +348,19 @@ function LeafTuft({
       {dense ? (
         <>
           <Leaf
-            x={side * 4}
-            y={14}
-            rot={side * 26}
-            scale={0.7}
+            x={side * 3.5}
+            y={12}
+            rot={side * 24}
+            scale={0.62}
             open={reveal(open, 0.42, 0.4)}
             tone="lit"
             breeze={b + 1}
           />
           <Leaf
-            x={side * -10}
-            y={-2}
-            rot={side * -55}
-            scale={0.72}
+            x={side * -8}
+            y={-1}
+            rot={side * -52}
+            scale={0.64}
             open={reveal(open, 0.5, 0.4)}
             tone="shade"
             breeze={b + 2}
@@ -389,10 +420,10 @@ function Branch({
   const len = 140;
   const bowDrop = bow * 5.5;
   const bowRot = tipSide * bow * 3.5;
-  // Limb extends first; foliage waits until wood has real length.
-  const limb = Math.min(1, open / 0.55);
-  const foliage = reveal(open, 0.42, 0.55);
-  const tipFoliage = reveal(foliage, 0.55, 0.45);
+  // Limb extends first; foliage follows sooner so mid-growth never looks bare.
+  const limb = Math.min(1, open / 0.5);
+  const foliage = reveal(open, 0.28, 0.52);
+  const tipFoliage = reveal(foliage, 0.35, 0.5);
 
   return (
     <g
@@ -1038,20 +1069,23 @@ export function FocusGrowthTree({
   const mid2 = lerp(baseY, 245, heightT);
   const mid3 = lerp(baseY, 185, heightT);
   const mid4 = lerp(baseY, 138, heightT);
-  const halfBase = lerp(1.4, 9.4, Math.max(seedling * 0.35, wood));
-  const halfMid = lerp(1.0, 6.8, Math.max(seedling * 0.25, wood));
-  const halfUpper = lerp(0.7, 4.4, wood);
-  const halfTop = lerp(0.45, 2.45, wood);
+  const halfBase = lerp(1.6, 10.2, Math.max(seedling * 0.4, wood));
+  const halfMid = lerp(1.15, 7.4, Math.max(seedling * 0.3, wood));
+  const halfUpper = lerp(0.85, 4.8, wood);
+  const halfTop = lerp(0.55, 1.15, wood);
   const left = 140 - halfBase;
   const right = 140 + halfBase * 0.88;
+  // Apical shoot — keeps the rising trunk from reading as a cut pole.
+  const apical = reveal(g, 0.12, 0.22) * (1 - dense * 0.85);
 
   const stemDash = 80;
+  // Pointed tip (no flat cut) — left/right meet at a soft apex.
   const trunkPath = [
     `M${left.toFixed(1)} ${baseY}`,
     `C ${(138.5 - halfMid * 1.1).toFixed(1)} ${mid1.toFixed(1)} ${(137.8 - halfMid).toFixed(1)} ${mid2.toFixed(1)} ${(137.2 - halfUpper).toFixed(1)} ${mid3.toFixed(1)}`,
-    `C ${(136.8 - halfUpper * 0.9).toFixed(1)} ${mid4.toFixed(1)} ${(138.5 - halfTop).toFixed(1)} ${lerp(mid4, trunkTopY, 0.5).toFixed(1)} ${(139.2 - halfTop * 0.65).toFixed(1)} ${trunkTopY.toFixed(1)}`,
-    `L ${(141.2 + halfTop * 0.9).toFixed(1)} ${trunkTopY.toFixed(1)}`,
-    `C ${(142.5 + halfTop).toFixed(1)} ${lerp(mid4, trunkTopY, 0.5).toFixed(1)} ${(143.8 + halfUpper * 0.95).toFixed(1)} ${mid4.toFixed(1)} ${(144.5 + halfUpper).toFixed(1)} ${mid3.toFixed(1)}`,
+    `C ${(136.8 - halfUpper * 0.9).toFixed(1)} ${mid4.toFixed(1)} ${(138.2 - halfTop).toFixed(1)} ${lerp(mid4, trunkTopY, 0.55).toFixed(1)} 139.4 ${(trunkTopY + 1.2).toFixed(1)}`,
+    `Q 140 ${(trunkTopY - 1.8).toFixed(1)} 140.6 ${(trunkTopY + 1.2).toFixed(1)}`,
+    `C ${(141.8 + halfTop).toFixed(1)} ${lerp(mid4, trunkTopY, 0.55).toFixed(1)} ${(143.8 + halfUpper * 0.95).toFixed(1)} ${mid4.toFixed(1)} ${(144.5 + halfUpper).toFixed(1)} ${mid3.toFixed(1)}`,
     `C ${(145.5 + halfMid * 0.95).toFixed(1)} ${mid2.toFixed(1)} ${(146.2 + halfMid * 0.9).toFixed(1)} ${mid1.toFixed(1)} ${right.toFixed(1)} ${baseY}`,
     `Q 140 ${(baseY + 4).toFixed(1)} ${left.toFixed(1)} ${baseY} Z`,
   ].join(" ");
@@ -1388,13 +1422,67 @@ export function FocusGrowthTree({
               </g>
             ) : null}
 
+            {/* Apical shoot — rides the rising tip so mid-growth isn’t a bare pole */}
+            {apical > 0.04 ? (
+              <g
+                opacity={apical}
+                transform={`translate(140 ${trunkTopY.toFixed(1)})`}
+              >
+                <Leaf
+                  x={-5}
+                  y={4}
+                  rot={-38}
+                  scale={0.58}
+                  open={apical}
+                  tone="lit"
+                  breeze={1}
+                />
+                <Leaf
+                  x={5}
+                  y={5}
+                  rot={34}
+                  scale={0.55}
+                  open={reveal(apical, 0.12, 0.5)}
+                  tone="mid"
+                  breeze={2}
+                />
+                <Leaf
+                  x={0}
+                  y={-2}
+                  rot={-6}
+                  scale={0.62}
+                  open={reveal(apical, 0.25, 0.5)}
+                  tone="shade"
+                  breeze={3}
+                />
+                <Leaf
+                  x={-7}
+                  y={12}
+                  rot={-52}
+                  scale={0.42}
+                  open={reveal(apical, 0.4, 0.45)}
+                  tone="mid"
+                  breeze={1}
+                />
+                <Leaf
+                  x={7}
+                  y={13}
+                  rot={48}
+                  scale={0.4}
+                  open={reveal(apical, 0.48, 0.45)}
+                  tone="lit"
+                  breeze={2}
+                />
+              </g>
+            ) : null}
+
             {/* First laterals — raised on the trunk, tip outward/slightly up */}
             <Branch
               ox={145}
               oy={268}
               d="M145 268 C 164 258 188 252 210 250 C 220 250 228 254 234 260"
               open={bFirst}
-              width={2.2}
+              width={3.1}
               bow={bow * 0.4}
               tipX={234}
               tipY={260}
@@ -1403,9 +1491,9 @@ export function FocusGrowthTree({
               breeze={2}
               tier="low"
               midLeaves={[
-                { x: 158, y: 264, rot: 18, scale: 0.55, tone: "lit", at: 0.02 },
-                { x: 180, y: 256, rot: 28, scale: 0.62, tone: "mid", at: 0.2 },
-                { x: 206, y: 252, rot: 38, scale: 0.58, tone: "shade", at: 0.38 },
+                { x: 156, y: 265, rot: 16, scale: 0.48, tone: "lit", at: 0.02 },
+                { x: 178, y: 257, rot: 26, scale: 0.52, tone: "mid", at: 0.18 },
+                { x: 204, y: 252, rot: 36, scale: 0.5, tone: "shade", at: 0.36 },
               ]}
             >
               {/* Flourish secondary — after left twig; sprouts from this limb */}
@@ -1415,7 +1503,7 @@ export function FocusGrowthTree({
                   oy={254}
                   d="M188 254 C 200 246 210 240 218 236"
                   open={flourishTwigR}
-                  width={1.15}
+                  width={1.45}
                   bow={bow * 0.24}
                   tipX={218}
                   tipY={236}
@@ -1424,8 +1512,8 @@ export function FocusGrowthTree({
                   breeze={1}
                   tier="twig"
                   midLeaves={[
-                    { x: 196, y: 250, rot: 18, scale: 0.46, tone: "shade", at: 0.08 },
-                    { x: 208, y: 242, rot: 28, scale: 0.5, tone: "lit", at: 0.4 },
+                    { x: 196, y: 250, rot: 18, scale: 0.4, tone: "shade", at: 0.08 },
+                    { x: 208, y: 242, rot: 28, scale: 0.44, tone: "lit", at: 0.4 },
                   ]}
                 />
               ) : null}
@@ -1435,7 +1523,7 @@ export function FocusGrowthTree({
               oy={258}
               d="M137 258 C 116 248 92 244 70 246 C 58 248 50 254 44 262"
               open={bSecond}
-              width={2.45}
+              width={3.35}
               bow={bow * 0.45}
               tipX={44}
               tipY={262}
@@ -1444,9 +1532,9 @@ export function FocusGrowthTree({
               breeze={1}
               tier="low"
               midLeaves={[
-                { x: 124, y: 254, rot: -18, scale: 0.55, tone: "mid", at: 0.02 },
-                { x: 98, y: 248, rot: -28, scale: 0.65, tone: "shade", at: 0.18 },
-                { x: 72, y: 248, rot: -38, scale: 0.6, tone: "lit", at: 0.36 },
+                { x: 124, y: 254, rot: -16, scale: 0.48, tone: "mid", at: 0.02 },
+                { x: 98, y: 248, rot: -26, scale: 0.54, tone: "shade", at: 0.16 },
+                { x: 72, y: 248, rot: -36, scale: 0.5, tone: "lit", at: 0.34 },
               ]}
             >
               {/* Flourish secondary — grows first; sprouts from this limb */}
@@ -1456,7 +1544,7 @@ export function FocusGrowthTree({
                   oy={248}
                   d="M96 248 C 82 240 70 234 60 230"
                   open={flourishTwigL}
-                  width={1.2}
+                  width={1.5}
                   bow={bow * 0.26}
                   tipX={60}
                   tipY={230}
@@ -1465,8 +1553,8 @@ export function FocusGrowthTree({
                   breeze={2}
                   tier="twig"
                   midLeaves={[
-                    { x: 88, y: 244, rot: -18, scale: 0.46, tone: "lit", at: 0.08 },
-                    { x: 74, y: 236, rot: -30, scale: 0.5, tone: "mid", at: 0.4 },
+                    { x: 88, y: 244, rot: -18, scale: 0.4, tone: "lit", at: 0.08 },
+                    { x: 74, y: 236, rot: -30, scale: 0.44, tone: "mid", at: 0.4 },
                   ]}
                 />
               ) : null}
@@ -1478,7 +1566,7 @@ export function FocusGrowthTree({
               oy={222}
               d="M136 222 C 108 208 78 196 50 192 C 36 190 24 194 16 202"
               open={b3}
-              width={2.85}
+              width={3.55}
               bow={bow * 0.72}
               tipX={16}
               tipY={202}
@@ -1488,10 +1576,10 @@ export function FocusGrowthTree({
               tier="mid"
               denseTip
               midLeaves={[
-                { x: 122, y: 218, rot: -22, scale: 0.58, tone: "lit", at: 0.02 },
-                { x: 100, y: 212, rot: -28, scale: 0.72, tone: "mid", at: 0.16 },
-                { x: 70, y: 200, rot: -50, scale: 0.68, tone: "shade", at: 0.32 },
-                { x: 48, y: 194, rot: -18, scale: 0.6, tone: "mid", at: 0.48 },
+                { x: 122, y: 218, rot: -20, scale: 0.5, tone: "lit", at: 0.02 },
+                { x: 100, y: 212, rot: -26, scale: 0.58, tone: "mid", at: 0.14 },
+                { x: 70, y: 200, rot: -46, scale: 0.54, tone: "shade", at: 0.3 },
+                { x: 48, y: 194, rot: -16, scale: 0.48, tone: "mid", at: 0.46 },
               ]}
             />
             <Branch
@@ -1499,7 +1587,7 @@ export function FocusGrowthTree({
               oy={214}
               d="M148 214 C 176 198 210 194 240 200 C 252 204 262 212 268 222"
               open={b4}
-              width={2.6}
+              width={3.35}
               bow={bow * 0.68}
               tipX={268}
               tipY={222}
@@ -1509,10 +1597,10 @@ export function FocusGrowthTree({
               tier="mid"
               denseTip
               midLeaves={[
-                { x: 160, y: 210, rot: 18, scale: 0.55, tone: "mid", at: 0.02 },
-                { x: 180, y: 204, rot: 24, scale: 0.7, tone: "lit", at: 0.16 },
-                { x: 215, y: 198, rot: 48, scale: 0.65, tone: "shade", at: 0.34 },
-                { x: 245, y: 206, rot: 18, scale: 0.58, tone: "mid", at: 0.5 },
+                { x: 160, y: 210, rot: 16, scale: 0.48, tone: "mid", at: 0.02 },
+                { x: 180, y: 204, rot: 22, scale: 0.56, tone: "lit", at: 0.14 },
+                { x: 215, y: 198, rot: 44, scale: 0.52, tone: "shade", at: 0.32 },
+                { x: 245, y: 206, rot: 16, scale: 0.48, tone: "mid", at: 0.48 },
               ]}
             />
             {/* Twig off b3 — only after that limb is mostly grown */}
@@ -1521,7 +1609,7 @@ export function FocusGrowthTree({
               oy={208}
               d="M86 208 C 72 196 60 184 52 174"
               open={reveal(b3, 0.72, 0.28)}
-              width={1.45}
+              width={1.85}
               bow={bow * 0.55}
               tipX={52}
               tipY={174}
@@ -1530,8 +1618,8 @@ export function FocusGrowthTree({
               breeze={2}
               tier="twig"
               midLeaves={[
-                { x: 78, y: 202, rot: -28, scale: 0.5, tone: "lit", at: 0.05 },
-                { x: 66, y: 190, rot: -40, scale: 0.55, tone: "mid", at: 0.35 },
+                { x: 78, y: 202, rot: -26, scale: 0.42, tone: "lit", at: 0.05 },
+                { x: 66, y: 190, rot: -38, scale: 0.46, tone: "mid", at: 0.35 },
               ]}
             />
 
@@ -1541,7 +1629,7 @@ export function FocusGrowthTree({
               oy={172}
               d="M137 172 C 114 156 92 140 74 126 C 64 118 56 116 48 120"
               open={b5}
-              width={2.35}
+              width={3.05}
               bow={bow * 0.52}
               tipX={48}
               tipY={120}
@@ -1551,9 +1639,9 @@ export function FocusGrowthTree({
               tier="high"
               denseTip
               midLeaves={[
-                { x: 128, y: 168, rot: -16, scale: 0.55, tone: "shade", at: 0.02 },
-                { x: 112, y: 160, rot: -22, scale: 0.68, tone: "mid", at: 0.18 },
-                { x: 88, y: 140, rot: -48, scale: 0.65, tone: "lit", at: 0.4 },
+                { x: 128, y: 168, rot: -14, scale: 0.48, tone: "shade", at: 0.02 },
+                { x: 112, y: 160, rot: -20, scale: 0.56, tone: "mid", at: 0.16 },
+                { x: 88, y: 140, rot: -44, scale: 0.52, tone: "lit", at: 0.38 },
               ]}
             />
             <Branch
@@ -1561,7 +1649,7 @@ export function FocusGrowthTree({
               oy={166}
               d="M147 166 C 172 150 200 140 226 140 C 238 140 248 146 254 154"
               open={b6}
-              width={2.25}
+              width={2.95}
               bow={bow * 0.5}
               tipX={254}
               tipY={154}
@@ -1571,9 +1659,9 @@ export function FocusGrowthTree({
               tier="high"
               denseTip
               midLeaves={[
-                { x: 158, y: 162, rot: 14, scale: 0.52, tone: "lit", at: 0.02 },
-                { x: 175, y: 152, rot: 20, scale: 0.66, tone: "mid", at: 0.18 },
-                { x: 210, y: 142, rot: 42, scale: 0.62, tone: "shade", at: 0.4 },
+                { x: 158, y: 162, rot: 14, scale: 0.48, tone: "lit", at: 0.02 },
+                { x: 175, y: 152, rot: 20, scale: 0.54, tone: "mid", at: 0.18 },
+                { x: 210, y: 142, rot: 40, scale: 0.5, tone: "shade", at: 0.4 },
               ]}
             />
 
@@ -1583,7 +1671,7 @@ export function FocusGrowthTree({
               oy={138}
               d="M139 138 C 124 122 108 108 94 98"
               open={b7}
-              width={1.9}
+              width={2.55}
               bow={bow * 0.42}
               tipX={94}
               tipY={98}
@@ -1593,8 +1681,8 @@ export function FocusGrowthTree({
               tier="high"
               denseTip
               midLeaves={[
-                { x: 132, y: 132, rot: -18, scale: 0.52, tone: "lit", at: 0.05 },
-                { x: 118, y: 122, rot: -30, scale: 0.62, tone: "mid", at: 0.3 },
+                { x: 132, y: 132, rot: -16, scale: 0.46, tone: "lit", at: 0.05 },
+                { x: 118, y: 122, rot: -28, scale: 0.52, tone: "mid", at: 0.3 },
               ]}
             />
             <Branch
@@ -1602,7 +1690,7 @@ export function FocusGrowthTree({
               oy={134}
               d="M145 134 C 164 118 186 108 206 108"
               open={b8}
-              width={1.85}
+              width={2.45}
               bow={bow * 0.4}
               tipX={206}
               tipY={108}
@@ -1612,8 +1700,8 @@ export function FocusGrowthTree({
               tier="high"
               denseTip
               midLeaves={[
-                { x: 154, y: 128, rot: 16, scale: 0.52, tone: "shade", at: 0.05 },
-                { x: 168, y: 118, rot: 28, scale: 0.62, tone: "lit", at: 0.3 },
+                { x: 154, y: 128, rot: 14, scale: 0.46, tone: "shade", at: 0.05 },
+                { x: 168, y: 118, rot: 26, scale: 0.52, tone: "lit", at: 0.3 },
               ]}
             />
 
@@ -1623,7 +1711,7 @@ export function FocusGrowthTree({
               oy={122}
               d="M141 122 C 140 102 139 80 140.5 58 C 141 48 142 40 143 34"
               open={crown}
-              width={2.4}
+              width={3.05}
               bow={bow * 0.22}
               tipX={143}
               tipY={34}
@@ -1633,10 +1721,10 @@ export function FocusGrowthTree({
               tier="crown"
               denseTip
               midLeaves={[
-                { x: 140, y: 112, rot: -20, scale: 0.55, tone: "mid", at: 0.05 },
-                { x: 138, y: 95, rot: -35, scale: 0.68, tone: "lit", at: 0.22 },
-                { x: 146, y: 88, rot: 32, scale: 0.65, tone: "shade", at: 0.36 },
-                { x: 140, y: 68, rot: -12, scale: 0.72, tone: "mid", at: 0.52 },
+                { x: 140, y: 112, rot: -18, scale: 0.48, tone: "mid", at: 0.05 },
+                { x: 138, y: 95, rot: -32, scale: 0.56, tone: "lit", at: 0.22 },
+                { x: 146, y: 88, rot: 28, scale: 0.54, tone: "shade", at: 0.36 },
+                { x: 140, y: 68, rot: -10, scale: 0.58, tone: "mid", at: 0.52 },
               ]}
             />
             <Branch
@@ -1644,7 +1732,7 @@ export function FocusGrowthTree({
               oy={88}
               d="M140 88 C 124 76 110 64 100 54"
               open={reveal(crown, 0.35, 0.4)}
-              width={1.4}
+              width={1.75}
               bow={bow * 0.35}
               tipX={100}
               tipY={54}
@@ -1654,8 +1742,8 @@ export function FocusGrowthTree({
               tier="twig"
               denseTip
               midLeaves={[
-                { x: 132, y: 82, rot: -24, scale: 0.48, tone: "lit", at: 0.08 },
-                { x: 116, y: 68, rot: -36, scale: 0.55, tone: "mid", at: 0.4 },
+                { x: 132, y: 82, rot: -22, scale: 0.42, tone: "lit", at: 0.08 },
+                { x: 116, y: 68, rot: -34, scale: 0.46, tone: "mid", at: 0.4 },
               ]}
             />
             <Branch
@@ -1663,7 +1751,7 @@ export function FocusGrowthTree({
               oy={84}
               d="M144 84 C 162 72 178 62 192 56"
               open={reveal(crown, 0.72, 0.28)}
-              width={1.35}
+              width={1.7}
               bow={bow * 0.32}
               tipX={192}
               tipY={56}
@@ -1673,8 +1761,8 @@ export function FocusGrowthTree({
               tier="twig"
               denseTip
               midLeaves={[
-                { x: 152, y: 78, rot: 20, scale: 0.48, tone: "shade", at: 0.08 },
-                { x: 170, y: 66, rot: 32, scale: 0.55, tone: "lit", at: 0.4 },
+                { x: 152, y: 78, rot: 18, scale: 0.42, tone: "shade", at: 0.08 },
+                { x: 170, y: 66, rot: 30, scale: 0.46, tone: "lit", at: 0.4 },
               ]}
             />
 

@@ -296,22 +296,22 @@ html[data-focus-theater="true"] .focus-continue-bar {
 .focus-growth {
   --fg-growth: 0;
   --fg-advanced: 0;
-  /* Botanical palette — soft greens + earth, gently warmed by scene accent */
-  --fg-bark: color-mix(in oklab, oklch(0.36 0.045 52) 82%, var(--focus-accent) 18%);
-  --fg-bark-lit: color-mix(in oklab, oklch(0.52 0.05 62) 72%, var(--focus-accent) 28%);
-  --fg-leaf: color-mix(in oklab, oklch(0.6 0.12 145) 84%, var(--focus-accent) 16%);
-  --fg-leaf-lit: color-mix(in oklab, oklch(0.73 0.11 140) 86%, white 14%);
-  --fg-leaf-shade: color-mix(in oklab, oklch(0.45 0.1 150) 90%, black 10%);
-  --fg-vein: color-mix(in oklab, var(--fg-bark) 55%, var(--fg-leaf-shade) 45%);
-  --fg-blossom: color-mix(in oklab, oklch(0.78 0.08 25) 70%, var(--focus-accent) 30%);
-  --fg-blossom-heart: color-mix(in oklab, oklch(0.72 0.12 55) 75%, var(--focus-accent) 25%);
-  --fg-fruit: color-mix(in oklab, oklch(0.58 0.14 35) 78%, var(--focus-accent) 22%);
-  --fg-fruit-lit: color-mix(in oklab, oklch(0.7 0.1 45) 70%, white 30%);
-  --fg-soil: color-mix(in oklab, oklch(0.34 0.035 58) 74%, var(--focus-accent) 26%);
-  --fg-soil-lit: color-mix(in oklab, oklch(0.48 0.04 65) 70%, var(--focus-accent) 30%);
-  --fg-soil-deep: color-mix(in oklab, oklch(0.26 0.03 50) 78%, black 22%);
-  --fg-moss: color-mix(in oklab, var(--fg-leaf-shade) 70%, var(--fg-bark) 30%);
-  --fg-moss-lit: color-mix(in oklab, var(--fg-leaf) 55%, var(--fg-leaf-lit) 45%);
+  /* Botanical palette — clearer greens, warmer bark, soft canopy air */
+  --fg-bark: color-mix(in oklab, oklch(0.34 0.052 48) 86%, var(--focus-accent) 14%);
+  --fg-bark-lit: color-mix(in oklab, oklch(0.54 0.055 58) 78%, var(--focus-accent) 22%);
+  --fg-leaf: color-mix(in oklab, oklch(0.58 0.135 142) 88%, var(--focus-accent) 12%);
+  --fg-leaf-lit: color-mix(in oklab, oklch(0.74 0.12 136) 82%, white 18%);
+  --fg-leaf-shade: color-mix(in oklab, oklch(0.42 0.11 152) 92%, black 8%);
+  --fg-vein: color-mix(in oklab, var(--fg-bark) 48%, var(--fg-leaf-shade) 52%);
+  --fg-blossom: color-mix(in oklab, oklch(0.8 0.075 22) 74%, var(--focus-accent) 26%);
+  --fg-blossom-heart: color-mix(in oklab, oklch(0.74 0.11 52) 78%, var(--focus-accent) 22%);
+  --fg-fruit: color-mix(in oklab, oklch(0.56 0.145 32) 82%, var(--focus-accent) 18%);
+  --fg-fruit-lit: color-mix(in oklab, oklch(0.72 0.1 42) 68%, white 32%);
+  --fg-soil: color-mix(in oklab, oklch(0.33 0.038 55) 80%, var(--focus-accent) 20%);
+  --fg-soil-lit: color-mix(in oklab, oklch(0.5 0.042 62) 74%, var(--focus-accent) 26%);
+  --fg-soil-deep: color-mix(in oklab, oklch(0.24 0.028 48) 82%, black 18%);
+  --fg-moss: color-mix(in oklab, var(--fg-leaf-shade) 68%, var(--fg-bark) 32%);
+  --fg-moss-lit: color-mix(in oklab, var(--fg-leaf) 50%, var(--fg-leaf-lit) 50%);
   width: 100%;
   height: min(40vh, 17rem);
   max-height: 100%;
@@ -344,21 +344,21 @@ html[data-focus-theater="true"] .focus-continue-bar {
 }
 
 .dark .focus-growth {
-  --fg-bark: color-mix(in oklab, oklch(0.44 0.045 52) 75%, var(--focus-accent) 25%);
-  --fg-bark-lit: color-mix(in oklab, oklch(0.6 0.05 62) 68%, var(--focus-accent) 32%);
-  --fg-leaf: color-mix(in oklab, oklch(0.66 0.13 145) 80%, var(--focus-accent) 20%);
-  --fg-leaf-lit: color-mix(in oklab, oklch(0.76 0.11 140) 82%, white 18%);
-  --fg-leaf-shade: color-mix(in oklab, oklch(0.5 0.11 150) 88%, black 12%);
-  --fg-vein: color-mix(in oklab, var(--fg-bark-lit) 40%, var(--fg-leaf-shade) 60%);
-  --fg-blossom: color-mix(in oklab, oklch(0.82 0.09 25) 68%, var(--focus-accent) 32%);
-  --fg-blossom-heart: color-mix(in oklab, oklch(0.76 0.13 55) 72%, var(--focus-accent) 28%);
-  --fg-fruit: color-mix(in oklab, oklch(0.64 0.14 35) 76%, var(--focus-accent) 24%);
-  --fg-fruit-lit: color-mix(in oklab, oklch(0.74 0.1 45) 68%, white 32%);
-  --fg-soil: color-mix(in oklab, oklch(0.4 0.035 58) 70%, var(--focus-accent) 30%);
-  --fg-soil-lit: color-mix(in oklab, oklch(0.54 0.04 65) 68%, var(--focus-accent) 32%);
-  --fg-soil-deep: color-mix(in oklab, oklch(0.3 0.03 50) 75%, black 25%);
-  --fg-moss: color-mix(in oklab, var(--fg-leaf-shade) 68%, var(--fg-bark-lit) 32%);
-  --fg-moss-lit: color-mix(in oklab, var(--fg-leaf) 52%, var(--fg-leaf-lit) 48%);
+  --fg-bark: color-mix(in oklab, oklch(0.46 0.05 50) 78%, var(--focus-accent) 22%);
+  --fg-bark-lit: color-mix(in oklab, oklch(0.62 0.055 58) 72%, var(--focus-accent) 28%);
+  --fg-leaf: color-mix(in oklab, oklch(0.68 0.14 142) 84%, var(--focus-accent) 16%);
+  --fg-leaf-lit: color-mix(in oklab, oklch(0.78 0.115 136) 80%, white 20%);
+  --fg-leaf-shade: color-mix(in oklab, oklch(0.48 0.12 152) 90%, black 10%);
+  --fg-vein: color-mix(in oklab, var(--fg-bark-lit) 38%, var(--fg-leaf-shade) 62%);
+  --fg-blossom: color-mix(in oklab, oklch(0.84 0.085 22) 72%, var(--focus-accent) 28%);
+  --fg-blossom-heart: color-mix(in oklab, oklch(0.78 0.12 52) 76%, var(--focus-accent) 24%);
+  --fg-fruit: color-mix(in oklab, oklch(0.66 0.145 32) 80%, var(--focus-accent) 20%);
+  --fg-fruit-lit: color-mix(in oklab, oklch(0.76 0.1 42) 66%, white 34%);
+  --fg-soil: color-mix(in oklab, oklch(0.42 0.038 55) 74%, var(--focus-accent) 26%);
+  --fg-soil-lit: color-mix(in oklab, oklch(0.56 0.042 62) 72%, var(--focus-accent) 28%);
+  --fg-soil-deep: color-mix(in oklab, oklch(0.28 0.028 48) 78%, black 22%);
+  --fg-moss: color-mix(in oklab, var(--fg-leaf-shade) 66%, var(--fg-bark-lit) 34%);
+  --fg-moss-lit: color-mix(in oklab, var(--fg-leaf) 48%, var(--fg-leaf-lit) 52%);
 }
 
 .focus-growth-svg {
@@ -370,6 +370,9 @@ html[data-focus-theater="true"] .focus-continue-bar {
 .focus-growth-plant {
   transform-origin: 140px 355px;
   transform-box: view-box;
+  filter: drop-shadow(
+    0 6px 8px color-mix(in oklab, var(--fg-soil-deep) 14%, transparent)
+  );
 }
 
 .focus-growth-stem,
@@ -553,7 +556,7 @@ html[data-focus-theater="true"] .focus-continue-bar {
 
 .focus-growth-mote {
   fill: var(--fg-leaf-lit);
-  opacity: 0.35;
+  opacity: 0.28;
 }
 
 .focus-growth-live .focus-growth-mote:nth-child(1) {
@@ -576,6 +579,7 @@ html[data-focus-theater="true"] .focus-continue-bar {
 
 .focus-growth-wilt .focus-growth-plant {
   animation: none !important;
+  filter: none;
   transition: transform 520ms ease;
 }
 
