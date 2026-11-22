@@ -178,47 +178,28 @@ export function FocusTimer({
   const [, startTransition] = useTransition();
   const [growthWilt, setGrowthWilt] = useState(false);
   /** Toast / copy — minute granularity from server stats. */
-  const [sealedTodayMinutes, setSealedTodayMinutes] =
-    useState(focusMinutesToday);
-  /** Day tree — actual sealed focus seconds (avoids round-minute drift). */
-  const [sealedTodaySeconds, setSealedTodaySeconds] = useState(
-    () => Math.max(0, focusMinutesToday) * 60,
-  );
+  const todayMinutesRef = useRef(focusMinutesToday);
   const loggedRef = useRef(false);
   const flowNudgeRef = useRef(false);
-  const todayMinutesRef = useRef(focusMinutesToday);
-  const todaySecondsRef = useRef(Math.max(0, focusMinutesToday) * 60);
   const prevRemaining = useRef(remainingSeconds);
+  const bumpDayGroveSeconds = useFocusTimer((s) => s.bumpDayGroveSeconds);
+  const hydrateDayGroveFromServer = useFocusTimer(
+    (s) => s.hydrateDayGroveFromServer,
+  );
+  /** Day grove seconds — zustand so remount after session still shows growth. */
+  const baseElapsedSeconds = useFocusTimer((s) => s.dayGroveSeconds);
 
   function bumpSealedTodayMinutes(addedMinutes: number) {
     if (addedMinutes <= 0) return todayMinutesRef.current;
     const next = todayMinutesRef.current + addedMinutes;
     todayMinutesRef.current = next;
-    setSealedTodayMinutes(next);
-    return next;
-  }
-
-  /** Credit the main day grove with real focus seconds from a sealed block. */
-  function bumpSealedTodaySeconds(addedSeconds: number) {
-    if (addedSeconds <= 0) return todaySecondsRef.current;
-    const next = todaySecondsRef.current + addedSeconds;
-    todaySecondsRef.current = next;
-    setSealedTodaySeconds(next);
     return next;
   }
 
   useEffect(() => {
     todayMinutesRef.current = focusMinutesToday;
-    setSealedTodayMinutes(focusMinutesToday);
-    const serverSecs = Math.max(0, focusMinutesToday) * 60;
-    // Prefer server when it has caught up; keep optimistic seconds if ahead.
-    if (serverSecs >= todaySecondsRef.current) {
-      todaySecondsRef.current = serverSecs;
-      setSealedTodaySeconds(serverSecs);
-    }
-  }, [focusMinutesToday]);
-
-  const baseElapsedSeconds = Math.max(0, sealedTodaySeconds);
+    hydrateDayGroveFromServer(focusMinutesToday);
+  }, [focusMinutesToday, hydrateDayGroveFromServer]);
 
   useEffect(() => {
     const stored = window.localStorage.getItem("imx-focus-auto-start") === "1";
@@ -363,7 +344,7 @@ export function FocusTimer({
           ? bumpSealedTodayMinutes(addedMinutes)
           : todayMinutesRef.current;
       if (currentMode === "focus") {
-        bumpSealedTodaySeconds(planned);
+        bumpDayGroveSeconds(planned);
       }
 
       const linkedTaskForToast =
@@ -530,7 +511,8 @@ export function FocusTimer({
     notifyFocusPhase("Session sealed", formatFocusClock(actual));
 
     // Only the new focus time joins the day grove (continuations use incremental).
-    bumpSealedTodaySeconds(sealSeconds);
+    // Store bump survives AnimatePresence remount when leaving the session shell.
+    bumpDayGroveSeconds(sealSeconds);
     const todayMinutes = bumpSealedTodayMinutes(addedMinutes);
 
     const linkedTaskForToast = taskId
@@ -722,7 +704,7 @@ export function FocusTimer({
           started_at: startedAt,
         }),
       );
-      bumpSealedTodaySeconds(actual);
+      bumpDayGroveSeconds(actual);
       const addedMinutes = Math.max(1, Math.round(actual / 60));
       const todayMinutes = bumpSealedTodayMinutes(addedMinutes);
       showFocusSealToast({
@@ -778,7 +760,7 @@ export function FocusTimer({
           started_at: startedAt,
         }),
       );
-      bumpSealedTodaySeconds(actual);
+      bumpDayGroveSeconds(actual);
       const addedMinutes = Math.max(1, Math.round(actual / 60));
       bumpSealedTodayMinutes(addedMinutes);
     }

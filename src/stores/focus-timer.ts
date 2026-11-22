@@ -8,6 +8,7 @@ import type {
   FocusProfileId,
   FocusSession,
 } from "@/types/focus";
+import { toDateString } from "@/lib/date-utils";
 import {
   canContinueFocusSession as canContinueFocusSessionFrom,
   canContinueLoggedSession as canContinueLoggedSessionFrom,
@@ -53,6 +54,15 @@ type FocusTimerState = {
   progressBaseSeconds: number;
   continuedSessionId: string | null;
   continuedMergeIds: string[];
+  /**
+   * Main /focus day grove — sealed focus seconds for today.
+   * Lives in the store so AnimatePresence remounts after a session
+   * still show the grown tree instantly (local React state was wiped).
+   */
+  dayGroveSeconds: number;
+  dayGroveDate: string | null;
+  bumpDayGroveSeconds: (addedSeconds: number) => void;
+  hydrateDayGroveFromServer: (serverMinutes: number) => void;
   setMode: (mode: FocusMode) => void;
   setClock: (clock: FocusClock) => void;
   setDuration: (seconds: number) => void;
@@ -220,6 +230,38 @@ export const useFocusTimer = create<FocusTimerState>((set, get) => ({
   progressBaseSeconds: 0,
   continuedSessionId: null,
   continuedMergeIds: [],
+  dayGroveSeconds: 0,
+  dayGroveDate: null,
+
+  bumpDayGroveSeconds: (addedSeconds) => {
+    const added = Math.max(0, Math.round(addedSeconds));
+    if (added <= 0) return;
+    const today = toDateString(new Date());
+    set((state) => {
+      const base =
+        state.dayGroveDate === today ? state.dayGroveSeconds : 0;
+      return {
+        dayGroveDate: today,
+        dayGroveSeconds: base + added,
+      };
+    });
+  },
+
+  hydrateDayGroveFromServer: (serverMinutes) => {
+    const today = toDateString(new Date());
+    const serverSecs = Math.max(0, serverMinutes) * 60;
+    set((state) => {
+      // New calendar day → trust server.
+      if (state.dayGroveDate !== today) {
+        return { dayGroveDate: today, dayGroveSeconds: serverSecs };
+      }
+      // Server caught up or ahead → adopt. Keep optimistic if still ahead.
+      if (serverSecs >= state.dayGroveSeconds) {
+        return { dayGroveSeconds: serverSecs };
+      }
+      return state;
+    });
+  },
 
   displaySeconds: () => {
     const current = get();
