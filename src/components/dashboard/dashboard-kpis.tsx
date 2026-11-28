@@ -32,7 +32,7 @@ type Kpi = {
   tone?: "default" | "warn" | "live" | "sealed";
 };
 
-/** Equal KPI tiles — 4-up with optional progress meters. */
+/** Compact status rail — numbers without card chrome. */
 export function DashboardKpis({
   dueOpen,
   overdue,
@@ -54,14 +54,14 @@ export function DashboardKpis({
   const items: Kpi[] = [
     {
       id: "tasks",
-      label: "Open today",
+      label: "Open",
       value: dueOpen > 0 ? String(dueOpen) : "0",
       hint:
         overdue > 0
           ? `${overdue} overdue`
           : dueOpen === 0
-            ? "All clear"
-            : "On the desk",
+            ? "Clear"
+            : "Today",
       href: "/tasks?view=today",
       tone: overdue > 0 ? "warn" : dueOpen === 0 ? "sealed" : "default",
     },
@@ -70,10 +70,10 @@ export function DashboardKpis({
       label: "Habits",
       value: habitsTotal > 0 ? `${habitsDone}/${habitsTotal}` : "—",
       hint: habitClear
-        ? "Day sealed"
+        ? "Sealed"
         : habitsTotal === 0
-          ? "Add a ritual"
-          : "Keep the chain",
+          ? "Add one"
+          : "Today",
       href: "/habits",
       meter: habitsTotal > 0 ? habitPct : undefined,
       tone: habitClear ? "sealed" : "default",
@@ -84,8 +84,8 @@ export function DashboardKpis({
       value: focusMinutes > 0 ? formatFocusMinutes(focusMinutes) : "0m",
       hint:
         focusGoalMinutes > 0
-          ? `${focusPct}% of goal`
-          : "Open studio",
+          ? `${focusPct}% goal`
+          : "Studio",
       href: "/focus",
       meter: focusGoalMinutes > 0 ? focusPct : undefined,
       tone: focusSealed ? "sealed" : focusMinutes > 0 ? "live" : "default",
@@ -94,7 +94,7 @@ export function DashboardKpis({
       id: "streak",
       label: "Streak",
       value: streak > 0 ? `${streak}d` : "—",
-      hint: streak > 0 ? "Activity chain" : "Start today",
+      hint: streak > 0 ? "Chain" : "Start",
       href: "/analytics",
       meter: streak > 0 ? Math.min(100, Math.round((streak / 21) * 100)) : undefined,
       tone: streak >= 7 ? "live" : "default",
@@ -105,38 +105,31 @@ export function DashboardKpis({
     <SectionReveal delay={REVEAL_DELAY[1]}>
       <StaggerList className="dash-kpis" delay={0.02}>
         {items.map((item) => (
-          <StaggerItem key={item.id} className="h-full">
+          <StaggerItem key={item.id} className="min-w-0">
             <Link
               href={item.href}
               className={cn("dash-kpi", item.tone && `dash-kpi-${item.tone}`)}
             >
-              <span className="dash-kpi-top">
-                <span className="dash-kpi-label">
-                  {item.id === "streak" ? (
-                    <span className="inline-flex items-center gap-1">
-                      <Flame className="size-3 opacity-70" aria-hidden />
-                      {item.label}
-                    </span>
-                  ) : (
-                    item.label
-                  )}
-                </span>
-                <span className="dash-kpi-value">{item.value}</span>
+              <span className="dash-kpi-label">
+                {item.id === "streak" ? (
+                  <span className="inline-flex items-center gap-1">
+                    <Flame className="size-3 opacity-70" aria-hidden />
+                    {item.label}
+                  </span>
+                ) : (
+                  item.label
+                )}
               </span>
+              <span className="dash-kpi-value">{item.value}</span>
               <span className="dash-kpi-foot">
                 {typeof item.meter === "number" ? (
-                  <span
-                    className="dash-kpi-meter"
-                    aria-hidden
-                  >
+                  <span className="dash-kpi-meter" aria-hidden>
                     <span
                       className="dash-kpi-meter-fill"
                       style={{ width: `${item.meter}%` }}
                     />
                   </span>
-                ) : (
-                  <span className="dash-kpi-meter dash-kpi-meter-ghost" aria-hidden />
-                )}
+                ) : null}
                 <span className="dash-kpi-hint">{item.hint}</span>
               </span>
             </Link>

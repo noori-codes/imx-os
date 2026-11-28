@@ -30,9 +30,8 @@ export function DashboardSpotlight({
           </div>
           <BookOpen className="size-4 shrink-0 text-muted-foreground/55" />
         </div>
-        <div className="dash-tile-rule" aria-hidden />
-        <div className="relative z-[1] mt-auto flex items-center justify-between gap-3 px-5 py-4">
-          <ProgressRing value={pct} size={48} stroke={3.5}>
+        <div className="relative z-[1] mt-auto flex items-center justify-between gap-3 px-5 pb-5 pt-1">
+          <ProgressRing value={pct} size={44} stroke={3.25}>
             <span className="text-[10px] font-semibold tabular-nums text-muted-foreground">
               {pct || "—"}
             </span>
@@ -63,9 +62,8 @@ export function DashboardSpotlight({
           </div>
           <Target className="size-4 shrink-0 text-muted-foreground/55" />
         </div>
-        <div className="dash-tile-rule" aria-hidden />
-        <div className="relative z-[1] mt-auto flex items-center justify-between gap-3 px-5 py-4">
-          <ProgressRing value={goal.progress} size={48} stroke={3.5}>
+        <div className="relative z-[1] mt-auto flex items-center justify-between gap-3 px-5 pb-5 pt-1">
+          <ProgressRing value={goal.progress} size={44} stroke={3.25}>
             <span className="text-[10px] font-semibold tabular-nums text-muted-foreground">
               {goal.progress}%
             </span>
@@ -86,13 +84,11 @@ export function DashboardSpotlight({
     <section className="dash-panel relative flex h-full min-h-0 flex-col overflow-hidden">
       <div className="dash-tile-head">
         <div>
-          <p className="dash-panel-eyebrow">Spotlight</p>
-          <h3 className="dash-tile-title">Nothing yet</h3>
+          <h3 className="dash-tile-title">Spotlight</h3>
           <p className="dash-tile-sub">A book or goal will live here.</p>
         </div>
       </div>
-      <div className="dash-tile-rule" aria-hidden />
-      <div className="relative z-[1] mt-auto flex flex-wrap items-center gap-2 px-5 py-4">
+      <div className="relative z-[1] mt-auto flex flex-wrap items-center gap-2 px-5 pb-5 pt-1">
         <Link
           href="/books"
           className="inline-flex h-8 items-center rounded-xl border border-border/60 px-3 text-xs font-medium hover:bg-muted/40"

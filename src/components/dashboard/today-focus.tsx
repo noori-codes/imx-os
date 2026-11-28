@@ -37,9 +37,9 @@ type TodayFocusProps = {
 
 function reasonTone(reason: SmartReason) {
   if (reason === "focus") {
-    return "border-foreground/20 bg-foreground/8 text-foreground";
+    return "border-foreground/18 bg-foreground/[0.07] text-foreground";
   }
-  return "border-border/50 bg-muted/40 text-muted-foreground";
+  return "border-transparent bg-muted/45 text-muted-foreground";
 }
 
 function TaskRow({
@@ -101,7 +101,7 @@ function TaskRow({
   return (
     <li
       className={cn(
-        "dash-task-row group flex flex-col gap-1.5 rounded-xl px-2.5 py-2.5 transition-colors hover:bg-muted/35",
+        "dash-task-row group flex flex-col gap-1.5 rounded-xl px-2.5 py-2 transition-colors hover:bg-foreground/[0.035]",
         flash && "dash-task-row-done",
       )}
       style={{ ["--i" as string]: index }}
@@ -261,24 +261,22 @@ export function TodayFocus({
     >
       <div className="dash-tile-head dash-tile-head-hero">
         <div>
-          <p className="dash-panel-eyebrow">Priority desk</p>
           <h3 className="dash-tile-title dash-tile-title-hero">Today</h3>
           <p className="dash-tile-sub">
             {smart.length === 0
               ? "Nothing open — deck is clear"
               : clear
                 ? "All clear"
-                : `${openCount} prioritized`}
+                : `${openCount} in play`}
           </p>
         </div>
         <Link href="/tasks?view=today" className="dash-tile-link">
           All tasks
         </Link>
       </div>
-      <div className="dash-tile-rule" aria-hidden />
 
       {smart.length === 0 ? (
-        <div className="relative z-1 flex min-h-0 flex-1 flex-col items-center justify-center gap-8 px-5 py-8 text-center">
+        <div className="relative z-1 flex min-h-0 flex-1 flex-col items-center justify-center gap-7 px-5 py-10 text-center">
           {focusGoalMinutes > 0 ? (
             <div className="flex flex-col items-center gap-3">
               <ProgressRing
@@ -286,8 +284,8 @@ export function TodayFocus({
                   100,
                   Math.round((focusMinutes / focusGoalMinutes) * 100),
                 )}
-                size={88}
-                stroke={5}
+                size={80}
+                stroke={4.5}
                 featured
                 sealed={focusMinutes >= focusGoalMinutes}
               >
@@ -313,9 +311,11 @@ export function TodayFocus({
             </div>
           ) : (
             <div className="space-y-1.5">
-              <p className="text-sm font-medium text-foreground">Done for today</p>
+              <p className="text-base font-medium tracking-tight text-foreground">
+                Done for today
+              </p>
               <p className="text-sm text-muted-foreground">
-                Deck is clear — focus or review when you’re ready.
+                Clear desk — focus or review when you’re ready.
               </p>
             </div>
           )}
@@ -337,7 +337,7 @@ export function TodayFocus({
           </div>
         </div>
       ) : (
-        <ul className="dash-stagger relative z-1 min-h-0 flex-1 space-y-0.5 overflow-y-auto px-3 py-3 sm:px-4">
+        <ul className="dash-stagger relative z-1 min-h-0 flex-1 space-y-0.5 overflow-y-auto px-2.5 py-2 sm:px-3.5 sm:py-3">
           {smart.map((item, index) => (
             <TaskRow
               key={item.task.id}

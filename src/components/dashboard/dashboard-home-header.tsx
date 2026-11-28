@@ -23,7 +23,7 @@ function formatTodayLabel(date = new Date()) {
   });
 }
 
-/** Editorial masthead — date, greeting, one primary CTA. KPIs live below. */
+/** Editorial masthead — date, greeting, one primary CTA. Status rail lives below. */
 export function DashboardHomeHeader({
   name,
   greeting,
@@ -47,10 +47,11 @@ export function DashboardHomeHeader({
               <span suppressHydrationWarning>{dateLabel || "\u00a0"}</span>
             </p>
             <h2 className="dash-masthead-title">
-              {greeting}, <span className="dash-masthead-name">{name}</span>
+              {greeting},{" "}
+              <span className="dash-masthead-name">{name}</span>
             </h2>
             <p className="dash-masthead-story">
-              {story || "Your day, one clear desk."}
+              {story || "One desk. Clear next move."}
             </p>
           </div>
 

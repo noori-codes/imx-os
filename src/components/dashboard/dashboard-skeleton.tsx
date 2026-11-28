@@ -7,17 +7,13 @@ function Bone({ className }: { className?: string }) {
 
 function PanelHeader({ withRing = false }: { withRing?: boolean }) {
   return (
-    <>
-      <div className="flex items-end justify-between gap-3 px-5 pb-3 pt-5">
-        <div className="space-y-2">
-          <Bone className="h-2.5 w-14" />
-          <Bone className="h-5 w-28" />
-          <Bone className="h-3 w-32 opacity-55" />
-        </div>
-        {withRing ? <Bone className="size-11 rounded-full" /> : <Bone className="h-3 w-14" />}
+    <div className="flex items-start justify-between gap-3 px-5 pb-2 pt-5">
+      <div className="space-y-2">
+        <Bone className="h-5 w-28" />
+        <Bone className="h-3 w-32 opacity-55" />
       </div>
-      <div className="mx-5 border-t border-border/30" aria-hidden />
-    </>
+      {withRing ? <Bone className="size-10 rounded-full" /> : <Bone className="h-3 w-14" />}
+    </div>
   );
 }
 
@@ -42,9 +38,9 @@ function DashboardSkeletonBody() {
         <div className="dash-kpis">
           {Array.from({ length: 4 }).map((_, i) => (
             <div key={i} className="dash-kpi">
-              <Bone className="h-2.5 w-16" />
-              <Bone className="h-7 w-14" />
-              <Bone className="h-3 w-20 opacity-55" />
+              <Bone className="h-2.5 w-12" />
+              <Bone className="h-5 w-14" />
+              <Bone className="h-2.5 w-16 opacity-55" />
             </div>
           ))}
         </div>
@@ -54,7 +50,7 @@ function DashboardSkeletonBody() {
         <div className="dash-bento-today">
           <section className="dash-panel dash-panel-primary flex h-full min-h-64 flex-col">
             <PanelHeader />
-            <div className="space-y-3 px-5 py-4">
+            <div className="space-y-2.5 px-4 py-3">
               {Array.from({ length: 5 }).map((_, i) => (
                 <Bone key={i} className="h-11 w-full rounded-xl" />
               ))}
@@ -64,7 +60,7 @@ function DashboardSkeletonBody() {
         <div className="dash-bento-habits">
           <section className="dash-panel flex h-full flex-col">
             <PanelHeader withRing />
-            <div className="flex flex-wrap gap-3 px-5 py-4">
+            <div className="flex flex-wrap gap-3 px-5 pb-5 pt-1">
               {Array.from({ length: 4 }).map((_, i) => (
                 <Bone key={i} className="size-10 rounded-full" />
               ))}
@@ -76,7 +72,6 @@ function DashboardSkeletonBody() {
             <div className="flex h-full items-center gap-4 px-5 py-4">
               <Bone className="size-13 rounded-full" />
               <div className="flex-1 space-y-2">
-                <Bone className="h-2.5 w-12" />
                 <Bone className="h-3.5 w-28" />
                 <Bone className="h-2.5 w-24 opacity-55" />
               </div>
@@ -86,7 +81,7 @@ function DashboardSkeletonBody() {
         <div className="dash-bento-week">
           <section className="dash-panel flex h-full min-h-48 flex-col">
             <PanelHeader />
-            <div className="grid h-28 flex-1 grid-cols-7 items-end gap-2 px-5 py-4">
+            <div className="grid h-28 flex-1 grid-cols-7 items-end gap-2 px-5 pb-5 pt-1">
               {Array.from({ length: 7 }).map((_, i) => (
                 <Bone
                   key={i}

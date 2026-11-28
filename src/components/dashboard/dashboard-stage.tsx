@@ -120,7 +120,7 @@ function weekWithTaskToggle(
 }
 
 /**
- * Modern bento home — masthead → KPIs → Today hero + side tiles → week row.
+ * Desk home — masthead → status rail → Today hero + side tiles → week.
  */
 export function DashboardStage({
   name,
@@ -253,16 +253,6 @@ export function DashboardStage({
           hasTodayReview={data.review.has_today}
         />
 
-        <SectionReveal delay={REVEAL_DELAY[1]} className="dash-desk-aside">
-          <DashboardContinueChip />
-          <StreakShield
-            activeDates={activeDates}
-            streak={data.stats.activity_streak}
-            freezesRemaining={streakFreezesRemaining}
-            riskOnly
-          />
-        </SectionReveal>
-
         <DashboardKpis
           dueOpen={dueOpen}
           overdue={overdue}
@@ -272,6 +262,16 @@ export function DashboardStage({
           focusGoalMinutes={focusGoalMinutes}
           streak={data.stats.activity_streak}
         />
+
+        <SectionReveal delay={REVEAL_DELAY[1]} className="dash-desk-aside">
+          <DashboardContinueChip />
+          <StreakShield
+            activeDates={activeDates}
+            streak={data.stats.activity_streak}
+            freezesRemaining={streakFreezesRemaining}
+            riskOnly
+          />
+        </SectionReveal>
 
         <SectionReveal delay={REVEAL_DELAY[1]}>
           <MorningPlan

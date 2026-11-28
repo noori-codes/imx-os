@@ -41,7 +41,6 @@ export function WeekOverview({ week }: WeekOverviewProps) {
     <section className="dash-panel relative flex h-full min-h-0 flex-col overflow-hidden">
       <div className="dash-tile-head">
         <div>
-          <p className="dash-panel-eyebrow">Horizon</p>
           <h3 className="dash-tile-title">This week</h3>
           <p className="dash-tile-sub">
             {empty ? "Nothing scheduled" : `${total} due this week`}
@@ -51,10 +50,9 @@ export function WeekOverview({ week }: WeekOverviewProps) {
           Calendar
         </Link>
       </div>
-      <div className="dash-tile-rule" aria-hidden />
 
-      <div className="relative z-[1] flex min-h-0 flex-1 flex-col gap-4 px-5 py-4">
-        <div className="dash-stagger grid h-32 flex-1 grid-cols-7 items-end gap-2 sm:h-36 sm:gap-3">
+      <div className="relative z-[1] flex min-h-0 flex-1 flex-col gap-4 px-5 pb-5 pt-1">
+        <div className="dash-stagger grid h-28 flex-1 grid-cols-7 items-end gap-2 sm:h-32 sm:gap-2.5">
           {week.map((day, index) => {
             const heightPct = empty
               ? 8

@@ -27,7 +27,6 @@ export function DashboardFocusMeter({
     <section className="dash-panel relative flex h-full min-h-0 flex-col overflow-hidden">
       <div className="dash-tile-head">
         <div>
-          <p className="dash-panel-eyebrow">Studio</p>
           <h3 className="dash-tile-title">Focus</h3>
           <p className="dash-tile-sub">
             {sealed ? "Daily goal hit" : "Today’s block"}
@@ -38,13 +37,12 @@ export function DashboardFocusMeter({
           <ArrowUpRight className="size-3 opacity-70" aria-hidden />
         </Link>
       </div>
-      <div className="dash-tile-rule" aria-hidden />
 
-      <div className="relative z-[1] flex min-h-0 flex-1 items-center gap-4 px-5 py-4">
+      <div className="relative z-[1] flex min-h-0 flex-1 items-center gap-4 px-5 pb-5 pt-1">
         <ProgressRing
           value={pct}
-          size={58}
-          stroke={4}
+          size={54}
+          stroke={3.75}
           sealed={sealed}
           className="shrink-0"
         >

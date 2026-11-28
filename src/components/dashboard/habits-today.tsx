@@ -56,7 +56,6 @@ export function HabitsToday({ habits, onToggle }: HabitsTodayProps) {
     >
       <div className="dash-tile-head">
         <div>
-          <p className="dash-panel-eyebrow">Rhythm</p>
           <h3 className="dash-tile-title">Habits</h3>
           <p className="dash-tile-sub">
             {total === 0
@@ -66,13 +65,13 @@ export function HabitsToday({ habits, onToggle }: HabitsTodayProps) {
                 : `${done} of ${total} done`}
           </p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           {total > 0 ? (
-            <ProgressRing value={pct} size={44} stroke={3.25} sealed={clear}>
+            <ProgressRing value={pct} size={40} stroke={3} sealed={clear}>
               <span
                 aria-hidden={clear}
                 className={cn(
-                  "dash-signal-value text-[11px] font-semibold tabular-nums",
+                  "dash-signal-value text-[10px] font-semibold tabular-nums",
                   clear ? "text-foreground" : "text-muted-foreground",
                 )}
               >
@@ -85,10 +84,9 @@ export function HabitsToday({ habits, onToggle }: HabitsTodayProps) {
           </Link>
         </div>
       </div>
-      <div className="dash-tile-rule" aria-hidden />
 
       {total === 0 ? (
-        <div className="relative z-[1] flex min-h-0 flex-1 flex-col gap-3 px-5 py-4">
+        <div className="relative z-[1] flex min-h-0 flex-1 flex-col gap-3 px-5 pb-5 pt-1">
           <p className="text-sm leading-relaxed text-muted-foreground">
             Add a daily ritual and check it in from here.
           </p>
@@ -100,8 +98,8 @@ export function HabitsToday({ habits, onToggle }: HabitsTodayProps) {
           </Link>
         </div>
       ) : (
-        <div className="relative z-[1] flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-5 py-4">
-          <ul ref={listParent} className="dash-stagger flex flex-wrap gap-3">
+        <div className="relative z-[1] flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-5 pb-5 pt-1">
+          <ul ref={listParent} className="dash-stagger flex flex-wrap gap-x-3 gap-y-3.5">
             {habits.slice(0, 8).map((habit, index) => (
               <li key={habit.id} style={{ ["--i" as string]: index }}>
                 <button
@@ -109,7 +107,7 @@ export function HabitsToday({ habits, onToggle }: HabitsTodayProps) {
                   onClick={() =>
                     handleToggle(habit.id, !habit.completed_today)
                   }
-                  className="group flex w-[4.25rem] flex-col items-center gap-1.5"
+                  className="group flex w-[4.1rem] flex-col items-center gap-1.5"
                   aria-label={
                     habit.completed_today
                       ? `Undo ${habit.title}`
