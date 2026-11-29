@@ -133,9 +133,17 @@ export function canContinueFocusSession(
   return canContinueFocusSessionFrom(state);
 }
 
+/**
+ * Countdown display / pause snapshot.
+ * Use ceil so the last second still shows "1" until endsAt, and complete
+ * only when wall time passes endsAt (see syncFromClock) — Math.round was
+ * finishing ~500ms early.
+ */
 function remainingFromEndsAt(endsAt: number | null, fallback: number) {
   if (!endsAt) return fallback;
-  return Math.max(0, Math.round((endsAt - Date.now()) / 1000));
+  const msLeft = endsAt - Date.now();
+  if (msLeft <= 0) return 0;
+  return Math.ceil(msLeft / 1000);
 }
 
 function elapsedFromStartedAt(startedAt: number | null, base: number) {
@@ -144,6 +152,32 @@ function elapsedFromStartedAt(startedAt: number | null, base: number) {
     FOCUS_MAX_SECONDS,
     base + Math.max(0, Math.floor((Date.now() - startedAt) / 1000)),
   );
+}
+
+/** ms until the displayed second should change (session-aligned, not wall-clock). */
+export function msUntilNextTimerTick(state: {
+  clock: FocusClock;
+  isRunning: boolean;
+  startedAt: number | null;
+  elapsedSeconds: number;
+  endsAt: number | null;
+}): number {
+  if (!state.isRunning) return 1000;
+
+  if (state.clock === "up") {
+    if (state.startedAt == null) return 1000;
+    const elapsedMs =
+      state.elapsedSeconds * 1000 + (Date.now() - state.startedAt);
+    const nextBoundary = (Math.floor(elapsedMs / 1000) + 1) * 1000;
+    return Math.max(16, nextBoundary - elapsedMs);
+  }
+
+  if (state.endsAt == null) return 1000;
+  const msLeft = state.endsAt - Date.now();
+  if (msLeft <= 0) return 16;
+  // ceil(ms/1000) drops when msLeft crosses an integer second from above.
+  const rem = msLeft % 1000;
+  return Math.max(16, rem === 0 ? 1000 : rem);
 }
 
 function clampSeconds(seconds: number) {
@@ -602,14 +636,16 @@ export const useFocusTimer = create<FocusTimerState>((set, get) => ({
       return;
     }
 
+    const remaining = remainingFromEndsAt(
+      current.endsAt,
+      current.remainingSeconds,
+    );
     set({
       isRunning: false,
-      remainingSeconds: remainingFromEndsAt(
-        current.endsAt,
-        current.remainingSeconds,
-      ),
+      remainingSeconds: remaining,
       endsAt: null,
       startedAt: null,
+      lastDisplaySecond: remaining,
     });
   },
 
@@ -727,14 +763,16 @@ export const useFocusTimer = create<FocusTimerState>((set, get) => ({
 
     if (!current.endsAt) return false;
 
+    // Complete on real wall time — not rounded remaining (round finished early).
+    if (Date.now() >= current.endsAt) {
+      get().complete();
+      return true;
+    }
+
     const remaining = remainingFromEndsAt(
       current.endsAt,
       current.remainingSeconds,
     );
-    if (remaining <= 0) {
-      get().complete();
-      return true;
-    }
 
     // Display-only tick — avoid rewriting remainingSeconds every second
     // so FocusTimer / sky don't re-render at 1 Hz.

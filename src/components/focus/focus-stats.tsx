@@ -746,12 +746,8 @@ export function FocusStats({ stats, dailyGoal }: FocusStatsProps) {
         return s.isRunning ? s.liveElapsedSeconds() : s.elapsedSeconds;
       }
       if (s.mode !== "focus") return 0;
-      if (s.isRunning && s.endsAt) {
-        return Math.max(
-          0,
-          s.durationSeconds -
-            Math.max(0, Math.round((s.endsAt - Date.now()) / 1000)),
-        );
+      if (s.isRunning) {
+        return Math.max(0, s.durationSeconds - s.displaySeconds());
       }
       return Math.max(0, s.durationSeconds - s.remainingSeconds);
     }

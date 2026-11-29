@@ -40,7 +40,12 @@ import {
 } from "@/lib/focus-continue";
 import { cn } from "@/lib/utils";
 import { focusSceneForTrack, stopFocusSound, useFocusSound } from "@/stores/focus-sound";
-import { nextFocusMode, useFocusTimer, canContinueFocusSession } from "@/stores/focus-timer";
+import {
+  nextFocusMode,
+  useFocusTimer,
+  canContinueFocusSession,
+  msUntilNextTimerTick,
+} from "@/stores/focus-timer";
 import {
   FOCUS_MAX_SECONDS,
   FOCUS_POMODOROS_PER_LONG_BREAK,
@@ -141,9 +146,15 @@ export function FocusTimer({
     progressBaseSeconds,
   });
   const subject = continueSubject(intention, linkedTask?.title ?? null);
+  // Live seconds for UI chrome — store elapsed/remaining stay frozen while running.
+  const liveShownSeconds = useFocusTimer((s) => {
+    void s.tickMs;
+    void s.lastDisplaySecond;
+    return s.displaySeconds();
+  });
   const sessionSecondsHint = isStopwatch
-    ? elapsedSeconds
-    : Math.max(0, durationSeconds - remainingSeconds);
+    ? liveShownSeconds
+    : Math.max(0, durationSeconds - liveShownSeconds);
   const pickupHint =
     progressBaseSeconds > 0
       ? buildPickupHint(sessionSecondsHint, subject)
@@ -258,7 +269,11 @@ export function FocusTimer({
         }
       }
 
-      const delay = 1000 - (Date.now() % 1000);
+      if (finished || !useFocusTimer.getState().isRunning) return;
+
+      // Align to the session's next whole second — wall-clock % 1000 drifted
+      // the first tick by up to ~1s depending on when you pressed start.
+      const delay = msUntilNextTimerTick(useFocusTimer.getState());
       timeoutId = window.setTimeout(schedule, delay);
     };
 
@@ -855,11 +870,11 @@ export function FocusTimer({
     (!isStopwatch ? `Up next · ${FOCUS_PRESETS[upcoming].label}` : null);
 
   const sessionProgress = isStopwatch
-    ? Math.min(1, elapsedSeconds / 1500)
+    ? Math.min(1, liveShownSeconds / 1500)
     : durationSeconds > 0
       ? Math.min(
           1,
-          Math.max(0, (durationSeconds - remainingSeconds) / durationSeconds),
+          Math.max(0, (durationSeconds - liveShownSeconds) / durationSeconds),
         )
       : 0;
 

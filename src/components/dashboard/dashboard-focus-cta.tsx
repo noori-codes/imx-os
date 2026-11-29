@@ -39,10 +39,7 @@ function readCtaState(): CtaState {
     }
 
     if (s.endsAt) {
-      const remaining = Math.max(
-        0,
-        Math.round((s.endsAt - Date.now()) / 1000),
-      );
+      const remaining = s.displaySeconds();
       if (s.mode === "focus") {
         return {
           kind: "live",
