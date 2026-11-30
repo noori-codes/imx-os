@@ -6,6 +6,7 @@ import { DeferredQuickCapture } from "@/components/capture/deferred-quick-captur
 import { CaptureHotkey } from "@/components/layout/capture-hotkey";
 import { ClientShell } from "@/components/layout/client-shell";
 import { FocusChromeSync } from "@/components/layout/focus-chrome-sync";
+import { FocusModalitySync } from "@/components/layout/focus-modality-sync";
 import { IdleRoutePrefetch } from "@/components/layout/idle-route-prefetch";
 import { MobileTabBar } from "@/components/layout/mobile-tab-bar";
 import { NavigationProgress } from "@/components/layout/navigation-progress";
@@ -39,6 +40,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
     >
       <TimezoneSync />
       <FocusChromeSync />
+      <FocusModalitySync />
       <SkipToContent />
       <IdleRoutePrefetch />
       <CaptureHotkey />
