@@ -180,8 +180,9 @@ export function countUpAdvancedProgress(
       return 1 - (1 - t) ** 1.35;
     }
     const past = intoFlourish - flourishSpan;
-    const legendary = 1 - Math.exp(-past / (goal * 1.5));
-    return 1 + legendary * 0.55;
+    // Soft-tail keeps climbing for long focus days (silhouette still stretches).
+    const legendary = 1 - Math.exp(-past / (goal * 1.25));
+    return 1 + legendary * 0.85;
   }
 
   // Session count-up — no daily goal coupling.
@@ -197,8 +198,8 @@ export function countUpAdvancedProgress(
 
   // After 2h in one block: keep developing slowly (3h, 4h… still matter).
   const past = intoFlourish - flourishSpan;
-  const legendary = 1 - Math.exp(-past / (90 * 60));
-  return 1 + legendary * 0.55;
+  const legendary = 1 - Math.exp(-past / (75 * 60));
+  return 1 + legendary * 0.85;
 }
 
 export function countdownStructureProgress(

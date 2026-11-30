@@ -420,8 +420,9 @@ function Branch({
 }) {
   if (open <= 0.02) return null;
   const len = 140;
-  const bowDrop = bow * 5.5;
-  const bowRot = tipSide * bow * 3.5;
+  // Heavier canopy = deeper droop (bow can exceed 1 after long focus).
+  const bowDrop = bow * 8.2;
+  const bowRot = tipSide * bow * 5.4;
   // Limb extends first; foliage follows sooner so mid-growth never looks bare.
   const limb = Math.min(1, open / 0.5);
   const foliage = reveal(open, 0.28, 0.52);
@@ -481,7 +482,7 @@ function Branch({
         <LeafTuft
           x={tipX}
           y={tipY}
-          rot={tipRot + tipSide * bow * 10}
+          rot={tipRot + tipSide * bow * 14}
           open={tipFoliage}
           side={tipSide}
           breeze={breeze}
@@ -1050,12 +1051,12 @@ export function FocusGrowthTree({
   }
 
   /*
-   * Organic growth timeline (structure 0→1 scales to daily goal):
+   * Organic growth timeline (structure 0→1 scales to daily goal / session mature):
    *  0.00–0.10  tiny seedling (short stem + fixed cotyledons)
    *  0.06–0.34  trunk rises & thickens
    *  0.18+      laterals one at a time (each mostly finishes before the next)
    *  0.82+      crown + dense canopy
-   * Advanced (past daily goal) adds richness without resizing the silhouette.
+   * Advanced (past goal) keeps stretching height + weighing branches into a deeper bow.
    */
   const seedling = reveal(g, 0, 0.1);
   const cotyledon = reveal(g, 0.015, 0.1);
@@ -1063,7 +1064,7 @@ export function FocusGrowthTree({
   const trunkRise = reveal(g, 0.05, 0.3);
   const wood = reveal(g, 0.1, 0.28);
   const lean = reveal(g, 0.38, 0.5);
-  const bow = reveal(g, 0.32, 0.55);
+  const bowBase = reveal(g, 0.28, 0.52);
 
   // One limb at a time — short exclusive windows so pairs don’t open together.
   const BRANCH_SPAN = 0.07;
@@ -1085,6 +1086,14 @@ export function FocusGrowthTree({
   const flourishTwigL = reveal(flourish, 0.06, 0.32);
   const flourishTwigR = reveal(flourish, 0.42, 0.32);
 
+  // Long focus keeps the silhouette climbing — soft-tail, never a hard freeze.
+  const elongation = Math.min(
+    1,
+    flourish * 0.72 + legendary * 0.55 + Math.max(0, g - 0.88) * 0.35,
+  );
+  // Canopy weight — mature trees droop; heavy focus days bow further.
+  const bow = bowBase * (1 + elongation * 1.25 + dense * 0.18);
+
   const baseY = 355;
   // Seedling is SHORT — never a tall empty pole with tip leaves.
   const seedlingHeight = lerp(14, 26, seedling);
@@ -1092,18 +1101,22 @@ export function FocusGrowthTree({
   // Cotyledons stay at this fixed node — they do not ride the rising crown.
   const cotyledonY = baseY - lerp(12, 22, seedling);
 
-  const trunkTopY = lerp(seedlingTopY, 98, trunkRise);
+  // Mature tip ~98; long sessions / past-goal keep rising toward ~54.
+  const matureTopY = lerp(98, 54, elongation);
+  const trunkTopY = lerp(seedlingTopY, matureTopY, trunkRise);
   const heightT = trunkRise;
-  const trunkLean = lean * 4.2;
+  const trunkLean = lean * (4.2 + elongation * 2.6);
+  // Whole plant keeps stretching from the soil as focus accumulates.
+  const riseScale = 1 + elongation * 0.2 + Math.max(0, g - 0.75) * 0.06;
 
-  const mid1 = lerp(baseY, 298, heightT);
-  const mid2 = lerp(baseY, 245, heightT);
-  const mid3 = lerp(baseY, 185, heightT);
-  const mid4 = lerp(baseY, 138, heightT);
-  const halfBase = lerp(1.6, 10.2, Math.max(seedling * 0.4, wood));
-  const halfMid = lerp(1.15, 7.4, Math.max(seedling * 0.3, wood));
-  const halfUpper = lerp(0.85, 4.8, wood);
-  const halfTop = lerp(0.55, 1.15, wood);
+  const mid1 = lerp(baseY, lerp(298, 278, elongation), heightT);
+  const mid2 = lerp(baseY, lerp(245, 210, elongation), heightT);
+  const mid3 = lerp(baseY, lerp(185, 145, elongation), heightT);
+  const mid4 = lerp(baseY, lerp(138, 92, elongation), heightT);
+  const halfBase = lerp(1.6, 10.2 + elongation * 1.4, Math.max(seedling * 0.4, wood));
+  const halfMid = lerp(1.15, 7.4 + elongation * 0.9, Math.max(seedling * 0.3, wood));
+  const halfUpper = lerp(0.85, 4.8 + elongation * 0.7, wood);
+  const halfTop = lerp(0.55, 1.15 + elongation * 0.25, wood);
   const left = 140 - halfBase;
   const right = 140 + halfBase * 0.88;
   // Apical shoot — keeps the rising trunk from reading as a cut pole.
@@ -1315,9 +1328,11 @@ export function FocusGrowthTree({
           <ellipse cx="175" cy="357.5" rx="1.5" ry="0.85" fill="var(--fg-bark)" opacity={0.28} transform="rotate(-8 175 357.5)" />
         </g>
 
-        {/* Outer: CSS sway. Inner: organic lean. */}
+        {/* Outer: CSS sway. Inner: elongate from soil + organic lean. */}
         <g className="focus-growth-plant">
-          <g transform={`rotate(${trunkLean} 140 355)`}>
+          <g
+            transform={`translate(140 ${baseY}) scale(1 ${riseScale.toFixed(4)}) translate(-140 ${-baseY}) rotate(${trunkLean.toFixed(3)} 140 ${baseY})`}
+          >
             {/* Tiny seedling stem — short, from soil only */}
             <path
               className="focus-growth-stem"
