@@ -46,30 +46,28 @@ function DashboardSkeletonBody() {
         </div>
       </section>
 
-      <section className="dash-desk-week">
+      <section className="dash-desk-mid">
         <div className="dash-week">
           <div className="dash-week-head">
             <div className="space-y-2">
+              <Bone className="h-2.5 w-14" />
               <Bone className="h-4 w-28" />
               <Bone className="h-3 w-40 opacity-55" />
             </div>
             <Bone className="h-3 w-16" />
           </div>
-          <div className="dash-week-cols">
-            {Array.from({ length: 7 }).map((_, i) => (
-              <div
-                key={i}
-                className="flex h-full flex-col items-center justify-end gap-2"
-              >
-                <Bone
-                  className={cn(
-                    "w-7 rounded-md",
-                    i % 3 === 0 ? "h-16" : i % 2 === 0 ? "h-24" : "h-12",
-                  )}
-                />
-                <Bone className="h-2.5 w-6" />
-              </div>
-            ))}
+          <Bone className="dash-week-rechart rounded-xl" />
+        </div>
+        <div className="dash-desk-mid-side">
+          <div className="dash-plan space-y-3 px-4 py-4 sm:px-5">
+            <Bone className="h-2.5 w-20" />
+            <Bone className="h-4 w-36" />
+            <div className="flex flex-wrap gap-2">
+              {Array.from({ length: 4 }).map((_, i) => (
+                <Bone key={i} className="h-8 w-24 rounded-full" />
+              ))}
+            </div>
+            <Bone className="h-9 w-28 rounded-xl" />
           </div>
         </div>
       </section>

@@ -199,13 +199,13 @@ export function MorningPlan({ date, tasks, habits }: MorningPlanProps) {
   }
 
   return (
-    <section className="dash-plan relative overflow-hidden">
+    <section className="dash-plan relative flex h-full flex-col overflow-hidden">
       <div className="relative z-1 border-b border-border/25 px-4 py-3.5 sm:px-5">
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="dash-panel-eyebrow inline-flex items-center gap-1.5">
               <Sunrise className="size-3 opacity-70" aria-hidden />
-              Morning plan
+              Daily plan
             </p>
             <h3 className="mt-1 text-sm font-semibold tracking-tight text-foreground">
               Set the day
@@ -225,7 +225,7 @@ export function MorningPlan({ date, tasks, habits }: MorningPlanProps) {
         </div>
       </div>
 
-      <div className="relative z-1 space-y-5 px-5 py-4">
+      <div className="relative z-1 flex flex-1 flex-col space-y-5 px-5 py-4">
         {openTasks.length > 0 ? (
           <div>
             <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
@@ -320,7 +320,7 @@ export function MorningPlan({ date, tasks, habits }: MorningPlanProps) {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 pt-1">
+        <div className="mt-auto flex flex-wrap items-center gap-2 pt-1">
           <button
             type="button"
             onClick={commit}

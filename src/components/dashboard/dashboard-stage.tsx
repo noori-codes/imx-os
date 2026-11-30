@@ -270,18 +270,21 @@ export function DashboardStage({
             riskOnly
           />
         </SectionReveal>
+      </section>
 
-        <SectionReveal delay={REVEAL_DELAY[1]}>
+      <SectionReveal delay={REVEAL_DELAY[2]} className="dash-desk-mid">
+        <WeekOverview
+          week={optimisticWeek}
+          activityDays={data.activity.days}
+          focusGoalMinutes={focusGoalMinutes}
+        />
+        <div className="dash-desk-mid-side">
           <MorningPlan
             date={todayStr}
             tasks={optimisticTasks}
             habits={optimisticHabits}
           />
-        </SectionReveal>
-      </section>
-
-      <SectionReveal delay={REVEAL_DELAY[2]} className="dash-desk-week">
-        <WeekOverview week={optimisticWeek} activityDays={data.activity.days} />
+        </div>
       </SectionReveal>
 
       <SectionReveal delay={REVEAL_DELAY[3]} className="dash-desk-board">

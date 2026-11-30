@@ -118,7 +118,11 @@ export function DashboardKpis({
                       style={{ width: `${item.meter}%` }}
                     />
                   </span>
-                ) : null}
+                ) : (
+                  <span className="dash-kpi-meter dash-kpi-meter-ghost" aria-hidden>
+                    <span className="dash-kpi-meter-fill" style={{ width: "0%" }} />
+                  </span>
+                )}
                 <span className="dash-kpi-hint">{item.hint}</span>
               </span>
             </Link>
