@@ -32,6 +32,7 @@ function Blossom({
   const s = (0.35 + open * 0.65) * scale;
   return (
     <g
+      className="focus-growth-blossom"
       opacity={0.15 + open * 0.75}
       transform={`translate(${x} ${y}) scale(${s.toFixed(3)})`}
     >
@@ -61,6 +62,7 @@ function TinyFruit({
   const s = (0.4 + open * 0.6) * scale;
   return (
     <g
+      className="focus-growth-fruit"
       opacity={0.2 + open * 0.7}
       transform={`translate(${x} ${y}) scale(${s.toFixed(3)})`}
     >
@@ -715,6 +717,14 @@ export function FocusGrowthTree({
     };
   }, []);
 
+  // Kick the ambient garden breeze as soon as the tree can move.
+  useEffect(() => {
+    if (!canWind) return;
+    if (!fx.current.raf) {
+      fx.current.raf = requestAnimationFrame(paintFx);
+    }
+  }, [canWind, live]);
+
   function createFallerElement(fill: string) {
     const gEl = document.createElementNS("http://www.w3.org/2000/svg", "g");
     gEl.setAttribute("class", "focus-growth-faller");
@@ -881,30 +891,54 @@ export function FocusGrowthTree({
     const el = rootRef.current;
     const w = fx.current;
     const dt = 1;
+    const t = now * 0.001;
 
     // Soft presence ramp — enter/leave without jumps.
     const pEase = w.presenceTarget > w.presence ? 0.045 : 0.028;
     w.presence += (w.presenceTarget - w.presence) * pEase * dt;
 
-    // Direction eases toward cursor bias + leftover motion.
-    w.dirX += (w.dirTX - w.dirX) * 0.07 * dt;
-    w.dirY += (w.dirTY - w.dirY) * 0.07 * dt;
+    // Always-on garden hush — slow ambient gust even without the pointer.
+    const ambient =
+      w.canAnimate && w.growth > 0.12
+        ? 0.2 +
+          Math.sin(t * 0.42) * 0.08 +
+          Math.sin(t * 0.17 + 1.3) * 0.05 +
+          (w.live ? 0.08 : 0)
+        : 0;
+    const ambientX =
+      Math.sin(t * 0.31) * 0.55 + Math.sin(t * 0.11 + 0.8) * 0.25;
+    const ambientY =
+      Math.sin(t * 0.27 + 1.1) * 0.28 + Math.sin(t * 0.19) * 0.12;
 
-    // Energy decays; while present, a quiet base keeps a garden hush.
-    w.energy *= w.presenceTarget > 0.5 ? 0.965 : 0.92;
-    const calm = w.presence * 0.22;
+    // Blend pointer bias with ambient so idle canopy never freezes.
+    const targetX =
+      w.presenceTarget > 0.35
+        ? w.dirTX * 0.78 + ambientX * 0.22
+        : ambientX;
+    const targetY =
+      w.presenceTarget > 0.35
+        ? w.dirTY * 0.7 + ambientY * 0.3
+        : ambientY;
+    w.dirX += (targetX - w.dirX) * 0.06 * dt;
+    w.dirY += (targetY - w.dirY) * 0.06 * dt;
+
+    // Energy decays; ambient + presence keep a living hush.
+    w.energy *= w.presenceTarget > 0.5 ? 0.965 : 0.93;
+    const calm = w.presence * 0.28 + ambient;
     const force = Math.min(1, calm + w.energy);
 
-    const t = now * 0.001;
     const a = Math.sin(t * 2.15) * force;
     const b = Math.sin(t * 3.35 + 1.15) * force;
-    const c = Math.sin(t * 5.05 + 2.4) * force * 0.85;
+    const c = Math.sin(t * 5.05 + 2.4) * force * 0.9;
     const flutter =
       Math.sin(t * 8.4 + 0.7) *
-      Math.min(1, w.energy * 1.4 + w.presence * 0.15);
+      Math.min(
+        1,
+        w.energy * 1.5 + w.presence * 0.22 + ambient * 0.55,
+      );
 
     if (el) {
-      el.style.setProperty("--fg-breeze", w.presence.toFixed(4));
+      el.style.setProperty("--fg-breeze", Math.max(w.presence, ambient).toFixed(4));
       el.style.setProperty("--fg-wind-x", (w.dirX * force).toFixed(4));
       el.style.setProperty("--fg-wind-y", (w.dirY * force).toFixed(4));
       el.style.setProperty("--fg-wind-a", a.toFixed(4));
@@ -914,27 +948,24 @@ export function FocusGrowthTree({
       el.style.setProperty("--fg-wind-energy", force.toFixed(4));
       el.classList.toggle(
         "focus-growth-breezy",
-        w.presence > 0.04 || force > 0.04,
+        w.presence > 0.04 || force > 0.12,
       );
     }
 
     if (w.canAnimate && w.growth >= 0.58) {
+      // Rare ambient shed while focusing — nature, not a hover trigger.
+      if (w.live && w.presence < 0.08 && Math.random() < 0.0018) {
+        w.shedPressure = Math.max(w.shedPressure, 0.9);
+        w.energy = Math.max(w.energy, 0.28);
+      }
       maybeSpawnFaller(now, force, w.dirX, w.energy);
       updateFallers(now, w.dirX, force);
     } else if (w.shedPressure > 0) {
       w.shedPressure *= 0.96;
     }
 
-    const breezeSettled =
-      w.presence < 0.004 &&
-      w.presenceTarget < 0.01 &&
-      Math.abs(w.dirX) < 0.004 &&
-      Math.abs(w.dirY) < 0.004 &&
-      w.energy < 0.008;
-
-    const keepAlive = !breezeSettled || w.fallers.length > 0;
-
-    if (!keepAlive) {
+    // Keep the garden loop alive whenever the tree can move.
+    if (!w.canAnimate && w.fallers.length === 0) {
       w.presence = 0;
       w.dirX = 0;
       w.dirY = 0;
@@ -1097,6 +1128,7 @@ export function FocusGrowthTree({
         "focus-growth relative z-0 w-full",
         compact && "focus-growth-compact",
         canWind ? "pointer-events-auto cursor-default" : "pointer-events-none",
+        canWind && "focus-growth-alive",
         live && "focus-growth-live",
         wilt && "focus-growth-wilt",
         mature && "focus-growth-mature",
@@ -1921,6 +1953,10 @@ export function FocusGrowthTree({
             <circle className="focus-growth-mote" cx="218" cy="130" r="1" />
             <circle className="focus-growth-mote" cx="128" cy="52" r="1.1" />
             <circle className="focus-growth-mote" cx="182" cy="178" r="0.9" />
+            <circle className="focus-growth-mote" cx="96" cy="96" r="0.85" />
+            <circle className="focus-growth-mote" cx="198" cy="88" r="1.05" />
+            <circle className="focus-growth-mote" cx="148" cy="72" r="0.7" />
+            <circle className="focus-growth-mote" cx="112" cy="200" r="0.95" />
           </g>
         ) : null}
       </svg>
