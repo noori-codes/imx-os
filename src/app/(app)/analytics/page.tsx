@@ -95,7 +95,7 @@ async function AnalyticsCoreBody({
   const { summary } = data;
 
   return (
-    <AppPageFrame className="gap-10">
+    <AppPageFrame>
       <AnalyticsStage>
         <AnalyticsHero
           rangeDays={rangeDays}
@@ -109,54 +109,53 @@ async function AnalyticsCoreBody({
           dailyFocusGoalMinutes={summary.daily_focus_goal_minutes}
         />
 
-        <SectionReveal
-          delay={REVEAL_DELAY[1]}
-          className="border-t border-border/30 pt-8"
-        >
-          <WeeklyInsight />
+        <SectionReveal delay={REVEAL_DELAY[1]}>
+          <div className="rounded-2xl imx-surface imx-surface-rim p-5 sm:p-6">
+            <WeeklyInsight />
+          </div>
         </SectionReveal>
 
-        <SectionReveal
-          delay={REVEAL_DELAY[1]}
-          className="border-t border-border/30 pt-8"
-        >
-          <LifeConstellation series={data.series} />
+        <SectionReveal delay={REVEAL_DELAY[1]}>
+          <div className="rounded-2xl imx-surface imx-surface-rim p-5 sm:p-6">
+            <LifeConstellation series={data.series} />
+          </div>
         </SectionReveal>
 
-        <SectionReveal
-          delay={REVEAL_DELAY[1]}
-          className="border-t border-border/30 pt-8"
-        >
-          <FocusMinutesChartLazy
-            series={data.series}
-            goalMinutes={summary.daily_focus_goal_minutes}
-          />
+        <SectionReveal delay={REVEAL_DELAY[1]}>
+          <div className="rounded-2xl imx-surface imx-surface-rim p-5 sm:p-6">
+            <FocusMinutesChartLazy
+              series={data.series}
+              goalMinutes={summary.daily_focus_goal_minutes}
+            />
+          </div>
         </SectionReveal>
 
-        <SectionReveal
-          delay={REVEAL_DELAY[2]}
-          className="grid gap-10 border-t border-border/30 pt-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12"
-        >
-          <HabitCompletionChartLazy series={data.series} />
-          <Suspense fallback={<HabitStreaksFallback />}>
-            <AnalyticsStreaksBody rangeDays={rangeDays} />
-          </Suspense>
+        <SectionReveal delay={REVEAL_DELAY[2]}>
+          <div className="grid gap-[var(--page-gap)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+            <div className="rounded-2xl imx-surface imx-surface-rim p-5 sm:p-6">
+              <HabitCompletionChartLazy series={data.series} />
+            </div>
+            <div className="rounded-2xl imx-surface imx-surface-rim p-5 sm:p-6">
+              <Suspense fallback={<HabitStreaksFallback />}>
+                <AnalyticsStreaksBody rangeDays={rangeDays} />
+              </Suspense>
+            </div>
+          </div>
         </SectionReveal>
 
-        <SectionReveal
-          delay={REVEAL_DELAY[3]}
-          className="border-t border-border/30 pt-8"
-        >
-          <MoodEnergyChartLazy series={data.series} />
-          {summary.avg_mood !== null || summary.avg_energy !== null ? (
-            <p className="mt-4 text-center text-xs tabular-nums text-muted-foreground sm:text-left">
-              Avg mood {summary.avg_mood ?? "—"} · energy{" "}
-              {summary.avg_energy ?? "—"}
-              {summary.reviews_logged > 0
-                ? ` · ${summary.reviews_logged} review${summary.reviews_logged === 1 ? "" : "s"}`
-                : ""}
-            </p>
-          ) : null}
+        <SectionReveal delay={REVEAL_DELAY[3]}>
+          <div className="rounded-2xl imx-surface imx-surface-rim p-5 sm:p-6">
+            <MoodEnergyChartLazy series={data.series} />
+            {summary.avg_mood !== null || summary.avg_energy !== null ? (
+              <p className="mt-4 text-center text-xs tabular-nums text-muted-foreground sm:text-left">
+                Avg mood {summary.avg_mood ?? "—"} · energy{" "}
+                {summary.avg_energy ?? "—"}
+                {summary.reviews_logged > 0
+                  ? ` · ${summary.reviews_logged} review${summary.reviews_logged === 1 ? "" : "s"}`
+                  : ""}
+              </p>
+            ) : null}
+          </div>
         </SectionReveal>
       </AnalyticsStage>
     </AppPageFrame>

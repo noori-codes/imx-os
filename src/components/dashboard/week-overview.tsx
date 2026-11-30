@@ -7,21 +7,30 @@ import { m } from "motion/react";
 import { calendarHref } from "@/lib/calendar";
 import { toDateString } from "@/lib/date-utils";
 import { cn } from "@/lib/utils";
-import type { WeekDaySummary } from "@/types/dashboard";
+import type { ActivityDay, WeekDaySummary } from "@/types/dashboard";
+import { formatFocusMinutes } from "@/types/focus";
 
 type WeekOverviewProps = {
   week: WeekDaySummary[];
+  activityDays?: ActivityDay[];
 };
 
-export function WeekOverview({ week }: WeekOverviewProps) {
-  const maxCount = Math.max(...week.map((d) => d.task_count), 1);
-  const total = week.reduce((sum, d) => sum + d.task_count, 0);
-  const empty = total === 0;
+/**
+ * Week board — one bar per day (task load), focus minutes as a quiet overlay fill.
+ */
+export function WeekOverview({ week, activityDays = [] }: WeekOverviewProps) {
+  const maxTasks = Math.max(...week.map((d) => d.task_count), 1);
+  const maxFocus = Math.max(...week.map((d) => d.focus_minutes), 1);
+  const totalTasks = week.reduce((sum, d) => sum + d.task_count, 0);
+  const totalFocus = week.reduce((sum, d) => sum + d.focus_minutes, 0);
+  const empty = totalTasks === 0 && totalFocus === 0;
   const today = toDateString(new Date());
   const todayCount = week.find((d) => d.is_today)?.task_count ?? 0;
   const [pulseToday, setPulseToday] = useState(false);
   const prevTodayCount = useRef(todayCount);
   const mounted = useRef(false);
+  const heatDays =
+    activityDays.length > 0 ? activityDays.slice(-28) : [];
 
   useEffect(() => {
     if (!mounted.current) {
@@ -38,12 +47,19 @@ export function WeekOverview({ week }: WeekOverviewProps) {
   }, [todayCount]);
 
   return (
-    <section className="dash-panel relative flex h-full min-h-0 flex-col overflow-hidden">
-      <div className="dash-tile-head">
-        <div>
-          <h3 className="dash-tile-title">This week</h3>
-          <p className="dash-tile-sub">
-            {empty ? "Nothing scheduled" : `${total} due this week`}
+    <section className="dash-week">
+      <div className="dash-week-head">
+        <div className="min-w-0">
+          <h3 className="dash-week-title">This week</h3>
+          <p className="dash-week-sub">
+            {empty
+              ? "Nothing logged yet"
+              : [
+                  totalTasks > 0 ? `${totalTasks} due` : null,
+                  totalFocus > 0 ? `${formatFocusMinutes(totalFocus)} focus` : null,
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
           </p>
         </div>
         <Link href="/calendar" className="dash-tile-link">
@@ -51,13 +67,32 @@ export function WeekOverview({ week }: WeekOverviewProps) {
         </Link>
       </div>
 
-      <div className="relative z-[1] flex min-h-0 flex-1 flex-col gap-4 px-5 pb-5 pt-1">
-        <div className="dash-stagger grid h-28 flex-1 grid-cols-7 items-end gap-2 sm:h-32 sm:gap-2.5">
+      <div className="dash-week-chart">
+        <div className="dash-week-grid" aria-hidden>
+          <span />
+          <span />
+          <span />
+        </div>
+
+        <div className="dash-week-cols">
           {week.map((day, index) => {
-            const heightPct = empty
-              ? 8
-              : Math.max(8, Math.round((day.task_count / maxCount) * 100));
+            const taskPct = empty
+              ? 10
+              : Math.max(
+                  day.task_count > 0 || day.focus_minutes > 0 ? 14 : 8,
+                  Math.round(
+                    Math.max(
+                      day.task_count / maxTasks,
+                      day.focus_minutes > 0 ? day.focus_minutes / maxFocus : 0,
+                    ) * 100,
+                  ),
+                );
+            const focusFill =
+              day.focus_minutes > 0
+                ? Math.max(18, Math.round((day.focus_minutes / maxFocus) * 100))
+                : 0;
             const hasTasks = day.task_count > 0;
+            const hasFocus = day.focus_minutes > 0;
 
             return (
               <Link
@@ -67,50 +102,64 @@ export function WeekOverview({ week }: WeekOverviewProps) {
                     ? calendarHref("week", day.date, { compose: true })
                     : calendarHref("week", day.date)
                 }
-                className="flex h-full min-w-0 flex-col items-center justify-end gap-2 rounded-lg outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring/40"
+                className={cn(
+                  "dash-week-col",
+                  day.is_today && "dash-week-col-today",
+                  day.is_today && pulseToday && "dash-week-today",
+                )}
                 title={
                   empty && day.is_today
                     ? "Add something for today"
-                    : `${day.label}: ${day.task_count} due — open calendar`
+                    : `${day.label}: ${day.task_count} due${
+                        hasFocus
+                          ? `, ${formatFocusMinutes(day.focus_minutes)} focus`
+                          : ""
+                      }`
                 }
                 style={{ ["--i" as string]: index }}
               >
                 <span
                   className={cn(
-                    "text-[10px] tabular-nums leading-none",
-                    hasTasks
-                      ? "text-muted-foreground"
-                      : "text-muted-foreground/35",
-                    day.is_today && hasTasks && "font-medium text-foreground",
+                    "dash-week-count",
+                    (hasTasks || hasFocus) && "text-muted-foreground",
+                    day.is_today && (hasTasks || hasFocus) && "text-foreground",
                     day.is_today && pulseToday && "dash-heat-count-pop",
                   )}
                 >
-                  {day.task_count}
+                  {hasTasks ? day.task_count : hasFocus ? `${day.focus_minutes}m` : "0"}
                 </span>
-                <div className="flex w-full flex-1 items-end">
+
+                <div className="dash-week-bar-track">
                   <m.div
-                    initial={{ height: "8%" }}
-                    animate={{ height: `${heightPct}%` }}
+                    initial={{ height: "10%" }}
+                    animate={{ height: `${taskPct}%` }}
                     transition={{
                       delay: 0.04 * index,
                       duration: 0.55,
                       ease: [0.22, 1, 0.36, 1],
                     }}
                     className={cn(
-                      "dash-bar-rise mx-auto w-full max-w-[2.5rem] rounded-lg transition-colors",
+                      "dash-week-bar",
                       day.is_today
-                        ? "bg-foreground"
-                        : hasTasks
-                          ? "bg-foreground/32"
-                          : "bg-muted/80",
-                      day.is_today && pulseToday && "dash-week-today",
+                        ? "dash-week-bar-today"
+                        : hasTasks || hasFocus
+                          ? "dash-week-bar-active"
+                          : "dash-week-bar-empty",
                     )}
-                  />
+                  >
+                    {focusFill > 0 ? (
+                      <span
+                        className="dash-week-bar-focus-ink"
+                        style={{ height: `${focusFill}%` }}
+                      />
+                    ) : null}
+                  </m.div>
                 </div>
+
                 <span
                   className={cn(
-                    "text-[11px] tabular-nums text-muted-foreground",
-                    day.is_today && "font-semibold text-foreground",
+                    "dash-week-label",
+                    day.is_today && "dash-week-label-today",
                   )}
                 >
                   {day.day_label.slice(0, 2)}
@@ -119,24 +168,47 @@ export function WeekOverview({ week }: WeekOverviewProps) {
             );
           })}
         </div>
-
-        {empty ? (
-          <div className="flex flex-wrap items-center gap-2 border-t border-border/25 pt-4">
-            <Link
-              href="/tasks?compose=1"
-              className="inline-flex h-8 items-center rounded-lg bg-foreground px-3 text-xs font-medium text-background transition-opacity hover:opacity-90"
-            >
-              Add task
-            </Link>
-            <Link
-              href={calendarHref("week", today, { compose: true })}
-              className="inline-flex h-8 items-center rounded-lg border border-surface-border bg-surface px-3 text-xs font-medium text-foreground transition-colors hover:border-border"
-            >
-              Add event
-            </Link>
-          </div>
-        ) : null}
       </div>
+
+      {heatDays.length > 0 ? (
+        <div className="dash-week-heat" aria-label="Recent activity">
+          <div className="dash-activity-heat dash-week-heat-grid">
+            {heatDays.map((day, index) => (
+              <span
+                key={day.date}
+                className={cn(
+                  "dash-activity-cell rounded-[2px]",
+                  day.level === 0 && "bg-muted/55",
+                  day.level === 1 && "bg-foreground/18",
+                  day.level === 2 && "bg-foreground/32",
+                  day.level === 3 && "bg-foreground/48",
+                  day.level >= 4 && "bg-foreground/68",
+                  day.date === today && "ring-1 ring-foreground/35",
+                )}
+                title={`${day.date}: ${day.count} actions`}
+                style={{ ["--i" as string]: index }}
+              />
+            ))}
+          </div>
+        </div>
+      ) : null}
+
+      {empty ? (
+        <div className="dash-week-empty">
+          <Link
+            href="/tasks?compose=1"
+            className="inline-flex h-8 items-center rounded-lg bg-foreground px-3 text-xs font-medium text-background transition-opacity hover:opacity-90"
+          >
+            Add task
+          </Link>
+          <Link
+            href={calendarHref("week", today, { compose: true })}
+            className="inline-flex h-8 items-center rounded-lg border border-border/55 bg-background/60 px-3 text-xs font-medium text-foreground transition-colors hover:border-border"
+          >
+            Add event
+          </Link>
+        </div>
+      ) : null}
     </section>
   );
 }

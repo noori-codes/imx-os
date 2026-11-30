@@ -6,7 +6,6 @@ import { toggleHabitToday } from "@/actions/habits";
 import { toggleTaskComplete } from "@/actions/tasks";
 import { DashboardAtmosphere } from "@/components/dashboard/dashboard-atmosphere";
 import { DashboardContinueChip } from "@/components/dashboard/dashboard-continue-chip";
-import { DashboardFocusMeter } from "@/components/dashboard/dashboard-focus-meter";
 import { DashboardHomeHeader } from "@/components/dashboard/dashboard-home-header";
 import { DashboardKpis } from "@/components/dashboard/dashboard-kpis";
 import { DashboardSpotlight } from "@/components/dashboard/dashboard-spotlight";
@@ -120,7 +119,7 @@ function weekWithTaskToggle(
 }
 
 /**
- * Desk home — masthead → status rail → Today hero + side tiles → week.
+ * Desk home — masthead → status → week chart → Today | Habits → spotlight.
  */
 export function DashboardStage({
   name,
@@ -171,7 +170,6 @@ export function DashboardStage({
   const habitsDone = optimisticHabits.filter((h) => h.completed_today).length;
   const focusMinutes =
     data.focus_today.focus_minutes || data.stats.focus_minutes_today;
-  const focusSessions = data.focus_today.sessions;
   const dueOpen = dueToday + overdue;
 
   function onTaskToggle(taskId: string, completed: boolean) {
@@ -282,8 +280,12 @@ export function DashboardStage({
         </SectionReveal>
       </section>
 
-      <SectionReveal delay={REVEAL_DELAY[2]} className="dash-bento">
-        <div className="dash-bento-today">
+      <SectionReveal delay={REVEAL_DELAY[2]} className="dash-desk-week">
+        <WeekOverview week={optimisticWeek} activityDays={data.activity.days} />
+      </SectionReveal>
+
+      <SectionReveal delay={REVEAL_DELAY[3]} className="dash-desk-board">
+        <div className="dash-desk-today">
           <TodayFocus
             tasks={optimisticTasks}
             overdueTasks={data.overdue_tasks}
@@ -293,20 +295,8 @@ export function DashboardStage({
             focusGoalMinutes={focusGoalMinutes}
           />
         </div>
-        <div className="dash-bento-habits">
+        <div className="dash-desk-side">
           <HabitsToday habits={optimisticHabits} onToggle={onHabitToggle} />
-        </div>
-        <div className="dash-bento-focus">
-          <DashboardFocusMeter
-            focusMinutes={focusMinutes}
-            focusGoalMinutes={focusGoalMinutes}
-            sessions={focusSessions}
-          />
-        </div>
-        <div className="dash-bento-week">
-          <WeekOverview week={optimisticWeek} />
-        </div>
-        <div className="dash-bento-spot">
           <DashboardSpotlight
             goals={data.goals}
             readingBook={data.reading_book}

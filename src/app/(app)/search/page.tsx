@@ -104,7 +104,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
               <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
                 Command index
               </p>
-              <h2 className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+              <h2 className="mt-1.5 text-2xl font-semibold tracking-tight text-foreground sm:text-[1.65rem]">
                 Find anything
               </h2>
               <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground sm:mx-0">

@@ -32,6 +32,8 @@ export type WeekDaySummary = {
   label: string;
   day_label: string;
   task_count: number;
+  /** Focus minutes logged that calendar day. */
+  focus_minutes: number;
   is_today: boolean;
 };
 
@@ -218,6 +220,7 @@ export function buildDashboardData(
       label: formatShortDate(day),
       day_label: formatShortWeekday(day),
       task_count,
+      focus_minutes: 0,
       is_today: dateStr === todayStr,
     };
   });

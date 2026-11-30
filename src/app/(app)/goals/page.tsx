@@ -38,21 +38,26 @@ async function GoalsBody({ compose }: { compose: boolean }) {
   return (
     <AppPageFrame>
       <GoalsStage>
-        <GoalsPulse
-          stats={{
-            goalCount: goals.length,
-            projectCount,
-            completedTasks,
-            totalTasks,
-            momentum,
-            activeCount,
-            spotlight: pickSpotlightGoal(goals),
-          }}
-        />
-
-        <SectionReveal delay={REVEAL_DELAY[1]}>
-          <GoalsBoard goals={goals} compose={compose} />
-        </SectionReveal>
+        <section className="imx-desk-board">
+          <div className="dash-desk-today">
+            <SectionReveal delay={REVEAL_DELAY[1]}>
+              <GoalsBoard goals={goals} compose={compose} />
+            </SectionReveal>
+          </div>
+          <div className="dash-desk-side">
+            <GoalsPulse
+              stats={{
+                goalCount: goals.length,
+                projectCount,
+                completedTasks,
+                totalTasks,
+                momentum,
+                activeCount,
+                spotlight: pickSpotlightGoal(goals),
+              }}
+            />
+          </div>
+        </section>
       </GoalsStage>
     </AppPageFrame>
   );

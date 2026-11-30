@@ -45,8 +45,8 @@ export function MobileTabBar() {
         aria-label="Primary"
         className={cn(
           "mobile-tab-bar fixed inset-x-0 bottom-0 z-30 md:hidden",
-          "border-t border-border/40 bg-background/90 backdrop-blur-md",
-          "supports-[backdrop-filter]:bg-background/70",
+          "border-t border-border/40 bg-background/80 backdrop-blur-xl",
+          "supports-[backdrop-filter]:bg-background/65",
         )}
       >
         <div className="mobile-tab-bar-inner grid grid-cols-5">

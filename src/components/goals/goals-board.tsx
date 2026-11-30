@@ -13,7 +13,6 @@ import {
 } from "lucide-react";
 
 import { deleteGoal, updateGoal } from "@/actions/goals";
-import { ProgressRing } from "@/components/dashboard/progress-ring";
 import { GoalForm } from "@/components/goals/goal-form";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Button } from "@/components/ui/button";
@@ -336,16 +335,27 @@ function GoalCard({
       style={{ ["--i" as string]: index }}
     >
       <div className="flex items-start gap-3">
-        <ProgressRing
-          value={hasTasks ? progress : 0}
-          size={56}
-          stroke={4}
-          sealed={motion === "complete"}
-        >
+        <div className="flex w-11 shrink-0 flex-col gap-1.5 pt-0.5">
           <span className="text-xs font-semibold tabular-nums text-foreground">
-            {hasTasks ? `${progress}` : "·"}
+            {hasTasks ? `${progress}%` : "·"}
           </span>
-        </ProgressRing>
+          <div
+            className="h-1 w-full overflow-hidden rounded-full bg-muted"
+            role="progressbar"
+            aria-valuenow={hasTasks ? progress : 0}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label={`${progress}% complete`}
+          >
+            <div
+              className={cn(
+                "h-full rounded-full bg-foreground/70 transition-all",
+                motion === "complete" && "bg-foreground",
+              )}
+              style={{ width: `${hasTasks ? progress : 0}%` }}
+            />
+          </div>
+        </div>
 
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-2">

@@ -4,54 +4,77 @@
 
 :root {
   /*
-   * IMX OS — “quiet graphite room”
-   * Things 3 calm paper + Linear opacity hierarchy + warm ink (no blue/purple cast).
-   * Color is reserved for meaning: signal = live/today/focus.
+   * IMX OS — frosted glass on quiet gray.
+   * Neutral graphite field; warm ink only. Signal = today/focus/live.
    */
-  --background: oklch(0.975 0.004 85);
-  --foreground: oklch(0.2 0.018 70);
-  --card: oklch(0.995 0.002 85);
-  --card-foreground: oklch(0.2 0.018 70);
-  --popover: oklch(0.995 0.002 85);
-  --popover-foreground: oklch(0.2 0.018 70);
-  --primary: oklch(0.22 0.022 65);
-  --primary-foreground: oklch(0.985 0.003 85);
-  --secondary: oklch(0.95 0.006 85);
-  --secondary-foreground: oklch(0.28 0.02 70);
-  --muted: oklch(0.948 0.005 85);
-  --muted-foreground: oklch(0.5 0.014 70);
-  --accent: oklch(0.945 0.008 80);
-  --accent-foreground: oklch(0.24 0.02 65);
+  --background: oklch(0.94 0.004 85);
+  --foreground: oklch(0.22 0.012 70);
+  --card: oklch(0.99 0.002 85);
+  --card-foreground: oklch(0.22 0.012 70);
+  --popover: oklch(0.99 0.002 85);
+  --popover-foreground: oklch(0.22 0.012 70);
+  --primary: oklch(0.24 0.014 70);
+  --primary-foreground: oklch(0.98 0.003 85);
+  --secondary: oklch(0.93 0.005 85);
+  --secondary-foreground: oklch(0.3 0.012 70);
+  --muted: oklch(0.92 0.004 85);
+  --muted-foreground: oklch(0.5 0.01 70);
+  --accent: oklch(0.91 0.006 80);
+  --accent-foreground: oklch(0.26 0.012 70);
   --destructive: oklch(0.5 0.18 25);
-  --border: oklch(0.9 0.008 80);
-  --input: oklch(0.9 0.008 80);
-  --ring: oklch(0.48 0.02 70);
-  --sidebar: oklch(0.965 0.005 85);
-  --sidebar-foreground: oklch(0.24 0.016 70);
-  --sidebar-accent: oklch(0.935 0.008 80);
-  --sidebar-accent-foreground: oklch(0.2 0.02 65);
-  --sidebar-border: oklch(0.9 0.008 80);
-  --sidebar-ring: oklch(0.48 0.02 70);
-  --radius: 0.75rem;
+  --border: oklch(0.86 0.006 80);
+  --input: oklch(0.88 0.006 80);
+  --ring: oklch(0.5 0.014 70);
+  --sidebar: oklch(0.93 0.004 85 / 0.78);
+  --sidebar-foreground: oklch(0.26 0.012 70);
+  --sidebar-accent: oklch(0.9 0.006 80 / 0.7);
+  --sidebar-accent-foreground: oklch(0.22 0.012 70);
+  --sidebar-border: oklch(0 0 0 / 8%);
+  --sidebar-ring: oklch(0.5 0.014 70);
+  --radius: 1.1rem;
 
-  /* Semantic signal — Today / Focus / live (Things yellow analog, warmer ink) */
+  /* Semantic signal — Today / Focus / live (warm ink, not blue) */
   --imx-signal: oklch(0.52 0.1 55);
   --imx-signal-soft: color-mix(in oklab, var(--imx-signal) 14%, transparent);
   --imx-signal-fg: oklch(0.98 0.01 85);
 
-  --activity-0: oklch(0.94 0.005 85);
-  --activity-1: oklch(0.82 0.02 70);
-  --activity-2: oklch(0.62 0.04 60);
-  --activity-3: oklch(0.45 0.06 55);
-  --activity-4: oklch(0.32 0.07 55);
+  --activity-0: oklch(0.92 0.004 85);
+  --activity-1: oklch(0.8 0.012 70);
+  --activity-2: oklch(0.62 0.02 60);
+  --activity-3: oklch(0.46 0.03 55);
+  --activity-4: oklch(0.34 0.035 55);
 
-  --surface: color-mix(in oklab, var(--card) 88%, transparent);
-  --surface-strong: color-mix(in oklab, var(--card) 96%, transparent);
-  --surface-float: var(--card);
-  --surface-border: color-mix(in oklab, var(--border) 78%, transparent);
-  --surface-rim: color-mix(in oklab, var(--foreground) 4.5%, transparent);
-  --surface-blur: 16px;
-  --surface-elev: oklch(0.3 0.02 70 / 0.07);
+  --surface: oklch(1 0 0 / 0.62);
+  --surface-strong: oklch(1 0 0 / 0.78);
+  --surface-float: oklch(1 0 0 / 0.86);
+  --surface-border: oklch(0 0 0 / 0.08);
+  --surface-rim: oklch(1 0 0 / 0.7);
+  --surface-blur: 20px;
+  --surface-elev: oklch(0.3 0.01 70 / 0.12);
+  --surface-shadow:
+    0 1px 0 var(--surface-rim),
+    0 10px 24px -14px var(--surface-elev),
+    0 22px 44px -26px oklch(0.35 0.01 70 / 0.14);
+  --surface-shadow-strong:
+    0 1px 0 var(--surface-rim),
+    0 14px 32px -14px var(--surface-elev),
+    0 28px 52px -24px oklch(0.3 0.01 70 / 0.18);
+  --page-gap: 1.25rem;
+  --stage-gap: 1.25rem;
+
+  /* Floating app shell — outer desk + inset frosted stage */
+  --app-backdrop: oklch(0.86 0.006 85);
+  --app-shell-bg: oklch(0.97 0.003 85 / 0.58);
+  --app-shell-border: oklch(0 0 0 / 0.08);
+  --app-shell-rim: oklch(1 0 0 / 0.72);
+  --app-shell-inset: 0px;
+  --app-shell-gap: 0px;
+  --app-shell-radius: 0px;
+  --app-shell-blur: 28px;
+  --app-shell-shadow:
+    0 1px 0 var(--app-shell-rim),
+    0 18px 48px -20px oklch(0.35 0.01 70 / 0.28),
+    0 40px 80px -36px oklch(0.3 0.01 70 / 0.22);
 
   --glow-pulse: color-mix(in oklab, oklch(0.5 0.02 70) 4%, transparent);
   --glow-pulse-opacity: 0.14;
@@ -75,6 +98,22 @@
 @media (max-width: 767px) {
   :root {
     --mobile-tab-h: calc(3.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --app-shell-inset: 0.75rem;
+    --app-shell-gap: 0.75rem;
+    --app-shell-radius: 1.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --app-shell-inset: 1rem;
+    --app-shell-gap: 0.875rem;
+    --app-shell-radius: 1.75rem;
   }
 }
 
@@ -666,10 +705,67 @@ html[data-focus-theater="true"] .focus-continue-bar {
 html[data-focus-theater="true"] {
   --mobile-tab-h: 0px;
   --mobile-continue-h: 0px;
+  --app-shell-inset: 0px;
+  --app-shell-gap: 0px;
+  --app-shell-radius: 0px;
   overflow: hidden;
 }
 
+html[data-focus-theater="true"] .imx-app-shell,
+html[data-focus-theater="true"] .imx-sidebar {
+  border-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: var(--background);
+}
+
+.imx-app-frame {
+  display: flex;
+  min-height: 100svh;
+  flex-direction: row;
+  align-items: stretch;
+  gap: var(--app-shell-gap);
+  padding: var(--app-shell-inset);
+  height: 100svh;
+  max-height: 100svh;
+}
+
+.imx-app-shell {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+  border: 0 solid var(--app-shell-border);
+  border-radius: var(--app-shell-radius);
+  background: var(--app-shell-bg);
+  backdrop-filter: blur(var(--app-shell-blur));
+  -webkit-backdrop-filter: blur(var(--app-shell-blur));
+}
+
+@media (min-width: 768px) {
+  .imx-app-shell {
+    border-width: 1px;
+    box-shadow: var(--app-shell-shadow);
+  }
+}
+
+.imx-app-main {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  overflow: auto;
+}
+
 .imx-sidebar-slot {
+  display: flex;
+  height: 100%;
   width: 15rem; /* w-60 */
   transition: width 200ms ease-out;
 }
@@ -679,12 +775,23 @@ html[data-sidebar-collapsed="true"] .imx-sidebar-slot {
 }
 
 .imx-sidebar {
+  width: 100%;
   background: var(--sidebar);
 }
 
 .dark .imx-sidebar {
   background: var(--sidebar);
-  box-shadow: inset -1px 0 0 color-mix(in oklab, var(--sidebar-foreground) 4%, transparent);
+}
+
+@media (min-width: 768px) {
+  .imx-sidebar {
+    overflow: hidden;
+    border: 1px solid var(--app-shell-border);
+    border-radius: var(--app-shell-radius);
+    box-shadow: var(--app-shell-shadow);
+    backdrop-filter: blur(var(--app-shell-blur));
+    -webkit-backdrop-filter: blur(var(--app-shell-blur));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -695,48 +802,65 @@ html[data-sidebar-collapsed="true"] .imx-sidebar-slot {
 }
 
 .dark {
-  /* Deep graphite room — Linear-like contrast via brightness, warm-neutral */
-  --background: oklch(0.12 0.004 70);
-  --foreground: oklch(0.96 0.004 85);
-  --card: oklch(0.16 0.005 70);
-  --card-foreground: oklch(0.96 0.004 85);
-  --popover: oklch(0.17 0.005 70);
-  --popover-foreground: oklch(0.96 0.004 85);
-  --primary: oklch(0.96 0.004 85);
-  --primary-foreground: oklch(0.14 0.01 70);
-  --secondary: oklch(0.2 0.006 70);
-  --secondary-foreground: oklch(0.92 0.004 85);
-  --muted: oklch(0.19 0.005 70);
-  --muted-foreground: oklch(0.64 0.01 75);
-  --accent: oklch(0.22 0.008 70);
-  --accent-foreground: oklch(0.96 0.004 85);
+  /* Quiet graphite glass — frosted panels on neutral gray */
+  --background: oklch(0.16 0.004 70);
+  --foreground: oklch(0.96 0.003 85);
+  --card: oklch(0.2 0.004 70);
+  --card-foreground: oklch(0.96 0.003 85);
+  --popover: oklch(0.2 0.004 70);
+  --popover-foreground: oklch(0.96 0.003 85);
+  --primary: oklch(0.96 0.003 85);
+  --primary-foreground: oklch(0.16 0.008 70);
+  --secondary: oklch(0.24 0.005 70);
+  --secondary-foreground: oklch(0.92 0.003 85);
+  --muted: oklch(0.22 0.004 70);
+  --muted-foreground: oklch(0.66 0.008 75);
+  --accent: oklch(0.26 0.006 70);
+  --accent-foreground: oklch(0.96 0.003 85);
   --destructive: oklch(0.7 0.16 22);
-  --border: oklch(1 0 0 / 9%);
-  --input: oklch(1 0 0 / 11%);
-  --ring: oklch(0.72 0.02 70);
-  --sidebar: oklch(0.1 0.004 70);
-  --sidebar-foreground: oklch(0.93 0.004 85);
-  --sidebar-accent: oklch(0.18 0.006 70);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.7 0.012 70);
+  --sidebar: oklch(0.13 0.004 70 / 0.82);
+  --sidebar-foreground: oklch(0.94 0.003 85);
+  --sidebar-accent: oklch(1 0 0 / 0.08);
   --sidebar-accent-foreground: oklch(0.97 0.003 85);
-  --sidebar-border: oklch(1 0 0 / 7%);
-  --sidebar-ring: oklch(0.72 0.02 70);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.7 0.012 70);
 
   --imx-signal: oklch(0.78 0.1 55);
   --imx-signal-soft: color-mix(in oklab, var(--imx-signal) 18%, transparent);
   --imx-signal-fg: oklch(0.16 0.02 55);
 
-  --activity-0: oklch(0.18 0.004 70);
-  --activity-1: oklch(0.32 0.02 60);
-  --activity-2: oklch(0.48 0.04 55);
-  --activity-3: oklch(0.68 0.07 55);
-  --activity-4: oklch(0.86 0.09 55);
+  --activity-0: oklch(0.22 0.003 70);
+  --activity-1: oklch(0.34 0.01 60);
+  --activity-2: oklch(0.48 0.02 55);
+  --activity-3: oklch(0.66 0.04 55);
+  --activity-4: oklch(0.84 0.05 55);
 
-  --surface: color-mix(in oklab, var(--card) 92%, transparent);
-  --surface-strong: color-mix(in oklab, var(--card) 97%, transparent);
-  --surface-float: var(--card);
-  --surface-border: color-mix(in oklab, var(--border) 90%, transparent);
-  --surface-rim: color-mix(in oklab, var(--foreground) 5%, transparent);
-  --surface-elev: oklch(0 0 0 / 0.55);
+  --surface: oklch(1 0 0 / 0.06);
+  --surface-strong: oklch(1 0 0 / 0.1);
+  --surface-float: oklch(1 0 0 / 0.12);
+  --surface-border: oklch(1 0 0 / 0.1);
+  --surface-rim: oklch(1 0 0 / 0.14);
+  --surface-elev: oklch(0 0 0 / 0.5);
+  --surface-shadow:
+    0 1px 0 var(--surface-rim),
+    0 12px 28px -14px var(--surface-elev),
+    0 28px 56px -28px oklch(0 0 0 / 0.4);
+  --surface-shadow-strong:
+    0 1px 0 var(--surface-rim),
+    0 18px 40px -14px var(--surface-elev),
+    0 36px 64px -24px oklch(0 0 0 / 0.5);
+
+  --app-backdrop: oklch(0.1 0.004 70);
+  --app-shell-bg: oklch(0.18 0.004 70 / 0.52);
+  --app-shell-border: oklch(1 0 0 / 0.1);
+  --app-shell-rim: oklch(1 0 0 / 0.12);
+  --app-shell-shadow:
+    0 1px 0 var(--app-shell-rim),
+    0 22px 56px -18px oklch(0 0 0 / 0.55),
+    0 48px 96px -40px oklch(0 0 0 / 0.45);
 
   --glow-pulse: color-mix(in oklab, oklch(1 0 0) 2.5%, transparent);
   --glow-pulse-opacity: 0.09;
@@ -792,36 +916,43 @@ html[data-sidebar-collapsed="true"] .imx-sidebar-slot {
   --font-mono: var(--font-geist-mono);
 }
 
-/* Shared vessels — Things-paper clarity + soft Linear elevation */
+/* Frosted vessels — soft blur on quiet gray */
 .imx-surface {
   border: 1px solid var(--surface-border);
+  border-radius: var(--radius);
   background: var(--surface);
   backdrop-filter: blur(var(--surface-blur));
   -webkit-backdrop-filter: blur(var(--surface-blur));
+  box-shadow: var(--surface-shadow);
   transition:
     border-color 160ms ease,
     background-color 160ms ease,
-    box-shadow 200ms ease;
+    box-shadow 200ms ease,
+    transform 180ms ease;
 }
 
 .imx-surface-strong {
   border: 1px solid var(--surface-border);
+  border-radius: var(--radius);
   background: var(--surface-strong);
   backdrop-filter: blur(var(--surface-blur));
   -webkit-backdrop-filter: blur(var(--surface-blur));
+  box-shadow: var(--surface-shadow);
 }
 
 .imx-surface-float {
   border: 1px solid var(--surface-border);
+  border-radius: calc(var(--radius) + 0.1rem);
   background: var(--surface-float);
-  box-shadow:
-    0 24px 56px -30px var(--surface-elev),
-    0 1px 0 var(--surface-rim),
-    inset 0 1px 0 var(--surface-rim);
+  backdrop-filter: blur(var(--surface-blur));
+  -webkit-backdrop-filter: blur(var(--surface-blur));
+  box-shadow: var(--surface-shadow-strong);
 }
 
 .imx-surface-rim {
-  box-shadow: inset 0 1px 0 var(--surface-rim);
+  box-shadow:
+    inset 0 1px 0 var(--surface-rim),
+    var(--surface-shadow);
 }
 
 .imx-signal {
@@ -847,7 +978,7 @@ html[data-sidebar-collapsed="true"] .imx-sidebar-slot {
   }
 }
 
-/* Page atmosphere — quiet wash behind every stage (Arc/Things calm) */
+/* Page atmosphere — quiet gray wells behind glass cards */
 .imx-page-atmosphere {
   position: relative;
 }
@@ -856,20 +987,20 @@ html[data-sidebar-collapsed="true"] .imx-sidebar-slot {
   content: "";
   pointer-events: none;
   position: absolute;
-  inset: 0 0 auto;
-  height: min(42vh, 22rem);
+  inset: -1rem -0.5rem auto;
+  height: min(60vh, 32rem);
   background:
     radial-gradient(
-      80% 70% at 12% 0%,
-      color-mix(in oklab, var(--imx-signal) 7%, transparent),
+      50% 42% at 14% 4%,
+      color-mix(in oklab, var(--foreground) 4%, transparent) 0%,
       transparent 70%
     ),
     radial-gradient(
-      70% 60% at 88% 8%,
-      color-mix(in oklab, var(--foreground) 3.5%, transparent),
-      transparent 65%
+      42% 36% at 90% 8%,
+      color-mix(in oklab, var(--imx-signal) 6%, transparent) 0%,
+      transparent 68%
     );
-  opacity: 0.9;
+  opacity: 1;
   z-index: 0;
 }
 
@@ -897,10 +1028,8 @@ html[data-sidebar-collapsed="true"] .imx-sidebar-slot {
 .tasks-pulse,
 .settings-pulse,
 .search-hero {
-  border-radius: 1.15rem;
-  box-shadow:
-    0 1px 0 var(--surface-rim),
-    0 18px 40px -28px var(--surface-elev);
+  border-radius: calc(var(--radius) + 0.25rem);
+  box-shadow: var(--surface-shadow);
 }
 
 .imx-pulse-instruments,
@@ -924,7 +1053,7 @@ html[data-sidebar-collapsed="true"] .imx-sidebar-slot {
 .cal-pulse-instruments > *,
 .tasks-pulse-instruments > *,
 .settings-pulse-instruments > * {
-  border-radius: 0.75rem;
+  border-radius: calc(var(--radius) - 0.2rem);
   padding: 0.55rem 0.65rem;
   background: color-mix(in oklab, var(--foreground) 2.5%, transparent);
 }
@@ -941,7 +1070,7 @@ html[data-sidebar-collapsed="true"] .imx-sidebar-slot {
   background: color-mix(in oklab, var(--foreground) 4%, transparent);
 }
 
-/* Stage washes — soft signal bloom (Forest/Things “today” warmth) */
+/* Stage washes — quiet gray wells */
 .goals-stage-wash,
 .habits-stage-wash,
 .notes-stage-wash,
@@ -952,12 +1081,17 @@ html[data-sidebar-collapsed="true"] .imx-sidebar-slot {
 .settings-stage-wash,
 .analytics-stage-wash,
 .search-stage-wash {
-  background: radial-gradient(
-    ellipse 70% 80% at 50% 0%,
-    color-mix(in oklab, var(--imx-signal) 8%, transparent) 0%,
-    color-mix(in oklab, var(--foreground) 3%, transparent) 42%,
-    transparent 72%
-  ) !important;
+  background:
+    radial-gradient(
+      ellipse 55% 48% at 12% 0%,
+      color-mix(in oklab, var(--foreground) 3.5%, transparent) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 46% 40% at 92% 8%,
+      color-mix(in oklab, var(--imx-signal) 5%, transparent) 0%,
+      transparent 68%
+    ) !important;
 }
 
 .dark .goals-stage-wash,
@@ -970,12 +1104,17 @@ html[data-sidebar-collapsed="true"] .imx-sidebar-slot {
 .dark .settings-stage-wash,
 .dark .analytics-stage-wash,
 .dark .search-stage-wash {
-  background: radial-gradient(
-    ellipse 70% 80% at 50% 0%,
-    color-mix(in oklab, var(--imx-signal) 10%, transparent) 0%,
-    color-mix(in oklab, var(--foreground) 4%, transparent) 45%,
-    transparent 72%
-  ) !important;
+  background:
+    radial-gradient(
+      ellipse 55% 48% at 12% 0%,
+      color-mix(in oklab, var(--foreground) 5%, transparent) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 46% 40% at 92% 8%,
+      color-mix(in oklab, var(--imx-signal) 7%, transparent) 0%,
+      transparent 68%
+    ) !important;
 }
 
 .goals-stage-glow,
@@ -988,11 +1127,26 @@ html[data-sidebar-collapsed="true"] .imx-sidebar-slot {
 .settings-stage-glow,
 .analytics-stage-glow,
 .search-stage-glow {
+  opacity: 0.45 !important;
   background: radial-gradient(
     ellipse at center,
-    color-mix(in oklab, var(--imx-signal) 7%, transparent) 0%,
-    transparent 70%
+    color-mix(in oklab, var(--imx-signal) 5%, transparent) 0%,
+    transparent 72%
   ) !important;
+}
+
+/* Shared stage content rhythm */
+.goals-stage-content,
+.habits-stage-content,
+.notes-stage-content,
+.books-stage-content,
+.review-stage-content,
+.cal-stage-content,
+.tasks-stage-content,
+.settings-stage-content,
+.analytics-stage-content,
+.search-stage-content {
+  gap: var(--stage-gap) !important;
 }
 
 /* ——— Glow policy: no white edge bloom on vessels ——— */
@@ -1048,9 +1202,7 @@ html[data-sidebar-collapsed="true"] .imx-sidebar-slot {
 .search-hero,
 .focus-panel,
 .dash-stage {
-  box-shadow:
-    inset 0 1px 0 var(--surface-rim),
-    0 22px 44px -32px var(--surface-elev) !important;
+  box-shadow: var(--surface-shadow) !important;
 }
 
 .cal-stage-glow,
@@ -1100,7 +1252,20 @@ html[data-sidebar-collapsed="true"] .imx-sidebar-slot {
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply text-foreground antialiased;
+    background-color: var(--app-backdrop);
+    background-image:
+      radial-gradient(
+        70% 50% at 12% -8%,
+        color-mix(in oklab, var(--foreground) 4%, transparent),
+        transparent 58%
+      ),
+      radial-gradient(
+        55% 40% at 96% 0%,
+        color-mix(in oklab, var(--imx-signal) 7%, transparent),
+        transparent 55%
+      );
+    background-attachment: fixed;
   }
 
   ::selection {
@@ -2322,7 +2487,7 @@ html[data-focus-session] body {
   min-height: 100%;
 }
 
-/* Full-page stage wash — quiet graphite with a soft desk light */
+/* Quiet gray desk field */
 .dash-page-wash {
   pointer-events: none;
   position: absolute;
@@ -2330,43 +2495,40 @@ html[data-focus-session] body {
   z-index: 0;
   background:
     radial-gradient(
-      42% 28% at 12% 0%,
-      color-mix(in oklab, var(--foreground) 4%, transparent) 0%,
-      transparent 72%
+      52% 40% at 10% 0%,
+      color-mix(in oklab, var(--foreground) 3.5%, transparent) 0%,
+      transparent 68%
     ),
     radial-gradient(
-      48% 34% at 92% 4%,
-      color-mix(in oklab, var(--imx-signal) 7%, transparent) 0%,
-      transparent 68%
+      46% 36% at 94% 8%,
+      color-mix(in oklab, var(--imx-signal) 6%, transparent) 0%,
+      transparent 66%
     ),
     linear-gradient(
       180deg,
-      color-mix(in oklab, var(--foreground) 2%, var(--background)) 0%,
-      var(--background) 42%,
-      color-mix(in oklab, var(--foreground) 0.9%, var(--background)) 100%
+      color-mix(in oklab, var(--background) 96%, white) 0%,
+      var(--background) 100%
     );
 }
 
 .dark .dash-page-wash {
   background:
     radial-gradient(
-      44% 30% at 10% 0%,
+      52% 40% at 12% 0%,
       color-mix(in oklab, var(--foreground) 5%, transparent) 0%,
-      transparent 70%
+      transparent 68%
     ),
     radial-gradient(
-      50% 36% at 94% 2%,
-      color-mix(in oklab, var(--imx-signal) 9%, transparent) 0%,
+      46% 36% at 92% 6%,
+      color-mix(in oklab, var(--imx-signal) 8%, transparent) 0%,
       transparent 66%
     ),
     linear-gradient(
       180deg,
-      color-mix(in oklab, var(--foreground) 2.8%, var(--background)) 0%,
-      var(--background) 44%,
-      color-mix(in oklab, var(--foreground) 1.4%, var(--background)) 100%
+      color-mix(in oklab, var(--background) 92%, black) 0%,
+      var(--background) 100%
     );
 }
-
 
 .dash-page-content {
   position: relative;
@@ -2376,12 +2538,12 @@ html[data-focus-session] body {
   flex-direction: column;
   width: 100%;
   min-width: 0;
-  gap: 1.35rem;
+  gap: var(--page-gap);
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
   .dash-page-content {
-    gap: 1.65rem;
+    gap: 2rem;
   }
 }
 
@@ -2404,6 +2566,69 @@ html[data-focus-session] body {
   display: none;
 }
 
+.dash-desk-week {
+  width: 100%;
+}
+
+.dash-desk-board,
+.imx-desk-board {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  width: 100%;
+  align-items: stretch;
+}
+
+.dash-desk-today,
+.dash-desk-side {
+  min-width: 0;
+  min-height: 0;
+}
+
+.dash-desk-today {
+  min-height: 22rem;
+}
+
+.dash-desk-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.dash-desk-side > * {
+  min-height: 0;
+}
+
+@media (min-width: 960px) {
+  .dash-desk-board,
+  .imx-desk-board {
+    grid-template-columns: minmax(0, 1.75fr) minmax(17rem, 1fr);
+    gap: 1.15rem;
+  }
+
+  .dash-desk-board {
+    min-height: min(30rem, 54vh);
+  }
+
+  .dash-desk-today {
+    min-height: 0;
+    height: 100%;
+  }
+
+  .dash-desk-side {
+    height: 100%;
+  }
+
+  .dash-desk-side > .dash-habits {
+    flex: 1.2;
+  }
+
+  .dash-desk-side > .dash-spot-panel {
+    flex: 0.8;
+    min-height: 10rem;
+  }
+}
+
 /* Masthead */
 .dash-masthead {
   width: 100%;
@@ -2412,7 +2637,7 @@ html[data-focus-session] body {
 .dash-masthead-top {
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
+  gap: 1rem;
 }
 
 @media (min-width: 640px) {
@@ -2445,23 +2670,23 @@ html[data-focus-session] body {
 }
 
 .dash-masthead-title {
-  margin-top: 0.6rem;
-  font-size: clamp(2.05rem, 3.6vw, 2.9rem);
+  margin-top: 0.55rem;
+  font-size: clamp(1.85rem, 3.2vw, 2.45rem);
   font-weight: 650;
-  letter-spacing: -0.048em;
-  line-height: 1.02;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
   color: var(--foreground);
 }
 
 .dash-masthead-name {
-  color: color-mix(in oklab, var(--foreground) 82%, var(--imx-signal));
+  color: color-mix(in oklab, var(--foreground) 84%, var(--imx-signal));
 }
 
 .dash-masthead-story {
-  margin-top: 0.6rem;
+  margin-top: 0.5rem;
   max-width: 28rem;
-  font-size: 0.9375rem;
-  line-height: 1.5;
+  font-size: 0.9rem;
+  line-height: 1.45;
   color: color-mix(in oklab, var(--muted-foreground) 94%, transparent);
 }
 
@@ -2503,27 +2728,23 @@ html[data-focus-session] body {
   color: var(--foreground);
 }
 
-/* KPI status rail — numbers without card chrome */
+/* KPI cards — separate floating tiles like clean dashboards */
 .dash-kpis {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0;
+  gap: 0.75rem;
   width: 100%;
-  padding: 0.15rem;
-  border-radius: 1.05rem;
-  border: 1px solid color-mix(in oklab, var(--border) 48%, transparent);
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in oklab, var(--foreground) 2.4%, var(--card)) 0%,
-      color-mix(in oklab, var(--card) 72%, transparent) 100%
-    );
-  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--foreground) 4%, transparent);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 900px) {
   .dash-kpis {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
   }
 }
 
@@ -2532,30 +2753,10 @@ html[data-focus-session] body {
   position: relative;
 }
 
-.dash-kpis > *:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  top: 18%;
-  right: 0;
-  bottom: 18%;
-  width: 1px;
-  background: color-mix(in oklab, var(--border) 55%, transparent);
-}
-
-@media (max-width: 767px) {
-  .dash-kpis > *:nth-child(2n)::after {
-    display: none;
-  }
-
-  .dash-kpis > *:nth-child(-n + 2)::before {
-    content: "";
-    position: absolute;
-    left: 12%;
-    right: 12%;
-    bottom: 0;
-    height: 1px;
-    background: color-mix(in oklab, var(--border) 50%, transparent);
-  }
+.dash-kpis > *:not(:last-child)::after,
+.dash-kpis > *::before {
+  content: none;
+  display: none;
 }
 
 .dash-kpi {
@@ -2563,43 +2764,48 @@ html[data-focus-session] body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 0.35rem;
+  gap: 0.4rem;
   height: 100%;
-  min-height: 4.75rem;
-  padding: 0.85rem 1rem;
+  min-height: 5.25rem;
+  padding: 1rem 1.15rem;
   overflow: hidden;
-  border-radius: 0.85rem;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
+  border-radius: calc(var(--radius) + 0.1rem);
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  box-shadow: var(--surface-shadow);
+  backdrop-filter: blur(var(--surface-blur));
+  -webkit-backdrop-filter: blur(var(--surface-blur));
   transition:
     background-color 160ms ease,
-    transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    border-color 160ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
 }
 
 .dark .dash-kpi {
-  background: transparent;
+  background: var(--surface);
+  border-color: var(--surface-border);
 }
 
 .dash-kpi:hover {
-  transform: none;
-  background: color-mix(in oklab, var(--foreground) 3.5%, transparent);
-  border-color: transparent;
-  box-shadow: none;
+  transform: translateY(-1px);
+  background: var(--surface-float);
+  border-color: color-mix(in oklab, var(--border) 75%, transparent);
+  box-shadow: var(--surface-shadow-strong);
 }
 
 .dash-kpi-label {
-  font-size: 0.625rem;
-  font-weight: 550;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: color-mix(in oklab, var(--muted-foreground) 88%, transparent);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: color-mix(in oklab, var(--muted-foreground) 92%, transparent);
 }
 
 .dash-kpi-value {
-  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
   font-weight: 650;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.04em;
   line-height: 1;
   font-variant-numeric: tabular-nums;
   color: var(--foreground);
@@ -2629,10 +2835,13 @@ html[data-focus-session] body {
 .dash-alert {
   display: flex;
   width: 100%;
-  border-radius: 1rem;
-  border: 1px solid color-mix(in oklab, var(--border) 48%, transparent);
-  background: color-mix(in oklab, var(--card) 68%, transparent);
-  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+  border-radius: var(--radius);
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  box-shadow: var(--surface-shadow);
+  backdrop-filter: blur(var(--surface-blur));
+  -webkit-backdrop-filter: blur(var(--surface-blur));
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
 }
 
 .dash-continue {
@@ -2713,57 +2922,40 @@ html[data-focus-session] body {
   display: none;
 }
 
-/* Panels / tiles */
+/* Frosted dashboard panels */
 .dash-panel {
   position: relative;
   height: 100%;
   overflow: hidden;
-  border-radius: 1.2rem;
-  border: 1px solid color-mix(in oklab, var(--border) 50%, transparent);
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in oklab, var(--foreground) 1.6%, var(--card)) 0%,
-      color-mix(in oklab, var(--card) 82%, transparent) 100%
-    );
-  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--foreground) 3.5%, transparent);
-  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  border-radius: calc(var(--radius) + 0.15rem);
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  box-shadow: var(--surface-shadow);
+  backdrop-filter: blur(var(--surface-blur));
+  -webkit-backdrop-filter: blur(var(--surface-blur));
+  transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
 .dark .dash-panel {
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in oklab, var(--foreground) 3.2%, var(--card)) 0%,
-      color-mix(in oklab, var(--card) 78%, transparent) 100%
-    );
-  border-color: color-mix(in oklab, var(--border) 62%, transparent);
+  background: var(--surface);
+  border-color: var(--surface-border);
+  box-shadow: var(--surface-shadow);
+}
+
+.dash-today {
+  min-height: 22rem;
+}
+
+.dash-habits {
+  min-height: 12.5rem;
+}
+
+.dash-spot-panel {
+  min-height: 9.5rem;
 }
 
 .dash-panel-primary {
-  min-height: 24rem;
-  border-color: color-mix(in oklab, var(--foreground) 10%, var(--border));
-  background:
-    linear-gradient(
-      165deg,
-      color-mix(in oklab, var(--foreground) 3.2%, var(--card)) 0%,
-      color-mix(in oklab, var(--card) 92%, transparent) 48%,
-      color-mix(in oklab, var(--imx-signal) 3%, var(--card)) 100%
-    );
-  box-shadow:
-    inset 0 1px 0 color-mix(in oklab, var(--foreground) 5%, transparent),
-    0 18px 40px -28px color-mix(in oklab, var(--foreground) 28%, transparent);
-}
-
-.dark .dash-panel-primary {
-  background:
-    linear-gradient(
-      165deg,
-      color-mix(in oklab, var(--foreground) 5%, var(--card)) 0%,
-      color-mix(in oklab, var(--card) 84%, transparent) 52%,
-      color-mix(in oklab, var(--imx-signal) 5%, var(--card)) 100%
-    );
-  border-color: color-mix(in oklab, var(--foreground) 14%, var(--border));
+  min-height: 0;
 }
 
 .dash-panel-eyebrow {
@@ -2992,6 +3184,233 @@ html[data-focus-session] body {
     opacity: 1;
     transform: scale(1);
   }
+}
+
+/* Week instrument — the desk’s one rich visual */
+.dash-week {
+  width: 100%;
+  border-radius: calc(var(--radius) + 0.15rem);
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  box-shadow: var(--surface-shadow);
+  backdrop-filter: blur(var(--surface-blur));
+  -webkit-backdrop-filter: blur(var(--surface-blur));
+  padding: 1.15rem 1.2rem 1.05rem;
+}
+
+.dark .dash-week {
+  background: var(--surface);
+}
+
+.dash-week-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.dash-week-title {
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  color: var(--foreground);
+}
+
+.dash-week-sub {
+  margin-top: 0.2rem;
+  font-size: 0.75rem;
+  color: color-mix(in oklab, var(--muted-foreground) 92%, transparent);
+}
+
+.dash-week-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.dash-week-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+
+.dash-week-swatch {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 0.15rem;
+}
+
+.dash-week-swatch-tasks {
+  background: color-mix(in oklab, var(--foreground) 42%, transparent);
+}
+
+.dash-week-swatch-focus {
+  background: color-mix(in oklab, var(--imx-signal) 72%, var(--foreground));
+}
+
+.dash-week-chart {
+  position: relative;
+  min-height: 9.5rem;
+}
+
+.dash-week-grid {
+  pointer-events: none;
+  position: absolute;
+  inset: 1.4rem 0 1.65rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.dash-week-grid > span {
+  display: block;
+  height: 1px;
+  background: color-mix(in oklab, var(--border) 42%, transparent);
+}
+
+.dash-week-cols {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.45rem;
+  align-items: end;
+  min-height: 10rem;
+}
+
+.dash-week-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  height: 100%;
+  padding: 0.2rem 0.15rem;
+  border-radius: 0.7rem;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 140ms ease;
+}
+
+.dash-week-col:hover {
+  background: color-mix(in oklab, var(--foreground) 3%, transparent);
+}
+
+.dash-week-col-today {
+  background: color-mix(in oklab, var(--imx-signal) 7%, transparent);
+}
+
+.dash-week-col-today:hover {
+  background: color-mix(in oklab, var(--imx-signal) 10%, transparent);
+}
+
+.dash-week-count {
+  font-size: 0.6875rem;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: color-mix(in oklab, var(--muted-foreground) 70%, transparent);
+}
+
+.dash-week-bar-track {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  flex: 1;
+  min-height: 6rem;
+}
+
+.dash-week-bar {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 2.1rem;
+  min-height: 0.25rem;
+  border-radius: 0.4rem 0.4rem 0.18rem 0.18rem;
+  align-self: flex-end;
+}
+
+.dash-week-bar-active {
+  background: color-mix(in oklab, var(--foreground) 34%, transparent);
+}
+
+.dash-week-bar-today {
+  background: color-mix(in oklab, var(--imx-signal) 42%, var(--foreground));
+}
+
+.dash-week-bar-empty {
+  background: color-mix(in oklab, var(--foreground) 9%, transparent);
+}
+
+.dash-week-bar-focus-ink {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: color-mix(in oklab, var(--imx-signal) 55%, transparent);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.dash-week-label {
+  font-size: 0.625rem;
+  font-weight: 550;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--muted-foreground) 88%, transparent);
+}
+
+.dash-week-label-today {
+  color: var(--foreground);
+}
+
+.dash-week-heat {
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid color-mix(in oklab, var(--border) 40%, transparent);
+}
+
+.dash-week-heat-grid {
+  display: grid;
+  grid-template-columns: repeat(28, minmax(0, 1fr));
+  grid-template-rows: 0.45rem;
+  grid-auto-flow: row;
+  gap: 2px;
+  height: 0.45rem;
+}
+
+.dash-week-empty {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+}
+
+.dash-spot-meter {
+  display: block;
+  height: 3px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--foreground) 8%, transparent);
+}
+
+.dash-spot-meter > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: color-mix(in oklab, var(--foreground) 45%, transparent);
+}
+
+.dash-spot-meter-inline {
+  max-width: 7rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3443,7 +3862,8 @@ html[data-focus-session] body {
 }
 
 .dash-week-today {
-  box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 18%, transparent);
+  outline: 1px solid color-mix(in oklab, var(--imx-signal) 28%, var(--border));
+  outline-offset: 0;
 }
 
 .dash-focus-cta {
@@ -5811,25 +6231,18 @@ html[data-focus-session] body {
 }
 
 .focus-surface {
-  border-radius: 1.15rem;
-  border: 1px solid color-mix(in oklab, var(--border) 58%, transparent);
-  background:
-    linear-gradient(
-      165deg,
-      color-mix(in oklab, var(--foreground) 3.5%, var(--card)) 0%,
-      color-mix(in oklab, var(--card) 88%, transparent) 100%
-    );
-  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--foreground) 5%, transparent);
+  border-radius: calc(var(--radius) + 0.15rem);
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  box-shadow: var(--surface-shadow);
+  backdrop-filter: blur(var(--surface-blur));
+  -webkit-backdrop-filter: blur(var(--surface-blur));
   padding: 1.15rem 1.2rem;
 }
 
 .dark .focus-surface {
-  background:
-    linear-gradient(
-      165deg,
-      color-mix(in oklab, var(--foreground) 5%, var(--card)) 0%,
-      color-mix(in oklab, var(--card) 80%, transparent) 100%
-    );
+  background: var(--surface);
+  border-color: var(--surface-border);
 }
 
 .focus-desk-pulse .focus-companion > .relative {
@@ -5851,24 +6264,17 @@ html[data-focus-session] body {
   height: 100%;
   min-height: 100%;
   padding: 1.35rem 1.4rem 1.45rem;
-  border-radius: 1.25rem;
-  border: 1px solid color-mix(in oklab, var(--border) 58%, transparent);
-  background:
-    linear-gradient(
-      165deg,
-      color-mix(in oklab, var(--foreground) 3.5%, var(--card)) 0%,
-      color-mix(in oklab, var(--card) 88%, transparent) 100%
-    );
-  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--foreground) 5%, transparent);
+  border-radius: calc(var(--radius) + 0.25rem);
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  box-shadow: var(--surface-shadow);
+  backdrop-filter: blur(var(--surface-blur));
+  -webkit-backdrop-filter: blur(var(--surface-blur));
 }
 
 .dark .focus-board {
-  background:
-    linear-gradient(
-      165deg,
-      color-mix(in oklab, var(--foreground) 5%, var(--card)) 0%,
-      color-mix(in oklab, var(--card) 80%, transparent) 100%
-    );
+  background: var(--surface);
+  border-color: var(--surface-border);
 }
 
 .focus-board-live {

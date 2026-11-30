@@ -427,6 +427,25 @@ async function loadDashboardData(
     .gte("due_date", weekStartStr)
     .lte("due_date", weekEndStr);
 
+  const weekFocusBounds = timeZone
+    ? {
+        start: zonedDayBounds(weekStartStr, timeZone).start,
+        end: zonedDayBounds(weekEndStr, timeZone).end,
+      }
+    : {
+        start: new Date(`${weekStartStr}T00:00:00.000Z`),
+        end: new Date(
+          `${addDaysToDateString(weekEndStr, 1)}T00:00:00.000Z`,
+        ),
+      };
+
+  let weekFocusQ = supabase
+    .from("focus_sessions")
+    .select("started_at, actual_seconds")
+    .eq("mode", "focus")
+    .gte("started_at", weekFocusBounds.start.toISOString())
+    .lt("started_at", weekFocusBounds.end.toISOString());
+
   // Full habit history — one round-trip for accurate streaks + activity days.
   let habitLogsQ = supabase
     .from("habit_logs")
@@ -445,6 +464,7 @@ async function loadDashboardData(
     overdueListQ = overdueListQ.eq("user_id", scopedUserId);
     nextTasksQ = nextTasksQ.eq("user_id", scopedUserId);
     weekOpenQ = weekOpenQ.eq("user_id", scopedUserId);
+    weekFocusQ = weekFocusQ.eq("user_id", scopedUserId);
     habitLogsQ = habitLogsQ.eq("user_id", scopedUserId);
   }
 
@@ -465,6 +485,7 @@ async function loadDashboardData(
     overdueListResult,
     nextTasksResult,
     weekOpenResult,
+    weekFocusResult,
     activity,
     extras,
   ] = await Promise.all([
@@ -480,6 +501,7 @@ async function loadDashboardData(
     overdueListQ,
     nextTasksQ,
     weekOpenQ,
+    weekFocusQ,
     habitLogsPromise.then((logs) =>
       loadActivity(
         supabase,
@@ -519,6 +541,17 @@ async function loadDashboardData(
     weekCounts.set(row.due_date, (weekCounts.get(row.due_date) ?? 0) + 1);
   }
 
+  const weekFocusMinutes = new Map<string, number>();
+  const bucketFocus = (iso: string) =>
+    timeZone
+      ? toDateStringInZone(new Date(iso), timeZone)
+      : toDateString(new Date(iso));
+  for (const row of weekFocusResult.data ?? []) {
+    const date = bucketFocus(row.started_at);
+    const minutes = Math.max(0, Math.round((row.actual_seconds ?? 0) / 60));
+    weekFocusMinutes.set(date, (weekFocusMinutes.get(date) ?? 0) + minutes);
+  }
+
   const week = weekDateStrs.map((dateStr) => {
     const noon = new Date(`${dateStr}T12:00:00.000Z`);
     return {
@@ -533,6 +566,7 @@ async function loadDashboardData(
         timeZone: "UTC",
       }),
       task_count: weekCounts.get(dateStr) ?? 0,
+      focus_minutes: weekFocusMinutes.get(dateStr) ?? 0,
       is_today: dateStr === todayStr,
     };
   });
@@ -583,7 +617,7 @@ export const getDashboardData = cache(async (): Promise<DashboardData> => {
   try {
     if (userIdForAdminCache) {
       return await cachedQuery(
-        ["dashboard", userIdForAdminCache, "v14", todayStr],
+        ["dashboard", userIdForAdminCache, "v15", todayStr],
         [cacheTags.dashboard(userIdForAdminCache)],
         CACHE_TTL.dashboard,
         async () => loadDashboardData(userIdForAdminCache),

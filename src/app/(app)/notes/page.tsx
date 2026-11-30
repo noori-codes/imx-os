@@ -31,16 +31,21 @@ async function NotesBody() {
   return (
     <AppPageFrame>
       <NotesStage>
-        <NotesPulse
-          journal={todayJournal}
-          noteCount={plainNotes}
-          journalCount={journals}
-          words={words}
-        />
-
-        <SectionReveal delay={REVEAL_DELAY[1]}>
-          <NoteLibrary notes={notes} />
-        </SectionReveal>
+        <section className="imx-desk-board">
+          <div className="dash-desk-today">
+            <SectionReveal delay={REVEAL_DELAY[1]}>
+              <NoteLibrary notes={notes} />
+            </SectionReveal>
+          </div>
+          <div className="dash-desk-side">
+            <NotesPulse
+              journal={todayJournal}
+              noteCount={plainNotes}
+              journalCount={journals}
+              words={words}
+            />
+          </div>
+        </section>
       </NotesStage>
     </AppPageFrame>
   );

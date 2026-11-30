@@ -23,7 +23,7 @@ type HeaderProps = {
  */
 export function Header({ title, description, chrome = false }: HeaderProps) {
   return (
-    <header className="sticky top-0 z-10 flex h-12 items-center justify-between gap-3 border-b border-border/60 bg-background/90 px-4 backdrop-blur-md supports-[backdrop-filter]:bg-background/70 md:px-6">
+    <header className="sticky top-0 z-10 flex h-12 items-center justify-between gap-3 border-b border-border/30 bg-background/55 px-4 backdrop-blur-xl supports-[backdrop-filter]:bg-background/40 md:px-6">
       <div className="flex min-w-0 items-center gap-2.5">
         <Link
           href="/dashboard"

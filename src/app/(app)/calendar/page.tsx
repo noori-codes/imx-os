@@ -76,14 +76,17 @@ async function CalendarBody({
     <AppPageFrame>
       <CalendarStage>
         <CalendarKeyboardNav view={view} date={selectedDate} />
-        <CalendarPulse
-          view={view}
-          date={selectedDate}
-          data={data}
-          inViewDates={inViewDates}
-        />
 
         <CalDayDockScroll date={selectedDate} />
+
+        <div className="xl:hidden">
+          <CalendarPulse
+            view={view}
+            date={selectedDate}
+            data={data}
+            inViewDates={inViewDates}
+          />
+        </div>
 
         <SectionReveal
           delay={REVEAL_DELAY[1]}
@@ -120,17 +123,27 @@ async function CalendarBody({
             </div>
           </div>
 
-          <SectionReveal
-            id="cal-day-dock"
-            delay={REVEAL_DELAY[2]}
-            className="min-h-0 scroll-mt-20 sm:min-h-[22rem] xl:sticky xl:top-4 xl:min-h-[min(70vh,40rem)]"
-          >
-            <CalendarDayPanel
-              date={selectedDate}
-              items={selectedItems}
-              compose={compose}
-            />
-          </SectionReveal>
+          <div className="flex min-h-0 flex-col gap-4">
+            <div className="hidden xl:block">
+              <CalendarPulse
+                view={view}
+                date={selectedDate}
+                data={data}
+                inViewDates={inViewDates}
+              />
+            </div>
+            <SectionReveal
+              id="cal-day-dock"
+              delay={REVEAL_DELAY[2]}
+              className="min-h-0 scroll-mt-20 sm:min-h-[22rem] xl:sticky xl:top-4 xl:min-h-[min(70vh,40rem)]"
+            >
+              <CalendarDayPanel
+                date={selectedDate}
+                items={selectedItems}
+                compose={compose}
+              />
+            </SectionReveal>
+          </div>
         </SectionReveal>
       </CalendarStage>
     </AppPageFrame>

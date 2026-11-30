@@ -43,17 +43,17 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
       <IdleRoutePrefetch />
       <CaptureHotkey />
       <ClientShell>
-        <div className="flex min-h-svh">
+        <div className="imx-app-frame">
           <div className="imx-sidebar-slot hidden shrink-0 md:block">
             <Sidebar />
           </div>
-          <div className="flex min-h-svh min-w-0 flex-1 flex-col">
+          <div className="imx-app-shell">
             <Suspense fallback={null}>
               <NavigationProgress />
             </Suspense>
             <main
               id="main-content"
-              className="flex min-h-0 min-w-0 flex-1 flex-col"
+              className="imx-app-main"
             >
               {children}
             </main>

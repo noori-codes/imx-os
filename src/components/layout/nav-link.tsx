@@ -55,11 +55,11 @@ export function NavLink({
         "group/nav relative flex items-center outline-none transition-colors duration-150",
         "focus-visible:ring-2 focus-visible:ring-sidebar-ring",
         collapsed
-          ? "mx-auto size-8 justify-center rounded-md"
-          : "h-8 gap-2 rounded-md px-2 text-[13px]",
+          ? "mx-auto size-8 justify-center rounded-xl"
+          : "h-9 gap-2.5 rounded-xl px-2.5 text-[13px]",
         isActive
           ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
-          : "text-sidebar-foreground/65 hover:bg-sidebar-accent/70 hover:text-sidebar-foreground",
+          : "text-sidebar-foreground/70 hover:bg-sidebar-accent/80 hover:text-sidebar-foreground",
       )}
     >
       <Icon

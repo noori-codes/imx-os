@@ -78,67 +78,71 @@ export function TasksBoard({
   );
 
   return (
-    <div className="flex flex-col gap-6">
-      <TasksPulse stats={pulseStats} focusNext={focusNext} />
-
-      <SectionReveal
-        delay={REVEAL_DELAY[1]}
-        className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between"
-      >
-        <TasksViewTabs active={view} counts={counts} />
-        <div className="relative min-w-0 sm:max-w-xs lg:w-72">
-          <Search className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search tasks…"
-            className="h-9 border-surface-border bg-surface pl-9"
-            aria-label="Search tasks"
-          />
-        </div>
-      </SectionReveal>
-
-      <SectionReveal delay={REVEAL_DELAY[2]}>
-        <div
-          id="tasks-composer"
-          className="tasks-composer relative overflow-hidden rounded-2xl imx-surface imx-surface-rim p-4 sm:p-5"
+    <section className="imx-desk-board">
+      <div className="dash-desk-today flex flex-col gap-6">
+        <SectionReveal
+          delay={REVEAL_DELAY[1]}
+          className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between"
         >
-          <div className="tasks-composer-glow" aria-hidden />
-          <div className="relative z-1">
-            <div className="mb-3">
-              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
-                Capture
-              </p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Add fast. Schedule with chips. Press{" "}
-                <kbd className="rounded border border-border/60 bg-muted/50 px-1.5 py-0.5 font-mono text-[10px]">
-                  N
-                </kbd>{" "}
-                to focus.
-              </p>
-            </div>
-            <TaskForm
-              projects={projects}
-              variant="quick"
-              autoFocusTitle={focusComposer}
+          <TasksViewTabs active={view} counts={counts} />
+          <div className="relative min-w-0 sm:max-w-xs lg:w-72">
+            <Search className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search tasks…"
+              className="h-9 border-surface-border bg-surface pl-9"
+              aria-label="Search tasks"
             />
           </div>
-        </div>
-      </SectionReveal>
+        </SectionReveal>
 
-      <SectionReveal delay={REVEAL_DELAY[3]}>
-        <TaskList
-          tasks={filtered}
-          view={view}
-          mode="smart"
-          todayFocus={todayFocus}
-          searching={query.trim().length > 0}
-          projects={projects}
-          boardOpenCount={pulseStats.openCount}
-          inboxCount={counts.inbox}
-          optimistic={optimistic}
-        />
-      </SectionReveal>
-    </div>
+        <SectionReveal delay={REVEAL_DELAY[2]}>
+          <div
+            id="tasks-composer"
+            className="tasks-composer relative overflow-hidden rounded-2xl imx-surface imx-surface-rim p-4 sm:p-5"
+          >
+            <div className="tasks-composer-glow" aria-hidden />
+            <div className="relative z-1">
+              <div className="mb-3">
+                <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                  Capture
+                </p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Add fast. Schedule with chips. Press{" "}
+                  <kbd className="rounded border border-border/60 bg-muted/50 px-1.5 py-0.5 font-mono text-[10px]">
+                    N
+                  </kbd>{" "}
+                  to focus.
+                </p>
+              </div>
+              <TaskForm
+                projects={projects}
+                variant="quick"
+                autoFocusTitle={focusComposer}
+              />
+            </div>
+          </div>
+        </SectionReveal>
+
+        <SectionReveal delay={REVEAL_DELAY[3]}>
+          <TaskList
+            tasks={filtered}
+            view={view}
+            mode="smart"
+            todayFocus={todayFocus}
+            searching={query.trim().length > 0}
+            projects={projects}
+            boardOpenCount={pulseStats.openCount}
+            inboxCount={counts.inbox}
+            optimistic={optimistic}
+          />
+        </SectionReveal>
+      </div>
+
+      <div className="dash-desk-side">
+        <TasksPulse stats={pulseStats} focusNext={focusNext} />
+      </div>
+    </section>
   );
 }

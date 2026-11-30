@@ -111,7 +111,7 @@ export function NavigationProgress() {
 
   return (
     <div
-      className="pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5 overflow-hidden bg-foreground/10"
+      className="pointer-events-none absolute inset-x-0 top-0 z-50 h-0.5 overflow-hidden bg-foreground/10"
       role="progressbar"
       aria-label={stuck ? "Still loading page" : "Loading page"}
       aria-busy="true"

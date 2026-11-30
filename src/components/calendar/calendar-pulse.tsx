@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 
-import { ProgressRing } from "@/components/dashboard/progress-ring";
 import { SectionReveal } from "@/components/motion/section-reveal";
 import { calendarHref, findCalendarNextUp } from "@/lib/calendar";
 import {
@@ -122,14 +121,11 @@ export function CalendarPulse({
     <SectionReveal emphasize>
       <section
         className={cn(
-          "cal-pulse relative overflow-hidden rounded-2xl imx-surface px-5 py-6 sm:px-7 sm:py-8",
+          "cal-pulse rounded-2xl imx-surface imx-surface-float px-4 py-4 sm:px-5 sm:py-5",
         copy.clear && "cal-pulse-sealed",
       )}
     >
-      <div className="cal-pulse-vignette" aria-hidden />
-      <div className="cal-pulse-glow" aria-hidden />
-
-      <div className="relative z-1 flex flex-col gap-6">
+      <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
             <p className="imx-pulse-eyebrow">
@@ -189,8 +185,8 @@ export function CalendarPulse({
           </div>
         </div>
 
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
-          <div className="min-w-0 flex-1 text-center sm:text-left">
+        <div className="flex flex-col gap-4">
+          <div className="min-w-0 text-center sm:text-left">
             <h3 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
               {copy.title}
             </h3>
@@ -238,7 +234,7 @@ export function CalendarPulse({
               </p>
             ) : null}
 
-            <div className="cal-pulse-instruments mt-5 grid grid-cols-3 gap-4 sm:max-w-sm">
+            <div className="cal-pulse-instruments mt-5 grid grid-cols-2 gap-3 sm:max-w-md sm:grid-cols-4">
               <div>
                 <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
                   Events
@@ -263,28 +259,21 @@ export function CalendarPulse({
                   {summary.journals > 0 ? summary.journals : "—"}
                 </p>
               </div>
+              <div>
+                <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                  Busy
+                </p>
+                <p className="mt-1 text-lg font-semibold tabular-nums tracking-tight">
+                  {summary.totalDays === 0
+                    ? "—"
+                    : `${summary.busyDays}/${summary.totalDays}`}
+                </p>
+                <p className="mt-0.5 text-[10px] text-muted-foreground">
+                  {copy.clear ? "clear" : summary.totalDays > 0 ? `${progress}%` : "—"}
+                </p>
+              </div>
             </div>
           </div>
-
-          <ProgressRing
-            value={progress}
-            size={128}
-            stroke={7}
-            sealed={copy.clear || progress >= 100}
-            featured
-            className="mx-auto sm:mx-0"
-          >
-            <div className="flex flex-col items-center justify-center text-center">
-              <p className="text-2xl font-semibold tabular-nums tracking-tight sm:text-3xl">
-                {summary.totalDays === 0
-                  ? "—"
-                  : `${summary.busyDays}/${summary.totalDays}`}
-              </p>
-              <p className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-                {copy.clear ? "clear" : "busy"}
-              </p>
-            </div>
-          </ProgressRing>
         </div>
       </div>
       </section>

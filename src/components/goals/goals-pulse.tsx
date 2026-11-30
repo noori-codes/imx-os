@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
-import { ProgressRing } from "@/components/dashboard/progress-ring";
 import { SectionReveal } from "@/components/motion/section-reveal";
 import {
   goalMotion,
@@ -66,23 +65,16 @@ export function GoalsPulse({ stats }: GoalsPulseProps) {
   const spotlight = stats.spotlight;
   const spotlightProgress = spotlight ? goalProgressPercent(spotlight) : 0;
   const spotlightHasTasks = Boolean(spotlight && spotlight.task_count > 0);
-  const ringValue =
-    spotlightHasTasks
-      ? spotlightProgress
-      : stats.momentum ?? 0;
 
   return (
     <SectionReveal emphasize>
       <section
         className={cn(
-          "goals-pulse relative overflow-hidden rounded-2xl imx-surface px-5 py-6 sm:px-7 sm:py-8",
+          "goals-pulse rounded-2xl imx-surface imx-surface-float px-4 py-4 sm:px-5 sm:py-5",
           copy.sealed && "goals-pulse-sealed",
         )}
       >
-      <div className="goals-pulse-vignette" aria-hidden />
-      <div className="goals-pulse-glow" aria-hidden />
-
-      <div className="relative z-1 flex flex-col gap-6">
+      <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0 text-center sm:text-left">
             <p className="imx-pulse-eyebrow">
@@ -102,8 +94,8 @@ export function GoalsPulse({ stats }: GoalsPulseProps) {
           </div>
         </div>
 
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
-          <div className="min-w-0 flex-1 text-center sm:text-left">
+        <div className="flex flex-col gap-4">
+          <div className="min-w-0 text-center sm:text-left">
             <h3 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
               {copy.title}
             </h3>
@@ -111,7 +103,7 @@ export function GoalsPulse({ stats }: GoalsPulseProps) {
               {copy.body}
             </p>
 
-            <div className="goals-pulse-instruments mt-5 grid grid-cols-3 gap-4 sm:max-w-sm">
+            <div className="goals-pulse-instruments mt-5 grid grid-cols-2 gap-3 sm:max-w-md sm:grid-cols-4">
               <div>
                 <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
                   Goals
@@ -136,6 +128,21 @@ export function GoalsPulse({ stats }: GoalsPulseProps) {
                   {stats.totalTasks > 0
                     ? `${stats.completedTasks}/${stats.totalTasks}`
                     : "—"}
+                </p>
+              </div>
+              <div>
+                <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                  {spotlightHasTasks ? "Done" : stats.momentum != null ? "Momentum" : "Seed"}
+                </p>
+                <p className="mt-1 text-lg font-semibold tabular-nums tracking-tight">
+                  {spotlightHasTasks
+                    ? `${spotlightProgress}%`
+                    : stats.momentum != null
+                      ? `${stats.momentum}%`
+                      : "—"}
+                </p>
+                <p className="mt-0.5 text-[10px] text-muted-foreground">
+                  {copy.sealed ? "sealed" : spotlight ? "spotlight" : "board"}
                 </p>
               </div>
             </div>
@@ -165,32 +172,6 @@ export function GoalsPulse({ stats }: GoalsPulseProps) {
               </div>
             ) : null}
           </div>
-
-          <ProgressRing
-            value={ringValue}
-            size={128}
-            stroke={7}
-            sealed={copy.sealed || ringValue >= 100}
-            featured
-            className="mx-auto sm:mx-0"
-          >
-            <div className="flex flex-col items-center justify-center text-center">
-              <p className="text-2xl font-semibold tabular-nums tracking-tight sm:text-3xl">
-                {spotlightHasTasks
-                  ? `${spotlightProgress}%`
-                  : stats.momentum != null
-                    ? `${stats.momentum}%`
-                    : "—"}
-              </p>
-              <p className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-                {spotlightHasTasks
-                  ? "done"
-                  : stats.momentum != null
-                    ? "momentum"
-                    : "seed"}
-              </p>
-            </div>
-          </ProgressRing>
         </div>
       </div>
       </section>

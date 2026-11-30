@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, BookOpen, Target } from "lucide-react";
 
-import { ProgressRing } from "@/components/dashboard/progress-ring";
 import type { GoalProgress } from "@/types/dashboard";
 
 type DashboardSpotlightProps = {
@@ -9,9 +8,7 @@ type DashboardSpotlightProps = {
   readingBook: { id: string; title: string; progress: number | null } | null;
 };
 
-/**
- * One secondary story — reading book preferred, else top goal.
- */
+/** Secondary story panel — reading preferred, else top goal. */
 export function DashboardSpotlight({
   goals,
   readingBook,
@@ -19,7 +16,7 @@ export function DashboardSpotlight({
   if (readingBook) {
     const pct = Math.max(0, Math.min(100, readingBook.progress ?? 0));
     return (
-      <section className="dash-panel relative flex h-full min-h-0 flex-col overflow-hidden">
+      <section className="dash-panel dash-spot-panel relative flex h-full min-h-0 flex-col overflow-hidden">
         <div className="dash-tile-head">
           <div className="min-w-0">
             <p className="dash-panel-eyebrow">Reading</p>
@@ -31,14 +28,14 @@ export function DashboardSpotlight({
           <BookOpen className="size-4 shrink-0 text-muted-foreground/55" />
         </div>
         <div className="relative z-[1] mt-auto flex items-center justify-between gap-3 px-5 pb-5 pt-1">
-          <ProgressRing value={pct} size={44} stroke={3.25}>
-            <span className="text-[10px] font-semibold tabular-nums text-muted-foreground">
-              {pct || "—"}
+          <div className="min-w-0 flex-1">
+            <span className="dash-spot-meter dash-spot-meter-inline" aria-hidden>
+              <span style={{ width: `${pct}%` }} />
             </span>
-          </ProgressRing>
+          </div>
           <Link
             href={`/books#book-${readingBook.id}`}
-            className="inline-flex h-8 items-center gap-1 rounded-xl bg-foreground px-3 text-xs font-medium text-background transition-opacity hover:opacity-90"
+            className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg bg-foreground px-3 text-xs font-medium text-background transition-opacity hover:opacity-90"
           >
             Continue
             <ArrowUpRight className="size-3 opacity-70" />
@@ -51,7 +48,7 @@ export function DashboardSpotlight({
   const goal = goals[0];
   if (goal) {
     return (
-      <section className="dash-panel relative flex h-full min-h-0 flex-col overflow-hidden">
+      <section className="dash-panel dash-spot-panel relative flex h-full min-h-0 flex-col overflow-hidden">
         <div className="dash-tile-head">
           <div className="min-w-0">
             <p className="dash-panel-eyebrow">Goal</p>
@@ -63,14 +60,14 @@ export function DashboardSpotlight({
           <Target className="size-4 shrink-0 text-muted-foreground/55" />
         </div>
         <div className="relative z-[1] mt-auto flex items-center justify-between gap-3 px-5 pb-5 pt-1">
-          <ProgressRing value={goal.progress} size={44} stroke={3.25}>
-            <span className="text-[10px] font-semibold tabular-nums text-muted-foreground">
-              {goal.progress}%
+          <div className="min-w-0 flex-1">
+            <span className="dash-spot-meter dash-spot-meter-inline" aria-hidden>
+              <span style={{ width: `${goal.progress}%` }} />
             </span>
-          </ProgressRing>
+          </div>
           <Link
             href={`/goals/${goal.id}`}
-            className="inline-flex h-8 items-center gap-1 rounded-xl border border-border/60 bg-background px-3 text-xs font-medium transition-colors hover:bg-muted/40"
+            className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-border/60 bg-background px-3 text-xs font-medium transition-colors hover:bg-muted/40"
           >
             Open
             <ArrowUpRight className="size-3 opacity-70" />
@@ -81,7 +78,7 @@ export function DashboardSpotlight({
   }
 
   return (
-    <section className="dash-panel relative flex h-full min-h-0 flex-col overflow-hidden">
+    <section className="dash-panel dash-spot-panel relative flex h-full min-h-0 flex-col overflow-hidden">
       <div className="dash-tile-head">
         <div>
           <h3 className="dash-tile-title">Spotlight</h3>
@@ -91,13 +88,13 @@ export function DashboardSpotlight({
       <div className="relative z-[1] mt-auto flex flex-wrap items-center gap-2 px-5 pb-5 pt-1">
         <Link
           href="/books"
-          className="inline-flex h-8 items-center rounded-xl border border-border/60 px-3 text-xs font-medium hover:bg-muted/40"
+          className="inline-flex h-8 items-center rounded-lg border border-border/60 px-3 text-xs font-medium hover:bg-muted/40"
         >
           Books
         </Link>
         <Link
           href="/goals?compose=1"
-          className="inline-flex h-8 items-center rounded-xl bg-foreground px-3 text-xs font-medium text-background hover:opacity-90"
+          className="inline-flex h-8 items-center rounded-lg bg-foreground px-3 text-xs font-medium text-background hover:opacity-90"
         >
           Add goal
         </Link>

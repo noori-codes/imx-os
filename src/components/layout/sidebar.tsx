@@ -57,8 +57,7 @@ export function Sidebar({ onNavigate }: SidebarProps) {
     <aside
       data-collapsed={collapsed ? "true" : "false"}
       className={cn(
-        "imx-sidebar relative flex h-full shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground md:sticky md:top-0 md:h-svh",
-        collapsed ? "w-14" : "w-60",
+        "imx-sidebar relative flex h-full w-full shrink-0 flex-col text-sidebar-foreground",
         "transition-[width] duration-200 ease-out",
       )}
     >

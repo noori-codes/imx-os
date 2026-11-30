@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useAutoAnimate } from "@formkit/auto-animate/react";
 
-import { ProgressRing } from "@/components/dashboard/progress-ring";
 import { cn } from "@/lib/utils";
 import type { DashboardHabit } from "@/types/dashboard";
 
@@ -17,7 +16,6 @@ export function HabitsToday({ habits, onToggle }: HabitsTodayProps) {
   const done = habits.filter((h) => h.completed_today).length;
   const total = habits.length;
   const clear = total > 0 && done === total;
-  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
   const [burstId, setBurstId] = useState<string | null>(null);
   const [celebrateSealed, setCelebrateSealed] = useState(false);
   const prevClear = useRef(clear);
@@ -50,7 +48,7 @@ export function HabitsToday({ habits, onToggle }: HabitsTodayProps) {
   return (
     <section
       className={cn(
-        "dash-panel relative flex h-full min-h-0 flex-col overflow-hidden",
+        "dash-panel dash-habits relative flex h-full min-h-0 flex-col overflow-hidden",
         celebrateSealed && "dash-signal-celebrate",
       )}
     >
@@ -65,24 +63,9 @@ export function HabitsToday({ habits, onToggle }: HabitsTodayProps) {
                 : `${done} of ${total} done`}
           </p>
         </div>
-        <div className="flex items-center gap-2.5">
-          {total > 0 ? (
-            <ProgressRing value={pct} size={40} stroke={3} sealed={clear}>
-              <span
-                aria-hidden={clear}
-                className={cn(
-                  "dash-signal-value text-[10px] font-semibold tabular-nums",
-                  clear ? "text-foreground" : "text-muted-foreground",
-                )}
-              >
-                {clear ? "✓" : `${done}/${total}`}
-              </span>
-            </ProgressRing>
-          ) : null}
-          <Link href="/habits" className="dash-tile-link">
-            All
-          </Link>
-        </div>
+        <Link href="/habits" className="dash-tile-link">
+          All
+        </Link>
       </div>
 
       {total === 0 ? (
@@ -98,8 +81,11 @@ export function HabitsToday({ habits, onToggle }: HabitsTodayProps) {
           </Link>
         </div>
       ) : (
-        <div className="relative z-[1] flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-5 pb-5 pt-1">
-          <ul ref={listParent} className="dash-stagger flex flex-wrap gap-x-3 gap-y-3.5">
+        <div className="relative z-[1] flex min-h-0 flex-1 flex-col overflow-y-auto px-5 pb-5 pt-1">
+          <ul
+            ref={listParent}
+            className="dash-stagger flex flex-wrap gap-x-3 gap-y-3.5"
+          >
             {habits.slice(0, 8).map((habit, index) => (
               <li key={habit.id} style={{ ["--i" as string]: index }}>
                 <button

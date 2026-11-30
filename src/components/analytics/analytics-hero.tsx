@@ -118,7 +118,7 @@ export function AnalyticsHero({
 
   return (
     <SectionReveal emphasize>
-      <div className="space-y-6">
+      <div className="space-y-6 rounded-2xl imx-surface imx-surface-rim p-5 sm:p-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0 text-center sm:text-left">
           <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground">

@@ -32,7 +32,7 @@ type Kpi = {
   tone?: "default" | "warn" | "live" | "sealed";
 };
 
-/** Compact status rail — numbers without card chrome. */
+/** Compact status rail — four numbers in one quiet board. */
 export function DashboardKpis({
   dueOpen,
   overdue,
@@ -55,13 +55,8 @@ export function DashboardKpis({
     {
       id: "tasks",
       label: "Open",
-      value: dueOpen > 0 ? String(dueOpen) : "0",
-      hint:
-        overdue > 0
-          ? `${overdue} overdue`
-          : dueOpen === 0
-            ? "Clear"
-            : "Today",
+      value: String(dueOpen),
+      hint: overdue > 0 ? `${overdue} overdue` : dueOpen === 0 ? "Clear" : "Today",
       href: "/tasks?view=today",
       tone: overdue > 0 ? "warn" : dueOpen === 0 ? "sealed" : "default",
     },
@@ -69,11 +64,7 @@ export function DashboardKpis({
       id: "habits",
       label: "Habits",
       value: habitsTotal > 0 ? `${habitsDone}/${habitsTotal}` : "—",
-      hint: habitClear
-        ? "Sealed"
-        : habitsTotal === 0
-          ? "Add one"
-          : "Today",
+      hint: habitClear ? "Sealed" : habitsTotal === 0 ? "Add one" : "Today",
       href: "/habits",
       meter: habitsTotal > 0 ? habitPct : undefined,
       tone: habitClear ? "sealed" : "default",
@@ -82,10 +73,7 @@ export function DashboardKpis({
       id: "focus",
       label: "Focus",
       value: focusMinutes > 0 ? formatFocusMinutes(focusMinutes) : "0m",
-      hint:
-        focusGoalMinutes > 0
-          ? `${focusPct}% goal`
-          : "Studio",
+      hint: focusGoalMinutes > 0 ? `${focusPct}% goal` : "Studio",
       href: "/focus",
       meter: focusGoalMinutes > 0 ? focusPct : undefined,
       tone: focusSealed ? "sealed" : focusMinutes > 0 ? "live" : "default",
@@ -96,7 +84,8 @@ export function DashboardKpis({
       value: streak > 0 ? `${streak}d` : "—",
       hint: streak > 0 ? "Chain" : "Start",
       href: "/analytics",
-      meter: streak > 0 ? Math.min(100, Math.round((streak / 21) * 100)) : undefined,
+      meter:
+        streak > 0 ? Math.min(100, Math.round((streak / 21) * 100)) : undefined,
       tone: streak >= 7 ? "live" : "default",
     },
   ];

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Timer } from "lucide-react";
 
-import { ProgressRing } from "@/components/dashboard/progress-ring";
 import { SectionReveal } from "@/components/motion/section-reveal";
 import { cn } from "@/lib/utils";
 import { isOverdue, isToday } from "@/lib/date-utils";
@@ -84,15 +83,12 @@ export function TasksPulse({ stats, focusNext }: TasksPulseProps) {
     <SectionReveal emphasize>
       <section
         className={cn(
-          "tasks-pulse relative overflow-hidden rounded-2xl imx-surface px-5 py-6 sm:px-7 sm:py-8",
+          "tasks-pulse rounded-2xl imx-surface imx-surface-float px-4 py-4 sm:px-5 sm:py-5",
         copy.clear && "tasks-pulse-sealed",
       )}
     >
-      <div className="tasks-pulse-vignette" aria-hidden />
-      <div className="tasks-pulse-glow" aria-hidden />
-
-      <div className="relative z-1 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
-        <div className="min-w-0 flex-1 text-center sm:text-left">
+      <div className="flex flex-col gap-4">
+        <div className="min-w-0 text-center sm:text-left">
           <p className="imx-pulse-eyebrow">
             Command deck
           </p>
@@ -103,7 +99,7 @@ export function TasksPulse({ stats, focusNext }: TasksPulseProps) {
             {copy.body}
           </p>
 
-          <div className="tasks-pulse-instruments mt-5 grid grid-cols-3 gap-4 sm:max-w-sm">
+          <div className="tasks-pulse-instruments mt-5 grid grid-cols-2 gap-3 sm:max-w-md sm:grid-cols-4">
             <div>
               <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
                 Open
@@ -131,6 +127,21 @@ export function TasksPulse({ stats, focusNext }: TasksPulseProps) {
               </p>
               <p className="mt-1 text-lg font-semibold tabular-nums tracking-tight">
                 {stats.focusMinutes > 0 ? `${stats.focusMinutes}m` : "—"}
+              </p>
+            </div>
+            <div>
+              <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                Today
+              </p>
+              <p className="mt-1 text-lg font-semibold tabular-nums tracking-tight">
+                {todayDenom === 0 ? "—" : `${stats.doneToday}/${todayDenom}`}
+              </p>
+              <p className="mt-0.5 text-[10px] text-muted-foreground">
+                {ringClear || copy.clear
+                  ? "sealed"
+                  : todayDenom > 0
+                    ? `${progress}%`
+                    : "—"}
               </p>
             </div>
           </div>
@@ -164,24 +175,6 @@ export function TasksPulse({ stats, focusNext }: TasksPulseProps) {
             </div>
           ) : null}
         </div>
-
-        <ProgressRing
-          value={progress}
-          size={128}
-          stroke={7}
-          sealed={ringClear || copy.clear}
-          featured
-          className="mx-auto sm:mx-0"
-        >
-          <div className="flex flex-col items-center justify-center text-center">
-            <p className="text-2xl font-semibold tabular-nums tracking-tight sm:text-3xl">
-              {todayDenom === 0 ? "—" : `${stats.doneToday}/${todayDenom}`}
-            </p>
-            <p className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-              {ringClear || copy.clear ? "sealed" : "today"}
-            </p>
-          </div>
-        </ProgressRing>
       </div>
       </section>
     </SectionReveal>

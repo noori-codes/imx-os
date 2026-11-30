@@ -1,6 +1,5 @@
 "use client";
 
-import { ProgressRing } from "@/components/dashboard/progress-ring";
 import { SectionReveal } from "@/components/motion/section-reveal";
 import { cn } from "@/lib/utils";
 
@@ -56,23 +55,16 @@ export function SettingsPulse({
   synced,
 }: SettingsPulseProps) {
   const copy = pulseCopy({ displayName, synced, notifyLabel });
-  const ringValue = Math.max(
-    0,
-    Math.min(100, Math.round((focusGoalMinutes / 240) * 100)),
-  );
 
   return (
     <SectionReveal emphasize>
       <section
         className={cn(
-          "settings-pulse relative overflow-hidden rounded-2xl imx-surface px-5 py-6 sm:px-7 sm:py-8",
+          "settings-pulse rounded-2xl imx-surface imx-surface-float px-4 py-4 sm:px-5 sm:py-5",
         copy.sealed && "settings-pulse-sealed",
       )}
     >
-      <div className="settings-pulse-vignette" aria-hidden />
-      <div className="settings-pulse-glow" aria-hidden />
-
-      <div className="relative z-1 flex flex-col gap-6">
+      <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0 text-center sm:text-left">
             <p className="imx-pulse-eyebrow">
@@ -98,8 +90,8 @@ export function SettingsPulse({
           </nav>
         </div>
 
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
-          <div className="min-w-0 flex-1 text-center sm:text-left">
+        <div className="flex flex-col gap-4">
+          <div className="min-w-0 text-center sm:text-left">
             <h3 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
               {copy.title}
             </h3>
@@ -110,7 +102,7 @@ export function SettingsPulse({
               Member since {memberSince}
             </p>
 
-            <div className="settings-pulse-instruments mt-5 grid grid-cols-3 gap-4 sm:max-w-sm">
+            <div className="settings-pulse-instruments mt-5 grid grid-cols-2 gap-3 sm:max-w-md sm:grid-cols-4">
               <div>
                 <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
                   Theme
@@ -135,26 +127,17 @@ export function SettingsPulse({
                   {memberLabel}
                 </p>
               </div>
+              <div>
+                <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                  Focus
+                </p>
+                <p className="mt-1 text-lg font-semibold tabular-nums tracking-tight">
+                  {focusGoalLabel}
+                </p>
+                <p className="mt-0.5 text-[10px] text-muted-foreground">daily</p>
+              </div>
             </div>
           </div>
-
-          <ProgressRing
-            value={ringValue}
-            size={128}
-            stroke={7}
-            sealed={copy.sealed}
-            featured
-            className="mx-auto sm:mx-0"
-          >
-            <div className="flex flex-col items-center justify-center text-center">
-              <p className="text-2xl font-semibold tabular-nums tracking-tight sm:text-3xl">
-                {focusGoalLabel}
-              </p>
-              <p className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-                daily
-              </p>
-            </div>
-          </ProgressRing>
         </div>
       </div>
       </section>

@@ -39,24 +39,22 @@ async function ReviewBody({ date }: { date: string }) {
   return (
     <AppPageFrame>
       <ReviewStage mood={review?.mood}>
-        <ReviewPulse date={date} recap={recap} review={review} />
-
         <SectionReveal delay={REVEAL_DELAY[1]}>
           <EveningShutdown date={date} recap={recap} review={review} />
         </SectionReveal>
 
-        <SectionReveal
-          delay={REVEAL_DELAY[2]}
-          className="border-t border-border/30 pt-8"
-        >
-          <div className="grid gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(17rem,0.85fr)] lg:items-start">
-            <ReviewForm key={date} date={date} review={review} />
-            <div className="flex flex-col gap-4">
-              <ReviewRecapCard recap={recap} />
-              <ReviewHistory selectedDate={date} recent={recent} />
-            </div>
+        <section className="imx-desk-board">
+          <div className="dash-desk-today">
+            <SectionReveal delay={REVEAL_DELAY[2]}>
+              <ReviewForm key={date} date={date} review={review} />
+            </SectionReveal>
           </div>
-        </SectionReveal>
+          <div className="dash-desk-side">
+            <ReviewPulse date={date} recap={recap} review={review} />
+            <ReviewRecapCard recap={recap} />
+            <ReviewHistory selectedDate={date} recent={recent} />
+          </div>
+        </section>
       </ReviewStage>
     </AppPageFrame>
   );

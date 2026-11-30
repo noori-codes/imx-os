@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowUpRight, BookOpen } from "lucide-react";
 
 import { CreateNoteButton } from "@/components/notes/create-note-button";
-import { ProgressRing } from "@/components/dashboard/progress-ring";
 import { SectionReveal } from "@/components/motion/section-reveal";
 import { cn } from "@/lib/utils";
 import type { NoteListItem } from "@/types/note";
@@ -68,15 +67,12 @@ export function NotesPulse({
     <SectionReveal emphasize>
       <section
         className={cn(
-          "notes-pulse relative overflow-hidden rounded-2xl imx-surface px-5 py-6 sm:px-7 sm:py-8",
+          "notes-pulse rounded-2xl imx-surface imx-surface-float px-4 py-4 sm:px-5 sm:py-5",
         journal && "notes-pulse-journal",
         copy.sealed && "notes-pulse-sealed",
       )}
     >
-      <div className="notes-pulse-vignette" aria-hidden />
-      <div className="notes-pulse-glow" aria-hidden />
-
-      <div className="relative z-1 flex flex-col gap-6">
+      <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0 text-center sm:text-left">
             <p className="imx-pulse-eyebrow">
@@ -115,8 +111,8 @@ export function NotesPulse({
           </div>
         </div>
 
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
-          <div className="min-w-0 flex-1 text-center sm:text-left">
+        <div className="flex flex-col gap-4">
+          <div className="min-w-0 text-center sm:text-left">
             <p className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
               <BookOpen className="size-3.5" />
               Today&apos;s journal
@@ -128,7 +124,7 @@ export function NotesPulse({
               {copy.body}
             </p>
 
-            <div className="notes-pulse-instruments mt-5 grid grid-cols-3 gap-4 sm:max-w-sm">
+            <div className="notes-pulse-instruments mt-5 grid grid-cols-2 gap-3 sm:max-w-md sm:grid-cols-4">
               <div>
                 <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
                   Notes
@@ -153,26 +149,19 @@ export function NotesPulse({
                   {words > 0 ? formatWords(words) : "—"}
                 </p>
               </div>
+              <div>
+                <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                  Journal
+                </p>
+                <p className="mt-1 text-lg font-semibold tabular-nums tracking-tight">
+                  {journal ? `${copy.progress}%` : "—"}
+                </p>
+                <p className="mt-0.5 text-[10px] text-muted-foreground">
+                  {copy.ringLabel}
+                </p>
+              </div>
             </div>
           </div>
-
-          <ProgressRing
-            value={copy.progress}
-            size={128}
-            stroke={7}
-            sealed={copy.sealed}
-            featured
-            className="mx-auto sm:mx-0"
-          >
-            <div className="flex flex-col items-center justify-center text-center">
-              <p className="text-2xl font-semibold tabular-nums tracking-tight sm:text-3xl">
-                {words > 0 ? formatWords(words) : "—"}
-              </p>
-              <p className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-                {copy.ringLabel}
-              </p>
-            </div>
-          </ProgressRing>
         </div>
       </div>
       </section>

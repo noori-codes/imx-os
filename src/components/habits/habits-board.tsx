@@ -6,7 +6,6 @@ import { usePathname, useRouter } from "next/navigation";
 import { useAutoAnimate } from "@formkit/auto-animate/react";
 import { CheckSquare } from "lucide-react";
 
-import { ProgressRing } from "@/components/dashboard/progress-ring";
 import { SectionReveal } from "@/components/motion/section-reveal";
 import { HabitForm } from "@/components/habits/habit-form";
 import { HabitItem } from "@/components/habits/habit-item";
@@ -98,9 +97,11 @@ function reduceHabits(
 function TodayPulse({
   habits,
   pulseStats,
+  compact = false,
 }: {
   habits: HabitWithStats[];
   pulseStats: PulseStats;
+  compact?: boolean;
 }) {
   const done = habits.filter((h) => h.completed_today).length;
   const total = habits.length;
@@ -113,21 +114,25 @@ function TodayPulse({
   );
 
   return (
-    <SectionReveal emphasize>
+    <SectionReveal emphasize={!compact}>
       <section
         className={cn(
-          "habits-pulse habits-hero relative overflow-hidden rounded-2xl imx-surface px-5 py-6 sm:px-7 sm:py-8",
+          "habits-pulse rounded-2xl imx-surface imx-surface-float",
+          compact ? "px-4 py-4" : "px-4 py-4 sm:px-5 sm:py-5",
           clear && "habits-pulse-sealed",
         )}
       >
-      <div className="habits-pulse-vignette" aria-hidden />
-      <div className="habits-pulse-glow" aria-hidden />
-      <div className="relative z-[1] flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
-        <div className="min-w-0 flex-1 text-center sm:text-left">
+      <div className="flex flex-col gap-4">
+        <div className="min-w-0 text-center sm:text-left">
           <p className="imx-pulse-eyebrow">
             Daily pulse
           </p>
-          <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+          <h2
+            className={cn(
+              "mt-2 font-semibold tracking-tight text-foreground",
+              compact ? "text-xl" : "text-2xl sm:text-3xl",
+            )}
+          >
             {total === 0
               ? "No rituals yet"
               : clear
@@ -136,15 +141,30 @@ function TodayPulse({
                   ? "One left"
                   : `${remaining} still open`}
           </h2>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground sm:mx-0">
-            {total === 0
-              ? "Add a daily habit below and check it off to light the week."
-              : clear
-                ? "Every active habit is checked in. Keep the streak warm."
-                : `Tap today — or an earlier week dot to backfill · longest live streak ${topStreak}d`}
-          </p>
+          {!compact ? (
+            <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground sm:mx-0">
+              {total === 0
+                ? "Add a daily habit below and check it off to light the week."
+                : clear
+                  ? "Every active habit is checked in. Keep the streak warm."
+                  : `Tap today — or an earlier week dot to backfill · longest live streak ${topStreak}d`}
+            </p>
+          ) : (
+            <p className="mx-auto mt-1 text-xs text-muted-foreground sm:mx-0">
+              {total > 0 && !clear
+                ? `Longest live streak ${topStreak}d`
+                : null}
+            </p>
+          )}
 
-          <div className="habits-pulse-instruments mt-5 grid grid-cols-3 gap-4 sm:max-w-sm">
+          <div
+            className={cn(
+              "habits-pulse-instruments grid grid-cols-2 gap-3",
+              compact
+                ? "mt-4 grid-cols-2"
+                : "mt-5 sm:max-w-md sm:grid-cols-4",
+            )}
+          >
             <div>
               <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
                 Active
@@ -175,26 +195,19 @@ function TodayPulse({
                 {pulseStats.weekRate == null ? "—" : `${pulseStats.weekRate}%`}
               </p>
             </div>
+            <div>
+              <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                Checked
+              </p>
+              <p className="mt-1 text-lg font-semibold tabular-nums tracking-tight">
+                {total === 0 ? "—" : `${done}/${total}`}
+              </p>
+              <p className="mt-0.5 text-[10px] text-muted-foreground">
+                {clear ? "sealed" : total > 0 ? `${progress}%` : "—"}
+              </p>
+            </div>
           </div>
         </div>
-
-        <ProgressRing
-          value={progress}
-          size={128}
-          stroke={7}
-          sealed={clear}
-          featured
-          className="mx-auto sm:mx-0"
-        >
-          <div className="flex flex-col items-center justify-center text-center">
-            <p className="text-2xl font-semibold tabular-nums tracking-tight sm:text-3xl">
-              {total === 0 ? "—" : `${done}/${total}`}
-            </p>
-            <p className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-              {clear ? "sealed" : "today"}
-            </p>
-          </div>
-        </ProgressRing>
       </div>
       </section>
     </SectionReveal>
@@ -247,110 +260,122 @@ export function HabitsBoard({
       : optimisticHabits;
 
   return (
-    <div className="flex flex-col gap-6">
-      {view === "active" ? (
-        <TodayPulse habits={optimisticHabits} pulseStats={pulseStats} />
-      ) : (
-        <SectionReveal emphasize>
-          <section className="habits-pulse relative overflow-hidden rounded-2xl imx-surface px-5 py-6 sm:px-7 sm:py-8">
-            <div className="habits-pulse-glow" aria-hidden />
+    <section className="imx-desk-board">
+      <div className="dash-desk-today flex flex-col gap-6">
+        {view === "archived" ? (
+          <SectionReveal emphasize>
+            <section className="habits-pulse relative overflow-hidden rounded-2xl imx-surface px-5 py-6 sm:px-7 sm:py-8">
+              <div className="habits-pulse-glow" aria-hidden />
+              <div className="relative z-[1]">
+                <p className="imx-pulse-eyebrow">Archive</p>
+                <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
+                  Shelved rituals
+                </h2>
+                <p className="mt-2 max-w-md text-sm text-muted-foreground">
+                  Restore when you’re ready — streaks stay with the habit.
+                </p>
+              </div>
+            </section>
+          </SectionReveal>
+        ) : null}
+
+        <HabitViewTabs
+          active={view}
+          activeCount={activeCount}
+          archivedCount={archivedCount}
+        />
+
+        {view === "active" ? (
+          <div
+            id="habits-composer"
+            className="habits-composer relative overflow-hidden rounded-2xl imx-surface imx-surface-rim p-4 sm:p-5"
+          >
+            <div className="habits-composer-glow" aria-hidden />
             <div className="relative z-[1]">
-              <p className="imx-pulse-eyebrow">
-                Archive
-              </p>
-              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
-                Shelved rituals
-              </h2>
-              <p className="mt-2 max-w-md text-sm text-muted-foreground">
-                Restore when you’re ready — streaks stay with the habit.
-              </p>
+              <div className="mb-3">
+                <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                  New ritual
+                </p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Something small you can seal every day. Press{" "}
+                  <kbd className="rounded border border-border/60 bg-muted/50 px-1.5 py-0.5 font-mono text-[10px]">
+                    N
+                  </kbd>{" "}
+                  to focus.
+                </p>
+              </div>
+              <HabitForm variant="composer" autoFocusTitle={focusComposer} />
             </div>
-          </section>
-        </SectionReveal>
-      )}
+          </div>
+        ) : null}
 
-      <HabitViewTabs
-        active={view}
-        activeCount={activeCount}
-        archivedCount={archivedCount}
-      />
+        {ordered.length === 0 ? (
+          <EmptyState
+            icon={<CheckSquare className="size-5" aria-hidden />}
+            title={
+              view === "archived"
+                ? "No archived habits"
+                : "Start a small ritual"
+            }
+            description={
+              view === "archived"
+                ? "Archived habits wait here until you bring them back."
+                : "One daily habit is enough. Check it off to light a streak — freezes keep misses fair."
+            }
+            className="py-16"
+          >
+            {view === "active" ? (
+              <Button
+                type="button"
+                className="mt-5"
+                onClick={() => {
+                  const root = document.getElementById("habits-composer");
+                  root?.scrollIntoView({ behavior: "smooth", block: "center" });
+                  root
+                    ?.querySelector<HTMLInputElement>("input[name=title]")
+                    ?.focus({ preventScroll: true });
+                }}
+              >
+                Start a ritual
+              </Button>
+            ) : (
+              <Button asChild variant="outline" className="mt-5">
+                <Link href="/habits">Back to active</Link>
+              </Button>
+            )}
+          </EmptyState>
+        ) : (
+          <ul ref={gridParent} className="habits-grid grid gap-3 sm:grid-cols-2">
+            {ordered.map((habit, index) => (
+              <HabitItem
+                key={habit.id}
+                habit={habit}
+                index={index}
+                archivedView={view === "archived"}
+                onOptimisticRemove={(id) =>
+                  dispatchOptimistic({ type: "remove", id })
+                }
+                onOptimisticToggle={(id, completed) =>
+                  dispatchOptimistic({ type: "toggle", id, completed })
+                }
+                onOptimisticToggleDay={(id, date, completed) =>
+                  dispatchOptimistic({ type: "toggleDay", id, date, completed })
+                }
+              />
+            ))}
+          </ul>
+        )}
+      </div>
 
       {view === "active" ? (
-        <div
-          id="habits-composer"
-          className="habits-composer relative overflow-hidden rounded-2xl imx-surface imx-surface-rim p-4 sm:p-5"
-        >
-          <div className="habits-composer-glow" aria-hidden />
-          <div className="relative z-[1]">
-            <div className="mb-3">
-              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
-                New ritual
-              </p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Something small you can seal every day. Press{" "}
-                <kbd className="rounded border border-border/60 bg-muted/50 px-1.5 py-0.5 font-mono text-[10px]">
-                  N
-                </kbd>{" "}
-                to focus.
-              </p>
-            </div>
-            <HabitForm variant="composer" autoFocusTitle={focusComposer} />
-          </div>
+        <div className="dash-desk-side">
+          <TodayPulse
+            habits={optimisticHabits}
+            pulseStats={pulseStats}
+            compact
+          />
         </div>
       ) : null}
-
-      {ordered.length === 0 ? (
-        <EmptyState
-          icon={<CheckSquare className="size-5" aria-hidden />}
-          title={view === "archived" ? "No archived habits" : "Start a small ritual"}
-          description={
-            view === "archived"
-              ? "Archived habits wait here until you bring them back."
-              : "One daily habit is enough. Check it off to light a streak — freezes keep misses fair."
-          }
-          className="py-16"
-        >
-          {view === "active" ? (
-            <Button
-              type="button"
-              className="mt-5"
-              onClick={() => {
-                const root = document.getElementById("habits-composer");
-                root?.scrollIntoView({ behavior: "smooth", block: "center" });
-                root
-                  ?.querySelector<HTMLInputElement>("input[name=title]")
-                  ?.focus({ preventScroll: true });
-              }}
-            >
-              Start a ritual
-            </Button>
-          ) : (
-            <Button asChild variant="outline" className="mt-5">
-              <Link href="/habits">Back to active</Link>
-            </Button>
-          )}
-        </EmptyState>
-      ) : (
-        <ul ref={gridParent} className="habits-grid grid gap-3 sm:grid-cols-2">
-          {ordered.map((habit, index) => (
-            <HabitItem
-              key={habit.id}
-              habit={habit}
-              index={index}
-              archivedView={view === "archived"}
-              onOptimisticRemove={(id) =>
-                dispatchOptimistic({ type: "remove", id })
-              }
-              onOptimisticToggle={(id, completed) =>
-                dispatchOptimistic({ type: "toggle", id, completed })
-              }
-              onOptimisticToggleDay={(id, date, completed) =>
-                dispatchOptimistic({ type: "toggleDay", id, date, completed })
-              }
-            />
-          ))}
-        </ul>
-      )}
-    </div>
+    </section>
   );
 }

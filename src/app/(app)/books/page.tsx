@@ -59,21 +59,26 @@ async function BooksBody({ compose }: { compose: boolean }) {
   return (
     <AppPageFrame>
       <BooksStage>
-        <BooksPulse
-          stats={{
-            reading,
-            finishedYear,
-            wantToRead,
-            avgRating,
-            year,
-            readingProgress,
-            currentTitle: lead?.title ?? null,
-          }}
-        />
-
-        <SectionReveal delay={REVEAL_DELAY[1]}>
-          <BooksShelf books={books} compose={compose} />
-        </SectionReveal>
+        <section className="imx-desk-board">
+          <div className="dash-desk-today">
+            <SectionReveal delay={REVEAL_DELAY[1]}>
+              <BooksShelf books={books} compose={compose} />
+            </SectionReveal>
+          </div>
+          <div className="dash-desk-side">
+            <BooksPulse
+              stats={{
+                reading,
+                finishedYear,
+                wantToRead,
+                avgRating,
+                year,
+                readingProgress,
+                currentTitle: lead?.title ?? null,
+              }}
+            />
+          </div>
+        </section>
       </BooksStage>
     </AppPageFrame>
   );

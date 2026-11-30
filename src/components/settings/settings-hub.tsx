@@ -549,6 +549,7 @@ export function SettingsHub({
         synced={settings.saved}
       />
 
+      <div className="grid gap-4 lg:grid-cols-2">
       <Section
         id="settings-account"
         title="Profile"
@@ -1102,6 +1103,7 @@ export function SettingsHub({
           ))}
         </ul>
       </Section>
+      </div>
 
       {prefError ? (
         <p className="text-center text-sm text-destructive">{prefError}</p>

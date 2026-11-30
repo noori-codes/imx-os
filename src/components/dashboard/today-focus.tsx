@@ -5,7 +5,6 @@ import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { CheckCircle2, Circle, Timer } from "lucide-react";
 
 import { updateTask } from "@/actions/tasks";
-import { ProgressRing } from "@/components/dashboard/progress-ring";
 import { celebrateMeaningfulClear } from "@/lib/completion-payoff";
 import {
   addDays,
@@ -252,22 +251,29 @@ export function TodayFocus({
     onToggle(taskId, completed);
   }
 
+  const focusHint =
+    focusGoalMinutes > 0
+      ? `${formatFocusMinutes(focusMinutes)} / ${formatFocusMinutes(focusGoalMinutes)}`
+      : focusMinutes > 0
+        ? formatFocusMinutes(focusMinutes)
+        : null;
+
   return (
     <section
       className={cn(
-        "dash-panel dash-panel-primary relative flex h-full min-h-0 flex-col overflow-hidden",
+        "dash-panel dash-today relative flex h-full min-h-0 flex-col overflow-hidden",
         celebrateClear && "dash-signal-celebrate",
       )}
     >
-      <div className="dash-tile-head dash-tile-head-hero">
+      <div className="dash-tile-head">
         <div>
-          <h3 className="dash-tile-title dash-tile-title-hero">Today</h3>
+          <h3 className="dash-tile-title text-[1.15rem]">Today</h3>
           <p className="dash-tile-sub">
             {smart.length === 0
               ? "Nothing open — deck is clear"
               : clear
                 ? "All clear"
-                : `${openCount} in play`}
+                : [`${openCount} in play`, focusHint].filter(Boolean).join(" · ")}
           </p>
         </div>
         <Link href="/tasks?view=today" className="dash-tile-link">
@@ -276,60 +282,28 @@ export function TodayFocus({
       </div>
 
       {smart.length === 0 ? (
-        <div className="relative z-1 flex min-h-0 flex-1 flex-col items-center justify-center gap-7 px-5 py-10 text-center">
-          {focusGoalMinutes > 0 ? (
-            <div className="flex flex-col items-center gap-3">
-              <ProgressRing
-                value={Math.min(
-                  100,
-                  Math.round((focusMinutes / focusGoalMinutes) * 100),
-                )}
-                size={80}
-                stroke={4.5}
-                featured
-                sealed={focusMinutes >= focusGoalMinutes}
-              >
-                <span
-                  className="text-xs font-semibold tabular-nums text-foreground"
-                  aria-hidden={focusMinutes >= focusGoalMinutes}
-                >
-                  {focusMinutes >= focusGoalMinutes
-                    ? "✓"
-                    : `${Math.min(
-                        100,
-                        Math.round((focusMinutes / focusGoalMinutes) * 100),
-                      )}%`}
-                </span>
-              </ProgressRing>
-              <p className="text-sm tabular-nums text-muted-foreground">
-                <span className="text-foreground">
-                  {formatFocusMinutes(focusMinutes)}
-                </span>
-                {" / "}
-                {formatFocusMinutes(focusGoalMinutes)}
-              </p>
-            </div>
-          ) : (
-            <div className="space-y-1.5">
-              <p className="text-base font-medium tracking-tight text-foreground">
-                Done for today
-              </p>
-              <p className="text-sm text-muted-foreground">
-                Clear desk — focus or review when you’re ready.
-              </p>
-            </div>
-          )}
+        <div className="relative z-1 flex min-h-0 flex-1 flex-col items-start justify-center gap-4 px-5 py-8">
+          <div className="space-y-1">
+            <p className="text-sm font-medium tracking-tight text-foreground">
+              Done for today
+            </p>
+            <p className="text-sm text-muted-foreground">
+              {focusHint
+                ? `Focus ${focusHint}. Review when you’re ready.`
+                : "Clear desk — focus or review when you’re ready."}
+            </p>
+          </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Link
               href="/review"
-              className="inline-flex h-9 items-center rounded-xl bg-foreground px-3.5 text-xs font-medium text-background transition-opacity hover:opacity-90"
+              className="inline-flex h-8 items-center rounded-lg bg-foreground px-3 text-xs font-medium text-background transition-opacity hover:opacity-90"
             >
               Evening review
             </Link>
             <Link
               href="/focus"
-              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-surface-border bg-surface px-3.5 text-xs font-medium text-foreground transition-colors hover:border-border"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border/55 bg-background/50 px-3 text-xs font-medium text-foreground transition-colors hover:border-border"
             >
               <Timer className="size-3.5 opacity-70" aria-hidden />
               Focus
