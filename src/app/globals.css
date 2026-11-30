@@ -86,10 +86,10 @@
     var(--mobile-tab-h) + var(--mobile-continue-h)
   );
 
-  --scrollbar-size: 10px;
+  --scrollbar-size: 6px;
   --scrollbar-track: transparent;
-  --scrollbar-thumb: color-mix(in oklab, var(--foreground) 14%, transparent);
-  --scrollbar-thumb-hover: color-mix(in oklab, var(--foreground) 26%, transparent);
+  --scrollbar-thumb: color-mix(in oklab, var(--foreground) 18%, transparent);
+  --scrollbar-thumb-hover: color-mix(in oklab, var(--foreground) 32%, transparent);
 }
 
 @media (max-width: 767px) {
@@ -758,6 +758,7 @@ html[data-focus-theater="true"] .imx-sidebar {
   flex: 1;
   flex-direction: column;
   overflow: auto;
+  scrollbar-gutter: stable;
 }
 
 .imx-sidebar-slot {
@@ -866,8 +867,8 @@ html[data-sidebar-collapsed="true"] .imx-sidebar-slot {
   --glow-stage-opacity: 0;
   --glow-stage-soft-opacity: 0;
 
-  --scrollbar-thumb: color-mix(in oklab, var(--foreground) 14%, transparent);
-  --scrollbar-thumb-hover: color-mix(in oklab, var(--foreground) 26%, transparent);
+  --scrollbar-thumb: color-mix(in oklab, var(--foreground) 16%, transparent);
+  --scrollbar-thumb-hover: color-mix(in oklab, var(--foreground) 30%, transparent);
 }
 
 @theme inline {
@@ -1228,7 +1229,7 @@ html[data-sidebar-collapsed="true"] .imx-sidebar-slot {
   }
 }
 
-/* App scrollbars — thin, ink-matched, no OS chrome */
+/* App scrollbars — hairline graphite, quiet until hover */
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
@@ -1240,14 +1241,14 @@ html[data-sidebar-collapsed="true"] .imx-sidebar-slot {
 }
 
 *::-webkit-scrollbar-track {
-  background: var(--scrollbar-track);
+  background: transparent;
 }
 
 *::-webkit-scrollbar-thumb {
   background-color: var(--scrollbar-thumb);
   border-radius: 9999px;
-  border: 3px solid transparent;
-  background-clip: content-box;
+  border: 1px solid transparent;
+  background-clip: padding-box;
 }
 
 *::-webkit-scrollbar-thumb:hover {
@@ -1256,6 +1257,19 @@ html[data-sidebar-collapsed="true"] .imx-sidebar-slot {
 
 *::-webkit-scrollbar-corner {
   background: transparent;
+}
+
+.imx-app-main::-webkit-scrollbar-thumb {
+  background-color: color-mix(in oklab, var(--foreground) 10%, transparent);
+}
+
+.imx-app-main:hover::-webkit-scrollbar-thumb,
+.imx-app-main:focus-within::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+}
+
+.imx-app-main::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
 }
 
 /* TipTap editor */
