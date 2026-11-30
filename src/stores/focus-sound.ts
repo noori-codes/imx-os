@@ -5,45 +5,43 @@ import { create } from "zustand";
 export const FOCUS_TRACKS = [
   {
     id: "first",
-    label: "Warm desk",
-    hint: "Warm",
+    label: "Alpha study",
+    hint: "Alpha",
     scene: "warm-desk",
     tone: "from-foreground/20 to-foreground/5",
-    src: "/first-audio.mp3",
   },
   {
     id: "second",
-    label: "Night air",
-    hint: "Air",
+    label: "Soft piano",
+    hint: "Piano",
     scene: "night-air",
     tone: "from-foreground/25 to-muted/40",
-    src: "/second-audio.mp3",
   },
   {
     id: "third",
-    label: "Soft rain",
-    hint: "Soft",
+    label: "Quiet keys",
+    hint: "Keys",
     scene: "soft-rain",
     tone: "from-muted-foreground/25 to-foreground/5",
-    src: "/third-audio.mp3",
   },
   {
     id: "fourth",
-    label: "Deep library",
-    hint: "Deep",
+    label: "Ethereal",
+    hint: "Film",
     scene: "deep-library",
     tone: "from-foreground/18 to-muted/50",
-    src: "/forth-audio.mp3",
   },
 ] as const;
 
 export type FocusSceneId = (typeof FOCUS_TRACKS)[number]["scene"];
+export type FocusTrackId = (typeof FOCUS_TRACKS)[number]["id"];
 
-export const DEFAULT_FOCUS_TRACK = "fourth";
+export const DEFAULT_FOCUS_TRACK: FocusTrackId = "first";
 
 const VOLUME_KEY = "imx-focus-sound-volume";
 const SCENE_KEY = "imx-focus-scene";
-const AUDIO_ID = "imx-focus-audio";
+
+type AmbienceApi = typeof import("@/lib/focus-ambience");
 
 type FocusSoundState = {
   activeId: string;
@@ -56,125 +54,26 @@ type FocusSoundState = {
   setScene: (id: string) => void;
 };
 
-declare global {
-  interface Window {
-    __imxFocusAudio?: HTMLAudioElement;
-    __imxFocusWantSound?: boolean;
-    __imxFocusPlayers?: HTMLAudioElement[];
-  }
-}
+let ambienceApi: AmbienceApi | null = null;
+let ambienceLoading: Promise<AmbienceApi> | null = null;
 
-function registry() {
-  if (typeof window === "undefined") return [];
-  if (!window.__imxFocusPlayers) window.__imxFocusPlayers = [];
-  return window.__imxFocusPlayers;
-}
-
-function remember(el: HTMLAudioElement) {
-  const list = registry();
-  if (!list.includes(el)) list.push(el);
-}
-
-function wantsSound() {
-  return typeof window !== "undefined" && window.__imxFocusWantSound === true;
-}
-
-function enableLoop(el: HTMLAudioElement) {
-  el.loop = true;
-  el.setAttribute("loop", "");
-}
-
-function halt(el: HTMLAudioElement) {
-  el.muted = true;
-  el.pause();
-}
-
-function haltAll() {
-  if (typeof window === "undefined") return;
-
-  window.__imxFocusWantSound = false;
-
-  const seen = new Set<HTMLAudioElement>();
-  const candidates: Array<HTMLAudioElement | null | undefined> = [
-    window.__imxFocusAudio,
-    document.getElementById(AUDIO_ID) as HTMLAudioElement | null,
-    ...registry(),
-    ...Array.from(document.querySelectorAll("audio")),
-  ];
-
-  for (const el of candidates) {
-    if (!el || seen.has(el)) continue;
-    seen.add(el);
-    halt(el);
-  }
-}
-
-function bindGuards(el: HTMLAudioElement) {
-  if (el.dataset.imxBound === "true") return;
-  el.dataset.imxBound = "true";
-  remember(el);
-
-  el.addEventListener("play", () => {
-    enableLoop(el);
-    if (!wantsSound()) {
-      halt(el);
-      useFocusSound.setState({ playing: false });
-      return;
-    }
-    useFocusSound.setState({ playing: true });
-  });
-
-  el.addEventListener("pause", () => {
-    if (!wantsSound()) {
-      useFocusSound.setState({ playing: false });
-    }
-  });
-
-  el.addEventListener("ended", () => {
-    if (!wantsSound()) {
-      useFocusSound.setState({ playing: false });
-      return;
-    }
-    enableLoop(el);
-    el.currentTime = 0;
-    void el.play().catch(() => {
-      window.__imxFocusWantSound = false;
-      useFocusSound.setState({ playing: false });
+function loadAmbience() {
+  if (ambienceApi) return Promise.resolve(ambienceApi);
+  if (!ambienceLoading) {
+    ambienceLoading = import("@/lib/focus-ambience").then((mod) => {
+      ambienceApi = mod;
+      return mod;
     });
-  });
-}
-
-function getAudio() {
-  if (typeof window === "undefined") return null;
-
-  const hosted = document.getElementById(AUDIO_ID);
-  if (hosted instanceof HTMLAudioElement) {
-    window.__imxFocusAudio = hosted;
-    enableLoop(hosted);
-    bindGuards(hosted);
-    return hosted;
   }
-
-  let el = window.__imxFocusAudio;
-  if (!el) {
-    el = document.createElement("audio");
-    el.preload = "none";
-    enableLoop(el);
-    window.__imxFocusAudio = el;
-  }
-  bindGuards(el);
-  return el;
-}
-
-export function attachFocusAudio(el: HTMLAudioElement | null) {
-  if (!el) return;
-  window.__imxFocusAudio = el;
-  enableLoop(el);
-  bindGuards(el);
+  return ambienceLoading;
 }
 
 function trackById(id: string) {
   return FOCUS_TRACKS.find((track) => track.id === id) ?? FOCUS_TRACKS[3];
+}
+
+function asAmbienceId(id: string): FocusTrackId {
+  return trackById(id).id;
 }
 
 export function focusSceneForTrack(id: string): FocusSceneId {
@@ -191,7 +90,9 @@ function readVolume() {
 function readSavedTrack() {
   if (typeof window === "undefined") return DEFAULT_FOCUS_TRACK;
   const saved = window.localStorage.getItem(SCENE_KEY);
-  if (saved && FOCUS_TRACKS.some((track) => track.id === saved)) return saved;
+  if (saved && FOCUS_TRACKS.some((track) => track.id === saved)) {
+    return saved as FocusTrackId;
+  }
   return DEFAULT_FOCUS_TRACK;
 }
 
@@ -209,7 +110,9 @@ function applySceneAttr(id: string) {
   const scene = focusSceneForTrack(id);
   document.documentElement.dataset.focusScene = scene;
   document
-    .querySelectorAll<HTMLElement>(".focus-studio, .focus-session-lock, .focus-stage")
+    .querySelectorAll<HTMLElement>(
+      ".focus-studio, .focus-session-lock, .focus-stage",
+    )
     .forEach((el) => {
       el.dataset.focusScene = scene;
     });
@@ -222,56 +125,38 @@ export const useFocusSound = create<FocusSoundState>((set, get) => ({
 
   play: async (id) => {
     if (typeof window === "undefined") return;
-    const el = getAudio();
-    if (!el) return;
-
-    window.__imxFocusWantSound = true;
 
     const trackId = id ?? get().activeId ?? DEFAULT_FOCUS_TRACK;
-    const track = trackById(trackId);
-    const nextSrc = new URL(track.src, window.location.origin).href;
-
-    el.muted = false;
-    el.volume = get().volume;
     persistTrack(trackId);
     applySceneAttr(trackId);
     set({ activeId: trackId, playing: true });
 
-    if (el.src !== nextSrc) {
-      el.src = track.src;
-    }
-    enableLoop(el);
-
     try {
-      await el.play();
+      const api = await loadAmbience();
+      const ok = await api.playFocusAmbience(
+        asAmbienceId(trackId),
+        get().volume,
+      );
+      if (!ok) set({ playing: false });
     } catch {
-      if (wantsSound()) {
-        window.__imxFocusWantSound = false;
-        set({ playing: false });
-      }
-      return;
-    }
-
-    if (!wantsSound()) {
-      haltAll();
       set({ playing: false });
     }
   },
 
   pause: () => {
-    haltAll();
+    ambienceApi?.pauseFocusAmbience();
     set({ playing: false });
   },
 
   toggle: async (id) => {
     const target = id ?? get().activeId;
-    const el = getAudio();
     const isThisTrack = get().activeId === target;
-    const isAudible = Boolean(
-      (el && !el.paused) || registry().some((player) => !player.paused),
-    );
+    const audible =
+      Boolean(ambienceApi?.isFocusAmbiencePlaying()) &&
+      (ambienceApi?.currentFocusAmbienceId() === asAmbienceId(target) ||
+        isThisTrack);
 
-    if (isThisTrack && (get().playing || isAudible || wantsSound())) {
+    if (isThisTrack && (get().playing || audible)) {
       get().pause();
       return;
     }
@@ -288,8 +173,7 @@ export const useFocusSound = create<FocusSoundState>((set, get) => ({
 
   setVolume: (volume) => {
     const next = Math.min(1, Math.max(0, volume));
-    const el = getAudio();
-    if (el) el.volume = next;
+    ambienceApi?.setFocusAmbienceVolume(next);
     if (typeof window !== "undefined") {
       window.localStorage.setItem(VOLUME_KEY, String(next));
     }
