@@ -13,9 +13,8 @@ import type {
 } from "@/types/calendar";
 import type { CalendarDay } from "@/lib/date-utils";
 
-/** Mobile density polish — pairs with `app/(app)/calendar/page.tsx` day dock heights. */
-
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const WEEKDAYS_SHORT = ["S", "M", "T", "W", "T", "F", "S"];
 
 type CalendarGridProps = {
   view: CalendarView;
@@ -32,11 +31,6 @@ type Chip = {
   timeLabel?: string | null;
 };
 
-function dayLoad(items: CalendarDayItems | undefined) {
-  if (!items) return 0;
-  return items.events.length + items.tasks.length + items.journals.length;
-}
-
 function chipsFor(items: CalendarDayItems | undefined): Chip[] {
   if (!items) return [];
   const events = [...items.events].sort(compareEventsByTime).map((event) => ({
@@ -47,12 +41,12 @@ function chipsFor(items: CalendarDayItems | undefined): Chip[] {
     timeLabel: formatEventTimeShort(event),
   }));
   const tasks = [...items.tasks]
-    .sort((a, b) => Number(a.completed) - Number(b.completed))
+    .filter((task) => !task.completed)
     .map((task) => ({
       id: task.id,
       label: task.title,
       kind: "task" as const,
-      meta: task.completed ? "done" : null,
+      meta: null as string | null,
       timeLabel: null as string | null,
     }));
   const journals = items.journals.map((note) => ({
@@ -65,58 +59,14 @@ function chipsFor(items: CalendarDayItems | undefined): Chip[] {
   return [...events, ...tasks, ...journals];
 }
 
-function peekLines(items: CalendarDayItems | undefined) {
-  if (!items) return [];
-  return chipsFor(items)
-    .slice(0, 2)
-    .map((chip) => chip.label);
-}
-
-function DensityMarks({ items }: { items: CalendarDayItems | undefined }) {
-  if (!items) return null;
-  const marks: { key: string; kind: "event" | "task" | "journal" }[] = [];
-  for (const event of items.events.slice(0, 3)) {
-    marks.push({ key: `e-${event.id}`, kind: "event" });
-  }
-  for (const task of items.tasks.slice(0, 3)) {
-    marks.push({ key: `t-${task.id}`, kind: "task" });
-  }
-  for (const note of items.journals.slice(0, 2)) {
-    marks.push({ key: `j-${note.id}`, kind: "journal" });
-  }
-  const visible = marks.slice(0, 5);
-  if (visible.length === 0) return null;
-
-  return (
-    <div className="mt-auto flex flex-wrap items-center justify-center gap-1 px-1 pb-0.5">
-      {visible.map((mark) => (
-        <span
-          key={mark.key}
-          className={cn(
-            "cal-dot size-1.5 rounded-full",
-            mark.kind === "event" && "bg-foreground/55",
-            mark.kind === "task" && "bg-foreground/35",
-            mark.kind === "journal" && "bg-foreground/70",
-          )}
-        />
-      ))}
-    </div>
-  );
-}
-
-function WeekChip({ chip }: { chip: Chip }) {
+function EventChip({ chip }: { chip: Chip }) {
   return (
     <span
       className={cn(
-        "cal-chip flex items-baseline gap-1 truncate rounded-md px-1.5 py-1 text-left text-[10px] font-medium leading-tight",
-        chip.kind === "event" &&
-          "bg-foreground/8 text-foreground/85",
-        chip.kind === "task" &&
-          (chip.meta === "done"
-            ? "bg-muted/70 text-muted-foreground line-through"
-            : "bg-muted text-foreground/80"),
-        chip.kind === "journal" &&
-          "bg-foreground/12 text-foreground/90",
+        "cal-chip flex min-w-0 items-baseline gap-1 truncate px-1.5 py-0.5 text-left text-[10px] font-medium leading-tight",
+        chip.kind === "event" && "cal-chip-event",
+        chip.kind === "task" && "cal-chip-task",
+        chip.kind === "journal" && "cal-chip-journal",
       )}
     >
       {chip.kind === "event" && chip.timeLabel ? (
@@ -127,126 +77,77 @@ function WeekChip({ chip }: { chip: Chip }) {
   );
 }
 
+/** Month chip grid — hairline cells, quiet chips. */
 export function CalendarGrid({
   view,
   selectedDate,
   days,
   data,
 }: CalendarGridProps) {
-  const isWeek = view === "week";
-
   return (
-    <div className="cal-grid overflow-hidden rounded-2xl imx-surface imx-surface-rim">
-      <div className="grid grid-cols-7 border-b border-border/40">
-        {WEEKDAYS.map((day) => (
+    <div className="cal-grid overflow-hidden rounded-lg border">
+      <div className="grid grid-cols-7 border-b border-[var(--cal-line-strong)]">
+        {WEEKDAYS.map((day, i) => (
           <div
             key={day}
-            className="px-1.5 py-2.5 text-center text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground sm:px-2"
+            className="px-1 py-1.5 text-center text-[11px] font-medium text-muted-foreground sm:px-2"
           >
-            {day}
+            <span className="sm:hidden">{WEEKDAYS_SHORT[i]}</span>
+            <span className="hidden sm:inline">{day}</span>
           </div>
         ))}
       </div>
 
-      <div className="grid grid-cols-7">
-        {days.map((day, index) => {
+      <div className="grid grid-cols-7 auto-rows-fr">
+        {days.map((day) => {
           const items = data.days[day.date];
-          const load = dayLoad(items);
           const selected = day.date === selectedDate;
-          const allChips = isWeek ? chipsFor(items) : [];
-          const chips = allChips.slice(0, 6);
-          const extra = Math.max(allChips.length - 6, 0);
-          const intensity = Math.min(load, 4);
-          const peeks = !isWeek ? peekLines(items) : [];
+          const allChips = chipsFor(items);
+          const chips = allChips.slice(0, 3);
+          const extra = Math.max(allChips.length - 3, 0);
 
           return (
             <Link
               key={day.date}
               href={calendarHref(view, day.date)}
-              style={{ ["--i" as string]: index }}
               className={cn(
-                "cal-cell group relative flex flex-col border-r border-b border-border/35 p-1.5 transition-colors last:border-r-0",
-                isWeek
-                  ? "min-h-36 sm:min-h-52 md:min-h-60"
-                  : "min-h-[4.75rem] sm:min-h-24",
-                !day.inCurrentMonth && "bg-muted/15 text-muted-foreground",
+                "cal-cell group relative flex flex-col border-r border-b border-[var(--cal-line)] p-1 transition-colors last:border-r-0 sm:p-1.5",
+                "min-h-[5.25rem] sm:min-h-[6.5rem] md:min-h-[7.25rem]",
+                !day.inCurrentMonth && "text-muted-foreground/55",
                 selected && "cal-cell-selected z-1",
-                !selected && day.isToday && "bg-muted/40",
-                !selected && "hover:bg-muted/30",
+                !selected && "hover:bg-muted/20",
               )}
-              data-intensity={intensity}
               data-today={day.isToday ? "true" : undefined}
               data-selected={selected ? "true" : undefined}
-              data-mood={
-                items?.mood && items.mood >= 1 && items.mood <= 5
-                  ? String(items.mood)
-                  : undefined
-              }
             >
-              <div className="flex items-start justify-between gap-1">
+              <div className="mb-1 flex justify-start">
                 <span
                   className={cn(
-                    "inline-flex size-7 items-center justify-center rounded-full text-xs font-semibold tabular-nums transition-colors",
-                    day.isToday && "bg-foreground text-background",
+                    "inline-flex size-6 items-center justify-center rounded-full text-xs tabular-nums sm:size-7",
+                    day.isToday && "cal-day-today font-medium",
                     selected &&
                       !day.isToday &&
-                      "bg-foreground/10 text-foreground",
-                    !day.isToday && !selected && "text-foreground/85",
-                    !day.inCurrentMonth &&
-                      !day.isToday &&
-                      "text-muted-foreground",
+                      "bg-muted font-medium text-foreground",
+                    !day.isToday &&
+                      !selected &&
+                      day.inCurrentMonth &&
+                      "text-foreground/85",
                   )}
                 >
                   {day.day}
                 </span>
-                {!isWeek && load > 0 ? (
-                  <span
-                    aria-hidden={!selected}
-                    className="pr-0.5 pt-0.5 text-[10px] tabular-nums text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 group-[[data-selected=true]]:opacity-100"
-                  >
-                    {load}
+              </div>
+
+              <div className="flex min-h-0 flex-1 flex-col gap-px overflow-hidden">
+                {chips.map((chip) => (
+                  <EventChip key={`${chip.kind}-${chip.id}`} chip={chip} />
+                ))}
+                {extra > 0 ? (
+                  <span className="px-1 pt-0.5 text-[10px] text-muted-foreground">
+                    +{extra} more
                   </span>
                 ) : null}
               </div>
-
-              {isWeek ? (
-                <div className="mt-2 flex min-h-0 flex-1 flex-col gap-1 overflow-hidden">
-                  {chips.map((chip) => (
-                    <WeekChip key={`${chip.kind}-${chip.id}`} chip={chip} />
-                  ))}
-                  {extra > 0 ? (
-                    <span className="px-1 text-[10px] text-muted-foreground">
-                      +{extra} more
-                    </span>
-                  ) : null}
-                  {chips.length === 0 ? (
-                    <span className="px-1 text-[10px] text-muted-foreground/60">
-                      Free
-                    </span>
-                  ) : null}
-                </div>
-              ) : (
-                <>
-                  <DensityMarks items={items} />
-                  {peeks.length > 0 ? (
-                    <div className="cal-peek pointer-events-none absolute inset-x-1 bottom-1 z-2 hidden flex-col gap-0.5 rounded-lg border border-surface-border bg-surface-strong p-1.5 shadow-sm sm:group-hover:flex sm:group-focus-visible:flex sm:group-[[data-selected=true]]:flex">
-                      {peeks.map((line) => (
-                        <span
-                          key={line}
-                          className="truncate text-[10px] font-medium leading-tight text-foreground/85"
-                        >
-                          {line}
-                        </span>
-                      ))}
-                      {load > peeks.length ? (
-                        <span className="text-[10px] text-muted-foreground">
-                          +{load - peeks.length} more
-                        </span>
-                      ) : null}
-                    </div>
-                  ) : null}
-                </>
-              )}
             </Link>
           );
         })}

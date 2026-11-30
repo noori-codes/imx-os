@@ -221,3 +221,17 @@ export function getWeekGrid(anchor: Date): CalendarDay[] {
     };
   });
 }
+
+export function getDayGrid(anchor: Date): CalendarDay[] {
+  const today = toDateString(new Date());
+  const dateStr = toDateString(anchor);
+  const month = startOfMonth(anchor).getMonth();
+  return [
+    {
+      date: dateStr,
+      day: anchor.getDate(),
+      inCurrentMonth: anchor.getMonth() === month,
+      isToday: dateStr === today,
+    },
+  ];
+}

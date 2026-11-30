@@ -54,6 +54,8 @@ type CalendarDayPanelProps = {
   date: string;
   items: CalendarDayItems;
   compose?: boolean;
+  composeStart?: string | null;
+  composeEnd?: string | null;
 };
 
 function focusDayField(selector: string) {
@@ -373,6 +375,8 @@ export function CalendarDayPanel({
   date,
   items,
   compose = false,
+  composeStart = null,
+  composeEnd = null,
 }: CalendarDayPanelProps) {
   const router = useRouter();
   const pathname = usePathname();
@@ -384,6 +388,8 @@ export function CalendarDayPanel({
   const [editingEvent, setEditingEvent] = useState<CalendarEvent | null>(null);
   const [highlightEventId, setHighlightEventId] = useState<string | null>(null);
   const [focusComposer, setFocusComposer] = useState(compose);
+  const [draftStart, setDraftStart] = useState<string | null>(composeStart);
+  const [draftEnd, setDraftEnd] = useState<string | null>(composeEnd);
   const [focusBlockPending, startFocusBlock] = useTransition();
 
   function createFocusBlock(taskId?: string | null) {
@@ -425,18 +431,26 @@ export function CalendarDayPanel({
 
   useEffect(() => {
     setEditingEvent(null);
-  }, [date]);
+    if (!compose) {
+      setDraftStart(null);
+      setDraftEnd(null);
+    }
+  }, [date, compose]);
 
   useEffect(() => {
     if (!compose) return;
     setFocusComposer(true);
+    setDraftStart(composeStart);
+    setDraftEnd(composeEnd);
     const params = new URLSearchParams(
       typeof window !== "undefined" ? window.location.search : "",
     );
     params.delete("compose");
+    params.delete("start");
+    params.delete("end");
     const next = params.toString();
     router.replace(next ? `${pathname}?${next}` : pathname, { scroll: false });
-  }, [compose, pathname, router]);
+  }, [compose, composeStart, composeEnd, pathname, router]);
 
   useEffect(() => {
     if (!focusComposer) return;
@@ -467,30 +481,29 @@ export function CalendarDayPanel({
   }, [date, items.events]);
 
   return (
-    <aside className="cal-dock relative flex h-full min-h-0 flex-col overflow-hidden rounded-2xl imx-surface imx-surface-rim">
-      <div className="cal-dock-glow" aria-hidden />
-      <div className="relative z-1 border-b border-border/40 px-5 py-4">
-        <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
-          {isToday ? "Today" : "Selected day"}
+    <aside className="cal-dock relative flex h-full min-h-0 flex-col overflow-hidden rounded-lg xl:rounded-none xl:border-0">
+      <div className="relative z-1 border-b border-[var(--cal-line)] px-1 py-3 xl:px-0">
+        <p className="text-xs text-muted-foreground">
+          {isToday ? "Today" : "Selected"}
         </p>
-        <h2 className="mt-1 text-lg font-semibold tracking-tight text-foreground">
+        <h2 className="mt-0.5 text-[15px] font-medium tracking-tight text-foreground">
           {heading}
         </h2>
-        <p className="mt-1 text-xs text-muted-foreground">
+        <p className="mt-0.5 text-xs text-muted-foreground">
           {total === 0
             ? "Nothing scheduled"
-            : `${items.events.length} event${items.events.length === 1 ? "" : "s"} · ${openTasks} open task${openTasks === 1 ? "" : "s"}`}
+            : `${items.events.length} event${items.events.length === 1 ? "" : "s"} · ${openTasks} open`}
         </p>
       </div>
 
-      <div className="relative z-1 flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-5 py-4">
+      <div className="relative z-1 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-1 py-3 xl:px-0">
         {total === 0 ? (
           <EmptyState
             icon={<CalendarDays className="size-5" aria-hidden />}
             title={isToday ? "Today is open" : "Quiet day"}
-            description="Add an event, drop a focus block, schedule a task, or leave a journal line."
+            description="Add an event, focus block, task, or journal."
             variant="plain"
-            className="py-8"
+            className="py-6"
           >
             <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
               <Button
@@ -533,7 +546,7 @@ export function CalendarDayPanel({
           <>
             {items.journals.length > 0 ? (
               <section className="space-y-2">
-                <h3 className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                <h3 className="text-xs font-medium text-muted-foreground">
                   Journal
                 </h3>
                 <ul className="space-y-2">
@@ -552,7 +565,7 @@ export function CalendarDayPanel({
               </section>
             ) : (
               <section className="space-y-2">
-                <h3 className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                <h3 className="text-xs font-medium text-muted-foreground">
                   Journal
                 </h3>
                 <form action={createJournalNoteAction}>
@@ -572,8 +585,8 @@ export function CalendarDayPanel({
 
             <section className="space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
-                  Day agenda
+                <h3 className="text-xs font-medium text-muted-foreground">
+                  Agenda
                 </h3>
                 <div className="flex items-center gap-2">
                   <button
@@ -641,7 +654,7 @@ export function CalendarDayPanel({
 
               {doneTaskList.length > 0 ? (
                 <div className="space-y-2 pt-1">
-                  <h4 className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                  <h4 className="text-xs font-medium text-muted-foreground">
                     Done
                   </h4>
                   <ul className="space-y-2">
@@ -671,20 +684,24 @@ export function CalendarDayPanel({
 
         <div
           id="cal-day-forms"
-          className="cal-composer relative mt-auto space-y-5 overflow-hidden rounded-2xl imx-surface imx-surface-rim p-4"
+          className="cal-composer relative mt-auto space-y-4 overflow-hidden border-t border-[var(--cal-line)] pt-4"
         >
-          <div className="cal-composer-glow" aria-hidden />
-          <div className="relative z-1 space-y-5">
+          <div className="relative z-1 space-y-4">
             <EventForm
-              key={editingEvent?.id ?? "new"}
+              key={
+                editingEvent?.id ??
+                `new-${draftStart ?? "allday"}-${draftEnd ?? ""}`
+              }
               date={date}
               event={editingEvent ?? undefined}
               onCancel={() => setEditingEvent(null)}
               onSaved={() => setEditingEvent(null)}
               autoFocus={focusComposer && !editingEvent}
+              initialStart={editingEvent ? null : draftStart}
+              initialEnd={editingEvent ? null : draftEnd}
             />
-            <div className="border-t border-border/40 pt-5">
-              <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+            <div className="border-t border-[var(--cal-line)] pt-4">
+              <p className="mb-2 text-xs font-medium text-muted-foreground">
                 Task due this day
               </p>
               <TaskForm
@@ -728,7 +745,9 @@ function EventDuplicateButton({ event }: { event: CalendarEvent }) {
           });
           if (result.event_date && result.id) {
             const params = new URLSearchParams(window.location.search);
-            const view = params.get("view") === "week" ? "week" : "month";
+            const rawView = params.get("view");
+            const view =
+              rawView === "week" || rawView === "day" ? rawView : "month";
             router.push(
               `${calendarHref(view, result.event_date)}#event-${result.id}`,
             );

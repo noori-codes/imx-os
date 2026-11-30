@@ -4,13 +4,10 @@ type CalendarStageProps = {
   children: ReactNode;
 };
 
-/** Command-center shell — atmosphere matching Tasks / Habits / Search. */
+/** Flat calendar shell — toolbar + grid, no decorative washes. */
 export function CalendarStage({ children }: CalendarStageProps) {
   return (
     <div className="cal-stage">
-      <div className="cal-stage-wash" aria-hidden="true" />
-      <div className="cal-stage-glow" aria-hidden="true" />
-      <div className="cal-stage-glow-soft" aria-hidden="true" />
       <div className="cal-stage-content">{children}</div>
     </div>
   );

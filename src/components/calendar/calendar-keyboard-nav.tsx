@@ -19,7 +19,7 @@ function isTypingTarget(target: EventTarget | null) {
   );
 }
 
-/** ← / → move the selected day; T jumps to today. */
+/** ← / → move day; T today; M / W / D switch views. */
 export function CalendarKeyboardNav({
   view,
   date,
@@ -37,6 +37,22 @@ export function CalendarKeyboardNav({
       if (event.key === "t" || event.key === "T") {
         event.preventDefault();
         router.push(calendarHref(view, toDateString(new Date())));
+        return;
+      }
+
+      if (event.key === "m" || event.key === "M") {
+        event.preventDefault();
+        router.push(calendarHref("month", date));
+        return;
+      }
+      if (event.key === "w" || event.key === "W") {
+        event.preventDefault();
+        router.push(calendarHref("week", date));
+        return;
+      }
+      if (event.key === "d" || event.key === "D") {
+        event.preventDefault();
+        router.push(calendarHref("day", date));
         return;
       }
 

@@ -30,6 +30,9 @@ type EventFormProps = {
   onSaved?: () => void;
   /** Autofocus title (calendar ?compose=1). */
   autoFocus?: boolean;
+  /** Prefill from time-grid slot click (HH:MM). */
+  initialStart?: string | null;
+  initialEnd?: string | null;
 };
 
 export function EventForm({
@@ -38,6 +41,8 @@ export function EventForm({
   onCancel,
   onSaved,
   autoFocus = false,
+  initialStart = null,
+  initialEnd = null,
 }: EventFormProps) {
   const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
@@ -49,10 +54,23 @@ export function EventForm({
     CalendarActionState | null,
     FormData
   >(action, null);
+
+  const seededStart =
+    event?.start_time?.slice(0, 5) ??
+    (!event ? initialStart : null) ??
+    "";
+  const seededEnd =
+    event?.end_time?.slice(0, 5) ??
+    (!event ? initialEnd : null) ??
+    "";
+  const seededTimed = Boolean(
+    event?.start_time || (!event && initialStart),
+  );
+
   const [eventDate, setEventDate] = useState(event?.event_date ?? date);
-  const [allDay, setAllDay] = useState(!event?.start_time);
-  const [startTime, setStartTime] = useState(event?.start_time?.slice(0, 5) ?? "");
-  const [endTime, setEndTime] = useState(event?.end_time?.slice(0, 5) ?? "");
+  const [allDay, setAllDay] = useState(!seededTimed);
+  const [startTime, setStartTime] = useState(seededStart);
+  const [endTime, setEndTime] = useState(seededEnd);
   const [description, setDescription] = useState(event?.description ?? "");
   const focusBlock = parseFocusBlock(description);
   const isFocusBlock = focusBlock.isFocusBlock;
@@ -60,11 +78,34 @@ export function EventForm({
 
   useEffect(() => {
     setEventDate(event?.event_date ?? date);
-    setAllDay(!event?.start_time);
-    setStartTime(event?.start_time?.slice(0, 5) ?? "");
-    setEndTime(event?.end_time?.slice(0, 5) ?? "");
-    setDescription(event?.description ?? "");
-  }, [event?.event_date, event?.id, event?.start_time, event?.end_time, event?.description, date]);
+    if (event) {
+      setAllDay(!event.start_time);
+      setStartTime(event.start_time?.slice(0, 5) ?? "");
+      setEndTime(event.end_time?.slice(0, 5) ?? "");
+      setDescription(event.description ?? "");
+      return;
+    }
+    if (initialStart) {
+      setAllDay(false);
+      setStartTime(initialStart);
+      setEndTime(initialEnd ?? "");
+    } else {
+      setAllDay(true);
+      setStartTime("");
+      setEndTime("");
+    }
+    setDescription("");
+  }, [
+    event?.event_date,
+    event?.id,
+    event?.start_time,
+    event?.end_time,
+    event?.description,
+    date,
+    initialStart,
+    initialEnd,
+    event,
+  ]);
 
   const today = toDateString(startOfDay(new Date()));
   const tomorrow = toDateString(addDays(startOfDay(new Date()), 1));
@@ -114,19 +155,12 @@ export function EventForm({
     >
       <div className="flex items-start justify-between gap-2">
         <div>
-          <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+          <p className="text-xs font-medium text-muted-foreground">
             {editing
               ? isFocusBlock
                 ? "Edit Focus block"
                 : "Edit event"
               : "New event"}
-          </p>
-          <p className="mt-1 text-xs text-muted-foreground">
-            {editing
-              ? isFocusBlock
-                ? "Timed block that deep-links into Focus"
-                : "Change day, time, or details"
-              : "Pick a day, then title and time"}
           </p>
         </div>
         {editing && onCancel ? (

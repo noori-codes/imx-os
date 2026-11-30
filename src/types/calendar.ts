@@ -1,7 +1,7 @@
 import type { Note } from "@/types/note";
 import type { Task } from "@/types/task";
 
-export type CalendarView = "month" | "week";
+export type CalendarView = "month" | "week" | "day";
 
 export type CalendarEvent = {
   id: string;

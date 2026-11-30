@@ -9,13 +9,12 @@ import { CalendarKeyboardNav } from "@/components/calendar/calendar-keyboard-nav
 import { CalendarPulse } from "@/components/calendar/calendar-pulse";
 import { CalendarSkeleton } from "@/components/calendar/calendar-skeleton";
 import { CalendarStage } from "@/components/calendar/calendar-stage";
+import { CalendarTimeGrid } from "@/components/calendar/calendar-time-grid";
 import { Header } from "@/components/layout/header";
-import {
-  REVEAL_DELAY,
-  SectionReveal,
-} from "@/components/motion/section-reveal";
 import { AppPageFrame } from "@/components/shared/app-page-frame";
+import { parseTimeParam } from "@/lib/calendar";
 import {
+  getDayGrid,
   getMonthGrid,
   getWeekGrid,
   parseDateString,
@@ -33,11 +32,14 @@ type CalendarPageProps = {
     view?: string;
     date?: string;
     compose?: string;
+    start?: string;
+    end?: string;
   }>;
 };
 
 function parseView(value: string | undefined): CalendarView {
-  return value === "week" ? "week" : "month";
+  if (value === "week" || value === "day") return value;
+  return "month";
 }
 
 function parseDateParam(value: string | undefined) {
@@ -51,13 +53,22 @@ async function CalendarBody({
   view,
   selectedDate,
   compose,
+  composeStart,
+  composeEnd,
 }: {
   view: CalendarView;
   selectedDate: string;
   compose: boolean;
+  composeStart: string | null;
+  composeEnd: string | null;
 }) {
   const anchor = parseDateString(selectedDate);
-  const days = view === "month" ? getMonthGrid(anchor) : getWeekGrid(anchor);
+  const days =
+    view === "month"
+      ? getMonthGrid(anchor)
+      : view === "week"
+        ? getWeekGrid(anchor)
+        : getDayGrid(anchor);
   const rangeStart = days[0].date;
   const rangeEnd = days[days.length - 1].date;
   const data = await getCalendarData(rangeStart, rangeEnd);
@@ -66,85 +77,49 @@ async function CalendarBody({
     events: [],
     tasks: [],
     journals: [],
+    mood: null,
   };
-  const inViewDates =
-    view === "month"
-      ? days.filter((day) => day.inCurrentMonth).map((day) => day.date)
-      : days.map((day) => day.date);
 
   return (
-    <AppPageFrame>
+    <AppPageFrame className="cal-page">
       <CalendarStage>
         <CalendarKeyboardNav view={view} date={selectedDate} />
-
         <CalDayDockScroll date={selectedDate} />
 
-        <div className="xl:hidden">
-          <CalendarPulse
-            view={view}
-            date={selectedDate}
-            data={data}
-            inViewDates={inViewDates}
-          />
-        </div>
+        <CalendarPulse view={view} date={selectedDate} />
 
-        <SectionReveal
-          delay={REVEAL_DELAY[1]}
-          className="grid gap-4 xl:grid-cols-[minmax(0,1.55fr)_minmax(18rem,0.85fr)] xl:items-start"
-        >
-          <div className="min-w-0 space-y-3">
-            <CalendarGrid
-              view={view}
-              selectedDate={selectedDate}
-              days={days}
-              data={data}
-            />
-            <div className="flex flex-wrap items-center justify-between gap-3 px-1 text-xs text-muted-foreground">
-              <div className="flex flex-wrap gap-4">
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="size-1.5 rounded-full bg-foreground/55" />
-                  Event
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="size-1.5 rounded-full bg-foreground/35" />
-                  Task
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="size-1.5 rounded-full bg-foreground/70" />
-                  Journal
-                </span>
-              </div>
-              <a
-                href="#cal-day-dock"
-                className="font-medium text-foreground/80 underline-offset-4 hover:underline xl:hidden"
-              >
-                Day details
-              </a>
-            </div>
-          </div>
-
-          <div className="flex min-h-0 flex-col gap-4">
-            <div className="hidden xl:block">
-              <CalendarPulse
+        <div className="grid min-h-0 flex-1 gap-3 xl:grid-cols-[minmax(0,1fr)_minmax(16rem,18.5rem)] xl:items-stretch xl:gap-0">
+          <div className="min-w-0 xl:pr-3">
+            {view === "month" ? (
+              <CalendarGrid
                 view={view}
-                date={selectedDate}
+                selectedDate={selectedDate}
+                days={days}
                 data={data}
-                inViewDates={inViewDates}
               />
-            </div>
-            <SectionReveal
-              id="cal-day-dock"
-              delay={REVEAL_DELAY[2]}
-              className="min-h-0 scroll-mt-20 sm:min-h-[22rem] xl:sticky xl:top-4 xl:min-h-[min(70vh,40rem)]"
-            >
-              <CalendarDayPanel
-                date={selectedDate}
-                items={selectedItems}
-                compose={compose}
+            ) : (
+              <CalendarTimeGrid
+                view={view}
+                selectedDate={selectedDate}
+                days={days}
+                data={data}
               />
-            </SectionReveal>
+            )}
           </div>
-        </SectionReveal>
+
+          <div
+            id="cal-day-dock"
+            className="min-h-0 scroll-mt-20 sm:min-h-[20rem] xl:sticky xl:top-3 xl:max-h-[calc(100svh-5.5rem)] xl:border-l xl:border-[var(--cal-line-strong)] xl:pl-3"
+          >
+            <CalendarDayPanel
+              date={selectedDate}
+              items={selectedItems}
+              compose={compose}
+              composeStart={composeStart}
+              composeEnd={composeEnd}
+            />
+          </div>
+        </div>
       </CalendarStage>
     </AppPageFrame>
   );
@@ -157,15 +132,19 @@ export default async function CalendarPage({
   const view = parseView(params.view);
   const selectedDate = parseDateParam(params.date);
   const compose = params.compose === "1";
+  const composeStart = parseTimeParam(params.start);
+  const composeEnd = parseTimeParam(params.end);
 
   return (
     <>
       <Header chrome title="Calendar" />
-      <Suspense fallback={<CalendarSkeleton />}>
+      <Suspense fallback={<CalendarSkeleton view={view} />}>
         <CalendarBody
           view={view}
           selectedDate={selectedDate}
           compose={compose}
+          composeStart={composeStart}
+          composeEnd={composeEnd}
         />
       </Suspense>
     </>
