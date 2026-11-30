@@ -52,7 +52,7 @@ export function FocusSounds({
 }: FocusSoundsProps) {
   const { activeId, playing, volume, toggle, setVolume } = useFocusSound();
   const active =
-    FOCUS_TRACKS.find((track) => track.id === activeId) ?? FOCUS_TRACKS[3];
+    FOCUS_TRACKS.find((track) => track.id === activeId) ?? FOCUS_TRACKS[0];
 
   if (compact) {
     return (

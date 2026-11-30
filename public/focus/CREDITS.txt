@@ -1,11 +1,13 @@
-Focus music matched to your YouTube picks
-(alpha waves / soft piano / cinematic ambient)
+Focus music streams your exact YouTube mixes via official embed.
+We do not download or redistribute those files.
 
-Mixkit License — https://mixkit.co/license/#musicFree
-Bensound free license — https://www.bensound.com/licensing
-Music by Bensound.com (quiet-keys)
+Alpha waves — https://youtu.be/WPni755-Krg
+  Yellow Brick Cinema — Study Music Alpha Waves
 
-alpha-study.mp3    — Deep Relaxation (Alejandro Magaña) — Yellow Brick alpha vibe
-soft-piano.mp3     — Ambient Piano (Andrew Ev) — soft piano study
-quiet-keys.mp3     — Sway (Yunior Arronte / Bensound) — gentle piano focus
-ethereal-focus.mp3 — Ethereal Space (Mixkit) — cinematic ambient study
+Soft piano — https://youtu.be/6X_OEUFV0v4
+  Giuseppe Centonze — Soft Piano / Find Your Focus
+
+Study mix — https://youtu.be/Yys43tMxMoc
+  Cinematic ambient study playlist
+
+Playback requires internet. Content remains on YouTube.

@@ -5,10 +5,11 @@ import { create } from "zustand";
 export const FOCUS_TRACKS = [
   {
     id: "first",
-    label: "Alpha study",
+    label: "Alpha waves",
     hint: "Alpha",
     scene: "warm-desk",
     tone: "from-foreground/20 to-foreground/5",
+    youtube: "https://youtu.be/WPni755-Krg",
   },
   {
     id: "second",
@@ -16,20 +17,15 @@ export const FOCUS_TRACKS = [
     hint: "Piano",
     scene: "night-air",
     tone: "from-foreground/25 to-muted/40",
+    youtube: "https://youtu.be/6X_OEUFV0v4",
   },
   {
     id: "third",
-    label: "Quiet keys",
-    hint: "Keys",
-    scene: "soft-rain",
-    tone: "from-muted-foreground/25 to-foreground/5",
-  },
-  {
-    id: "fourth",
-    label: "Ethereal",
+    label: "Study mix",
     hint: "Film",
     scene: "deep-library",
     tone: "from-foreground/18 to-muted/50",
+    youtube: "https://youtu.be/Yys43tMxMoc",
   },
 ] as const;
 
@@ -69,7 +65,7 @@ function loadAmbience() {
 }
 
 function trackById(id: string) {
-  return FOCUS_TRACKS.find((track) => track.id === id) ?? FOCUS_TRACKS[3];
+  return FOCUS_TRACKS.find((track) => track.id === id) ?? FOCUS_TRACKS[0];
 }
 
 function asAmbienceId(id: string): FocusTrackId {
