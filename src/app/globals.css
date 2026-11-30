@@ -4,84 +4,81 @@
 
 :root {
   /*
-   * IMX OS — frosted glass on quiet gray.
-   * Neutral graphite field; warm ink only. Signal = today/focus/live.
+   * IMX OS — clean graphite desk.
+   * True gray chrome (no tint). Ember accent only for live/today/focus.
    */
-  --background: oklch(0.94 0.004 85);
-  --foreground: oklch(0.22 0.012 70);
-  --card: oklch(0.99 0.002 85);
-  --card-foreground: oklch(0.22 0.012 70);
-  --popover: oklch(0.99 0.002 85);
-  --popover-foreground: oklch(0.22 0.012 70);
-  --primary: oklch(0.24 0.014 70);
-  --primary-foreground: oklch(0.98 0.003 85);
-  --secondary: oklch(0.93 0.005 85);
-  --secondary-foreground: oklch(0.3 0.012 70);
-  --muted: oklch(0.92 0.004 85);
-  --muted-foreground: oklch(0.5 0.01 70);
-  --accent: oklch(0.91 0.006 80);
-  --accent-foreground: oklch(0.26 0.012 70);
-  --destructive: oklch(0.5 0.18 25);
-  --border: oklch(0.86 0.006 80);
-  --input: oklch(0.88 0.006 80);
-  --ring: oklch(0.5 0.014 70);
-  --sidebar: oklch(0.93 0.004 85 / 0.78);
-  --sidebar-foreground: oklch(0.26 0.012 70);
-  --sidebar-accent: oklch(0.9 0.006 80 / 0.7);
-  --sidebar-accent-foreground: oklch(0.22 0.012 70);
-  --sidebar-border: oklch(0 0 0 / 8%);
-  --sidebar-ring: oklch(0.5 0.014 70);
-  --radius: 1.1rem;
+  --background: #fafafa;
+  --foreground: #171717;
+  --card: #ffffff;
+  --card-foreground: #171717;
+  --popover: #ffffff;
+  --popover-foreground: #171717;
+  --primary: #171717;
+  --primary-foreground: #fafafa;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #171717;
+  --muted: #f4f4f5;
+  --muted-foreground: #737373;
+  --accent: #f4f4f5;
+  --accent-foreground: #171717;
+  --destructive: #dc2626;
+  --border: color-mix(in oklab, #171717 8%, transparent);
+  --input: color-mix(in oklab, #171717 10%, transparent);
+  --ring: #171717;
+  --sidebar: color-mix(in oklab, #ffffff 88%, transparent);
+  --sidebar-foreground: #171717;
+  --sidebar-accent: #f4f4f5;
+  --sidebar-accent-foreground: #171717;
+  --sidebar-border: color-mix(in oklab, #171717 8%, transparent);
+  --sidebar-ring: #171717;
+  --radius: 1rem;
 
-  /* Semantic signal — Today / Focus / live (warm ink, not blue) */
-  --imx-signal: oklch(0.52 0.1 55);
-  --imx-signal-soft: color-mix(in oklab, var(--imx-signal) 14%, transparent);
-  --imx-signal-fg: oklch(0.98 0.01 85);
+  --imx-signal: #b45309;
+  --imx-signal-soft: color-mix(in oklab, var(--imx-signal) 12%, transparent);
+  --imx-signal-fg: #fffbeb;
+  --imx-chart: #404040;
+  --imx-chart-soft: color-mix(in oklab, var(--imx-chart) 14%, transparent);
 
-  --activity-0: oklch(0.92 0.004 85);
-  --activity-1: oklch(0.8 0.012 70);
-  --activity-2: oklch(0.62 0.02 60);
-  --activity-3: oklch(0.46 0.03 55);
-  --activity-4: oklch(0.34 0.035 55);
+  --activity-0: #f4f4f5;
+  --activity-1: #d4d4d8;
+  --activity-2: #a1a1aa;
+  --activity-3: #71717a;
+  --activity-4: #3f3f46;
 
-  --surface: oklch(1 0 0 / 0.62);
-  --surface-strong: oklch(1 0 0 / 0.78);
-  --surface-float: oklch(1 0 0 / 0.86);
-  --surface-border: oklch(0 0 0 / 0.08);
-  --surface-rim: oklch(1 0 0 / 0.7);
-  --surface-blur: 20px;
-  --surface-elev: oklch(0.3 0.01 70 / 0.12);
+  --surface: color-mix(in oklab, #ffffff 78%, transparent);
+  --surface-strong: color-mix(in oklab, #ffffff 90%, transparent);
+  --surface-float: #ffffff;
+  --surface-border: color-mix(in oklab, #171717 8%, transparent);
+  --surface-rim: color-mix(in oklab, #ffffff 80%, transparent);
+  --surface-blur: 16px;
+  --surface-elev: color-mix(in oklab, #171717 10%, transparent);
   --surface-shadow:
     0 1px 0 var(--surface-rim),
-    0 10px 24px -14px var(--surface-elev),
-    0 22px 44px -26px oklch(0.35 0.01 70 / 0.14);
+    0 8px 20px -14px var(--surface-elev);
   --surface-shadow-strong:
     0 1px 0 var(--surface-rim),
-    0 14px 32px -14px var(--surface-elev),
-    0 28px 52px -24px oklch(0.3 0.01 70 / 0.18);
+    0 12px 28px -14px var(--surface-elev);
   --page-gap: 1.25rem;
   --stage-gap: 1.25rem;
 
-  /* Floating app shell — outer desk + inset frosted stage */
-  --app-backdrop: oklch(0.86 0.006 85);
-  --app-shell-bg: oklch(0.97 0.003 85 / 0.58);
-  --app-shell-border: oklch(0 0 0 / 0.08);
-  --app-shell-rim: oklch(1 0 0 / 0.72);
+  --app-backdrop: #f4f4f5;
+  --app-shell-bg: color-mix(in oklab, #ffffff 86%, transparent);
+  --app-shell-border: color-mix(in oklab, #171717 8%, transparent);
+  --app-shell-rim: color-mix(in oklab, #ffffff 90%, transparent);
   --app-shell-inset: 0px;
   --app-shell-gap: 0px;
   --app-shell-radius: 0px;
-  --app-shell-blur: 28px;
+  --app-shell-blur: 16px;
   --app-shell-shadow:
     0 1px 0 var(--app-shell-rim),
-    0 18px 48px -20px oklch(0.35 0.01 70 / 0.28),
-    0 40px 80px -36px oklch(0.3 0.01 70 / 0.22);
+    0 10px 28px -16px color-mix(in oklab, #171717 12%, transparent);
 
-  --glow-pulse: color-mix(in oklab, oklch(0.5 0.02 70) 4%, transparent);
-  --glow-pulse-opacity: 0.14;
-  --glow-stage: color-mix(in oklab, oklch(0.52 0.018 75) 3.5%, transparent);
-  --glow-stage-soft: color-mix(in oklab, oklch(0.55 0.014 80) 2.5%, transparent);
-  --glow-stage-opacity: 0.18;
-  --glow-stage-soft-opacity: 0.12;
+  --glow-pulse: transparent;
+  --glow-pulse-opacity: 0;
+  --glow-stage: transparent;
+  --glow-stage-soft: transparent;
+  --glow-stage-opacity: 0;
+  --glow-stage-soft-opacity: 0;
 
   --mobile-tab-h: 0px;
   --mobile-continue-h: 0px;
@@ -802,72 +799,72 @@ html[data-sidebar-collapsed="true"] .imx-sidebar-slot {
 }
 
 .dark {
-  /* Quiet graphite glass — frosted panels on neutral gray */
-  --background: oklch(0.16 0.004 70);
-  --foreground: oklch(0.96 0.003 85);
-  --card: oklch(0.2 0.004 70);
-  --card-foreground: oklch(0.96 0.003 85);
-  --popover: oklch(0.2 0.004 70);
-  --popover-foreground: oklch(0.96 0.003 85);
-  --primary: oklch(0.96 0.003 85);
-  --primary-foreground: oklch(0.16 0.008 70);
-  --secondary: oklch(0.24 0.005 70);
-  --secondary-foreground: oklch(0.92 0.003 85);
-  --muted: oklch(0.22 0.004 70);
-  --muted-foreground: oklch(0.66 0.008 75);
-  --accent: oklch(0.26 0.006 70);
-  --accent-foreground: oklch(0.96 0.003 85);
-  --destructive: oklch(0.7 0.16 22);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 12%);
-  --ring: oklch(0.7 0.012 70);
-  --sidebar: oklch(0.13 0.004 70 / 0.82);
-  --sidebar-foreground: oklch(0.94 0.003 85);
-  --sidebar-accent: oklch(1 0 0 / 0.08);
-  --sidebar-accent-foreground: oklch(0.97 0.003 85);
-  --sidebar-border: oklch(1 0 0 / 8%);
-  --sidebar-ring: oklch(0.7 0.012 70);
+  /* Graphite night — flat gray, no tint, ember only for live */
+  --background: #141415;
+  --foreground: #ededed;
+  --card: #19191b;
+  --card-foreground: #ededed;
+  --popover: #19191b;
+  --popover-foreground: #ededed;
+  --primary: #ededed;
+  --primary-foreground: #141415;
+  --secondary: #232325;
+  --secondary-foreground: #ededed;
+  --muted: #232325;
+  --muted-foreground: #85858b;
+  --accent: #232325;
+  --accent-foreground: #ededed;
+  --destructive: #e5484d;
+  --border: color-mix(in oklab, #ededed 8%, transparent);
+  --input: color-mix(in oklab, #ededed 10%, transparent);
+  --ring: #a1a1a6;
+  --sidebar: color-mix(in oklab, #0f0f10 88%, transparent);
+  --sidebar-foreground: #ededed;
+  --sidebar-accent: #232325;
+  --sidebar-accent-foreground: #ededed;
+  --sidebar-border: color-mix(in oklab, #ededed 8%, transparent);
+  --sidebar-ring: #a1a1a6;
 
-  --imx-signal: oklch(0.78 0.1 55);
-  --imx-signal-soft: color-mix(in oklab, var(--imx-signal) 18%, transparent);
-  --imx-signal-fg: oklch(0.16 0.02 55);
+  --imx-signal: #f0a05a;
+  --imx-signal-soft: color-mix(in oklab, var(--imx-signal) 14%, transparent);
+  --imx-signal-fg: #1a1208;
+  --imx-chart: #a1a1a6;
+  --imx-chart-soft: color-mix(in oklab, var(--imx-chart) 16%, transparent);
 
-  --activity-0: oklch(0.22 0.003 70);
-  --activity-1: oklch(0.34 0.01 60);
-  --activity-2: oklch(0.48 0.02 55);
-  --activity-3: oklch(0.66 0.04 55);
-  --activity-4: oklch(0.84 0.05 55);
+  --activity-0: #232325;
+  --activity-1: #3f3f46;
+  --activity-2: #52525b;
+  --activity-3: #71717a;
+  --activity-4: #a1a1aa;
 
-  --surface: oklch(1 0 0 / 0.06);
-  --surface-strong: oklch(1 0 0 / 0.1);
-  --surface-float: oklch(1 0 0 / 0.12);
-  --surface-border: oklch(1 0 0 / 0.1);
-  --surface-rim: oklch(1 0 0 / 0.14);
-  --surface-elev: oklch(0 0 0 / 0.5);
+  --surface: color-mix(in oklab, #ffffff 6%, transparent);
+  --surface-strong: color-mix(in oklab, #ffffff 9%, transparent);
+  --surface-float: color-mix(in oklab, #ffffff 12%, transparent);
+  --surface-border: color-mix(in oklab, #ededed 10%, transparent);
+  --surface-rim: color-mix(in oklab, #ffffff 10%, transparent);
+  --surface-elev: color-mix(in oklab, #000000 45%, transparent);
   --surface-shadow:
     0 1px 0 var(--surface-rim),
-    0 12px 28px -14px var(--surface-elev),
-    0 28px 56px -28px oklch(0 0 0 / 0.4);
+    0 10px 28px -16px var(--surface-elev);
   --surface-shadow-strong:
     0 1px 0 var(--surface-rim),
-    0 18px 40px -14px var(--surface-elev),
-    0 36px 64px -24px oklch(0 0 0 / 0.5);
+    0 14px 36px -14px var(--surface-elev);
 
-  --app-backdrop: oklch(0.1 0.004 70);
-  --app-shell-bg: oklch(0.18 0.004 70 / 0.52);
-  --app-shell-border: oklch(1 0 0 / 0.1);
-  --app-shell-rim: oklch(1 0 0 / 0.12);
+  --app-backdrop: #0f0f10;
+  --app-shell-bg: color-mix(in oklab, #19191b 90%, transparent);
+  --app-shell-border: color-mix(in oklab, #ededed 10%, transparent);
+  --app-shell-rim: color-mix(in oklab, #ffffff 10%, transparent);
+  --app-shell-blur: 16px;
   --app-shell-shadow:
     0 1px 0 var(--app-shell-rim),
-    0 22px 56px -18px oklch(0 0 0 / 0.55),
-    0 48px 96px -40px oklch(0 0 0 / 0.45);
+    0 12px 32px -16px color-mix(in oklab, #000000 50%, transparent);
 
-  --glow-pulse: color-mix(in oklab, oklch(1 0 0) 2.5%, transparent);
-  --glow-pulse-opacity: 0.09;
-  --glow-stage: color-mix(in oklab, oklch(1 0 0) 2%, transparent);
-  --glow-stage-soft: color-mix(in oklab, oklch(1 0 0) 1.2%, transparent);
-  --glow-stage-opacity: 0.1;
-  --glow-stage-soft-opacity: 0.07;
+  --glow-pulse: transparent;
+  --glow-pulse-opacity: 0;
+  --glow-stage: transparent;
+  --glow-stage-soft: transparent;
+  --glow-stage-opacity: 0;
+  --glow-stage-soft-opacity: 0;
 
   --scrollbar-thumb: color-mix(in oklab, var(--foreground) 14%, transparent);
   --scrollbar-thumb-hover: color-mix(in oklab, var(--foreground) 26%, transparent);
@@ -984,24 +981,7 @@ html[data-sidebar-collapsed="true"] .imx-sidebar-slot {
 }
 
 .imx-page-atmosphere::before {
-  content: "";
-  pointer-events: none;
-  position: absolute;
-  inset: -1rem -0.5rem auto;
-  height: min(60vh, 32rem);
-  background:
-    radial-gradient(
-      50% 42% at 14% 4%,
-      color-mix(in oklab, var(--foreground) 4%, transparent) 0%,
-      transparent 70%
-    ),
-    radial-gradient(
-      42% 36% at 90% 8%,
-      color-mix(in oklab, var(--imx-signal) 6%, transparent) 0%,
-      transparent 68%
-    );
-  opacity: 1;
-  z-index: 0;
+  content: none;
 }
 
 .imx-page-atmosphere > * {
@@ -1080,20 +1060,7 @@ html[data-sidebar-collapsed="true"] .imx-sidebar-slot {
 .tasks-stage-wash,
 .settings-stage-wash,
 .analytics-stage-wash,
-.search-stage-wash {
-  background:
-    radial-gradient(
-      ellipse 55% 48% at 12% 0%,
-      color-mix(in oklab, var(--foreground) 3.5%, transparent) 0%,
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 46% 40% at 92% 8%,
-      color-mix(in oklab, var(--imx-signal) 5%, transparent) 0%,
-      transparent 68%
-    ) !important;
-}
-
+.search-stage-wash,
 .dark .goals-stage-wash,
 .dark .habits-stage-wash,
 .dark .notes-stage-wash,
@@ -1104,17 +1071,7 @@ html[data-sidebar-collapsed="true"] .imx-sidebar-slot {
 .dark .settings-stage-wash,
 .dark .analytics-stage-wash,
 .dark .search-stage-wash {
-  background:
-    radial-gradient(
-      ellipse 55% 48% at 12% 0%,
-      color-mix(in oklab, var(--foreground) 5%, transparent) 0%,
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 46% 40% at 92% 8%,
-      color-mix(in oklab, var(--imx-signal) 7%, transparent) 0%,
-      transparent 68%
-    ) !important;
+  background: transparent !important;
 }
 
 .goals-stage-glow,
@@ -1126,13 +1083,21 @@ html[data-sidebar-collapsed="true"] .imx-sidebar-slot {
 .tasks-stage-glow,
 .settings-stage-glow,
 .analytics-stage-glow,
-.search-stage-glow {
-  opacity: 0.45 !important;
-  background: radial-gradient(
-    ellipse at center,
-    color-mix(in oklab, var(--imx-signal) 5%, transparent) 0%,
-    transparent 72%
-  ) !important;
+.search-stage-glow,
+.cal-stage-glow-soft,
+.notes-stage-glow-soft,
+.books-stage-glow-soft,
+.review-stage-glow-soft,
+.goals-stage-glow-soft,
+.habits-stage-glow-soft,
+.tasks-stage-glow-soft,
+.settings-stage-glow-soft,
+.search-stage-glow-soft,
+.analytics-stage-glow-soft,
+.focus-studio-glow,
+.focus-studio-glow-soft,
+.auth-stage-glow {
+  display: none !important;
 }
 
 /* Shared stage content rhythm */
@@ -1254,18 +1219,7 @@ html[data-sidebar-collapsed="true"] .imx-sidebar-slot {
   body {
     @apply text-foreground antialiased;
     background-color: var(--app-backdrop);
-    background-image:
-      radial-gradient(
-        70% 50% at 12% -8%,
-        color-mix(in oklab, var(--foreground) 4%, transparent),
-        transparent 58%
-      ),
-      radial-gradient(
-        55% 40% at 96% 0%,
-        color-mix(in oklab, var(--imx-signal) 7%, transparent),
-        transparent 55%
-      );
-    background-attachment: fixed;
+    background-image: none;
   }
 
   ::selection {
@@ -2493,41 +2447,11 @@ html[data-focus-session] body {
   position: absolute;
   inset: -1.5rem -1rem -2rem;
   z-index: 0;
-  background:
-    radial-gradient(
-      52% 40% at 10% 0%,
-      color-mix(in oklab, var(--foreground) 3.5%, transparent) 0%,
-      transparent 68%
-    ),
-    radial-gradient(
-      46% 36% at 94% 8%,
-      color-mix(in oklab, var(--imx-signal) 6%, transparent) 0%,
-      transparent 66%
-    ),
-    linear-gradient(
-      180deg,
-      color-mix(in oklab, var(--background) 96%, white) 0%,
-      var(--background) 100%
-    );
+  background: transparent;
 }
 
 .dark .dash-page-wash {
-  background:
-    radial-gradient(
-      52% 40% at 12% 0%,
-      color-mix(in oklab, var(--foreground) 5%, transparent) 0%,
-      transparent 68%
-    ),
-    radial-gradient(
-      46% 36% at 92% 6%,
-      color-mix(in oklab, var(--imx-signal) 8%, transparent) 0%,
-      transparent 66%
-    ),
-    linear-gradient(
-      180deg,
-      color-mix(in oklab, var(--background) 92%, black) 0%,
-      var(--background) 100%
-    );
+  background: transparent;
 }
 
 .dash-page-content {
@@ -2709,8 +2633,8 @@ html[data-focus-session] body {
   width: 0.35rem;
   height: 0.35rem;
   border-radius: 9999px;
-  background: color-mix(in oklab, var(--imx-signal) 78%, var(--muted-foreground));
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--imx-signal) 16%, transparent);
+  background: var(--imx-signal);
+  box-shadow: 0 0 0 3px var(--imx-signal-soft);
 }
 
 .dash-masthead-title {
@@ -2868,11 +2792,11 @@ html[data-focus-session] body {
 }
 
 .dash-kpi-live .dash-kpi-value {
-  color: color-mix(in oklab, var(--foreground) 78%, var(--imx-signal));
+  color: var(--imx-signal);
 }
 
 .dash-kpi-live .dash-kpi-meter-fill {
-  background: color-mix(in oklab, var(--imx-signal) 70%, var(--foreground));
+  background: var(--imx-signal);
 }
 
 .dash-kpi-sealed .dash-kpi-hint {
@@ -3303,7 +3227,11 @@ html[data-focus-session] body {
 }
 
 .dash-week-swatch-focus {
-  background: color-mix(in oklab, var(--imx-signal) 72%, var(--foreground));
+  background: var(--imx-chart);
+}
+
+.dash-week-swatch-today {
+  background: var(--imx-signal);
 }
 
 .dash-week-swatch-goal {

@@ -148,16 +148,16 @@ export function WeekFocusChart({
                 <Cell
                   key={day.date}
                   fill={
-                    day.is_today ? "var(--imx-signal)" : "var(--foreground)"
+                    day.is_today ? "var(--imx-signal)" : "var(--imx-chart)"
                   }
                   fillOpacity={
                     vacant
                       ? day.is_today
-                        ? 0.22
-                        : 0.1
+                        ? 0.25
+                        : 0.14
                       : day.is_today
-                        ? 0.92
-                        : 0.48
+                        ? 0.95
+                        : 0.7
                   }
                 />
               );
