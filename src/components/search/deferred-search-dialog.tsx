@@ -16,36 +16,20 @@ const SearchDialog = dynamic(
 );
 
 function SearchTriggers({
-  modKey,
   onOpen,
 }: {
-  modKey: string;
   onOpen: () => void;
 }) {
   return (
-    <>
-      <Button
-        variant="outline"
-        size="icon"
-        className="size-9 rounded-lg border-transparent bg-transparent shadow-none hover:bg-muted/70 sm:hidden"
-        aria-label="Search (⌘K or /)"
-        onClick={onOpen}
-      >
-        <Search className="size-4" />
-      </Button>
-      <Button
-        variant="outline"
-        className="search-trigger hidden h-9 w-56 justify-start gap-2 rounded-lg border-transparent bg-transparent text-muted-foreground shadow-none hover:bg-muted/70 sm:inline-flex"
-        aria-label="Search IMX (⌘K or /)"
-        onClick={onOpen}
-      >
-        <Search className="size-3.5 opacity-70" />
-        <span className="flex-1 truncate text-left text-sm">Search…</span>
-        <kbd className="pointer-events-none inline-flex h-5 items-center rounded border border-border/70 bg-muted/60 px-1.5 font-mono text-[10px] font-medium text-muted-foreground">
-          {modKey}K
-        </kbd>
-      </Button>
-    </>
+    <Button
+      variant="outline"
+      size="icon"
+      className="size-9 rounded-lg border-transparent bg-transparent shadow-none hover:bg-muted/70"
+      aria-label="Open search"
+      onClick={onOpen}
+    >
+      <Search className="size-4" />
+    </Button>
   );
 }
 
@@ -56,12 +40,6 @@ function SearchTriggers({
 export function DeferredSearchDialog() {
   const [ready, setReady] = useState(false);
   const [defaultOpen, setDefaultOpen] = useState(false);
-  const [modKey, setModKey] = useState("⌘");
-
-  useEffect(() => {
-    const isApple = /Mac|iPhone|iPad|iPod/.test(navigator.platform);
-    setModKey(isApple ? "⌘" : "Ctrl");
-  }, []);
 
   useEffect(() => {
     function activate() {
@@ -122,7 +100,6 @@ export function DeferredSearchDialog() {
   if (!ready) {
     return (
       <SearchTriggers
-        modKey={modKey}
         onOpen={() => {
           setDefaultOpen(true);
           setReady(true);
