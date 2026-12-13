@@ -18,7 +18,7 @@ export function QuickCaptureTrigger({
       variant="outline"
       size="icon"
       className={cn(
-        "size-8 shrink-0 rounded-md border-border/60 bg-background",
+        "size-9 shrink-0 rounded-lg border-transparent bg-transparent shadow-none hover:bg-muted/70",
         className,
       )}
       aria-label="Quick capture (C)"

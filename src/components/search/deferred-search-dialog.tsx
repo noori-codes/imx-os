@@ -27,7 +27,7 @@ function SearchTriggers({
       <Button
         variant="outline"
         size="icon"
-        className="size-8 rounded-md border-border/60 sm:hidden"
+        className="size-9 rounded-lg border-transparent bg-transparent shadow-none hover:bg-muted/70 sm:hidden"
         aria-label="Search (⌘K or /)"
         onClick={onOpen}
       >
@@ -35,7 +35,7 @@ function SearchTriggers({
       </Button>
       <Button
         variant="outline"
-        className="search-trigger hidden h-8 w-56 justify-start gap-2 rounded-md border-border/60 bg-background text-muted-foreground sm:inline-flex"
+        className="search-trigger hidden h-9 w-56 justify-start gap-2 rounded-lg border-transparent bg-transparent text-muted-foreground shadow-none hover:bg-muted/70 sm:inline-flex"
         aria-label="Search IMX (⌘K or /)"
         onClick={onOpen}
       >

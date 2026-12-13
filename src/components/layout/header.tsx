@@ -23,7 +23,7 @@ type HeaderProps = {
  */
 export function Header({ title, description, chrome = false }: HeaderProps) {
   return (
-    <header className="sticky top-0 z-10 flex h-12 items-center justify-between gap-3 border-b border-border/30 bg-background/55 px-4 backdrop-blur-xl supports-[backdrop-filter]:bg-background/40 md:px-6">
+    <header className="sticky top-0 z-10 mx-2 mt-2 mb-4 flex min-h-14 items-center justify-between gap-3 rounded-2xl border border-border/40 bg-background/75 px-4 py-2 shadow-sm backdrop-blur-xl supports-[backdrop-filter]:bg-background/60 md:mx-5 md:mt-4 md:mb-6 md:px-5">
       <div className="flex min-w-0 items-center gap-2.5">
         <Link
           href="/dashboard"
@@ -65,9 +65,16 @@ export function Header({ title, description, chrome = false }: HeaderProps) {
         </div>
       </div>
 
-      <div className="flex shrink-0 items-center gap-1.5">
-        <DeferredSearchDialog />
-        <QuickCaptureTrigger />
+      <div className="flex shrink-0 items-center gap-2">
+        <div
+          role="group"
+          aria-label="Search and capture"
+          className="flex items-center gap-1 rounded-xl border border-border/45 bg-card/45 p-1"
+        >
+          <DeferredSearchDialog />
+          <QuickCaptureTrigger />
+        </div>
+        <span className="h-6 w-px bg-border/60" aria-hidden="true" />
         <HeaderAccount />
       </div>
     </header>
