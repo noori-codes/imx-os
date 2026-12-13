@@ -4,33 +4,34 @@
 
 :root {
   /*
-   * IMX OS — clean graphite desk.
-   * True gray chrome (no tint). Ember accent only for live/today/focus.
+   * IMX OS — quiet editorial neutrals with indigo for interaction.
+   * Warm amber remains reserved for focus and streak moments.
    */
-  --background: #fafafa;
-  --foreground: #171717;
+  color-scheme: light;
+  --background: #fafaff;
+  --foreground: #1b1b2b;
   --card: #ffffff;
-  --card-foreground: #171717;
+  --card-foreground: #1b1b2b;
   --popover: #ffffff;
-  --popover-foreground: #171717;
-  --primary: #171717;
-  --primary-foreground: #fafafa;
-  --secondary: #f4f4f5;
-  --secondary-foreground: #171717;
-  --muted: #f4f4f5;
-  --muted-foreground: #737373;
-  --accent: #f4f4f5;
-  --accent-foreground: #171717;
+  --popover-foreground: #1b1b2b;
+  --primary: #5956d6;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f1f8;
+  --secondary-foreground: #26263b;
+  --muted: #f1f1f8;
+  --muted-foreground: #69697f;
+  --accent: #efefff;
+  --accent-foreground: #3936a8;
   --destructive: #dc2626;
-  --border: color-mix(in oklab, #171717 8%, transparent);
-  --input: color-mix(in oklab, #171717 10%, transparent);
-  --ring: #171717;
-  --sidebar: color-mix(in oklab, #ffffff 88%, transparent);
-  --sidebar-foreground: #171717;
-  --sidebar-accent: #f4f4f5;
-  --sidebar-accent-foreground: #171717;
-  --sidebar-border: color-mix(in oklab, #171717 8%, transparent);
-  --sidebar-ring: #171717;
+  --border: color-mix(in oklab, #282844 9%, transparent);
+  --input: color-mix(in oklab, #282844 12%, transparent);
+  --ring: #7774ed;
+  --sidebar: color-mix(in oklab, #ffffff 90%, transparent);
+  --sidebar-foreground: #29293d;
+  --sidebar-accent: color-mix(in oklab, var(--primary) 9%, #ffffff);
+  --sidebar-accent-foreground: #3936a8;
+  --sidebar-border: color-mix(in oklab, #282844 9%, transparent);
+  --sidebar-ring: #7774ed;
   --radius: 1rem;
 
   --imx-signal: #b45309;
@@ -73,7 +74,7 @@
   --page-gap: 1.25rem;
   --stage-gap: 1.25rem;
 
-  --app-backdrop: #f4f4f5;
+  --app-backdrop: #f3f3f9;
   --app-shell-bg: color-mix(in oklab, #ffffff 86%, transparent);
   --app-shell-border: color-mix(in oklab, #171717 8%, transparent);
   --app-shell-rim: color-mix(in oklab, #ffffff 90%, transparent);
@@ -950,42 +951,43 @@ html[data-sidebar-collapsed="true"] .imx-sidebar-slot {
 }
 
 .dark {
-  /* Graphite night — flat gray, no tint, ember only for live */
-  --background: #141415;
-  --foreground: #ededed;
-  --card: #19191b;
-  --card-foreground: #ededed;
-  --popover: #19191b;
-  --popover-foreground: #ededed;
-  --primary: #ededed;
-  --primary-foreground: #141415;
-  --secondary: #232325;
-  --secondary-foreground: #ededed;
-  --muted: #232325;
-  --muted-foreground: #85858b;
-  --accent: #232325;
-  --accent-foreground: #ededed;
-  --destructive: #e5484d;
-  --border: color-mix(in oklab, #ededed 8%, transparent);
-  --input: color-mix(in oklab, #ededed 10%, transparent);
-  --ring: #a1a1a6;
-  --sidebar: color-mix(in oklab, #0f0f10 88%, transparent);
-  --sidebar-foreground: #ededed;
-  --sidebar-accent: #232325;
-  --sidebar-accent-foreground: #ededed;
-  --sidebar-border: color-mix(in oklab, #ededed 8%, transparent);
-  --sidebar-ring: #a1a1a6;
+  color-scheme: dark;
+  /* Deep ink surfaces with cool indigo interaction states. */
+  --background: #11131b;
+  --foreground: #eeeefa;
+  --card: #181a25;
+  --card-foreground: #eeeefa;
+  --popover: #1c1e2b;
+  --popover-foreground: #eeeefa;
+  --primary: #aaa8ff;
+  --primary-foreground: #171724;
+  --secondary: #232532;
+  --secondary-foreground: #eeeefa;
+  --muted: #222430;
+  --muted-foreground: #a0a2b8;
+  --accent: #292b40;
+  --accent-foreground: #d7d5ff;
+  --destructive: #f16b75;
+  --border: color-mix(in oklab, #e5e5ff 9%, transparent);
+  --input: color-mix(in oklab, #e5e5ff 13%, transparent);
+  --ring: #aaa8ff;
+  --sidebar: color-mix(in oklab, #0e1018 94%, transparent);
+  --sidebar-foreground: #e4e5f2;
+  --sidebar-accent: color-mix(in oklab, var(--primary) 14%, #171925);
+  --sidebar-accent-foreground: #c3c0ff;
+  --sidebar-border: color-mix(in oklab, #e5e5ff 9%, transparent);
+  --sidebar-ring: #aaa8ff;
 
-  --imx-signal: #f0a05a;
+  --imx-signal: #ffb978;
   --imx-signal-soft: color-mix(in oklab, var(--imx-signal) 14%, transparent);
-  --imx-signal-fg: #1a1208;
-  --imx-chart: #a1a1a6;
+  --imx-signal-fg: #24170c;
+  --imx-chart: #b7b4ff;
   --imx-chart-soft: color-mix(in oklab, var(--imx-chart) 16%, transparent);
 
-  --cal-accent: #60a5fa;
+  --cal-accent: #8cb4ff;
   --cal-accent-soft: color-mix(in oklab, var(--cal-accent) 12%, transparent);
   --cal-event-bg: color-mix(in oklab, var(--cal-accent) 18%, transparent);
-  --cal-event-fg: #dbeafe;
+  --cal-event-fg: #dce8ff;
   --cal-task-bg: color-mix(in oklab, var(--foreground) 6%, transparent);
   --cal-task-fg: var(--foreground);
   --cal-journal-bg: color-mix(in oklab, var(--foreground) 4%, transparent);
@@ -993,17 +995,17 @@ html[data-sidebar-collapsed="true"] .imx-sidebar-slot {
   --cal-line: color-mix(in oklab, var(--foreground) 7%, transparent);
   --cal-line-strong: color-mix(in oklab, var(--foreground) 12%, transparent);
 
-  --activity-0: #232325;
-  --activity-1: #3f3f46;
-  --activity-2: #52525b;
-  --activity-3: #71717a;
-  --activity-4: #a1a1aa;
+  --activity-0: #232532;
+  --activity-1: #3a3c50;
+  --activity-2: #555770;
+  --activity-3: #777995;
+  --activity-4: #aaa8ff;
 
-  --surface: color-mix(in oklab, #ffffff 6%, transparent);
-  --surface-strong: color-mix(in oklab, #ffffff 9%, transparent);
-  --surface-float: color-mix(in oklab, #ffffff 12%, transparent);
-  --surface-border: color-mix(in oklab, #ededed 10%, transparent);
-  --surface-rim: color-mix(in oklab, #ffffff 10%, transparent);
+  --surface: color-mix(in oklab, #dadaff 5%, transparent);
+  --surface-strong: color-mix(in oklab, #dadaff 8%, transparent);
+  --surface-float: color-mix(in oklab, #dadaff 11%, transparent);
+  --surface-border: color-mix(in oklab, #e5e5ff 11%, transparent);
+  --surface-rim: color-mix(in oklab, #dadaff 9%, transparent);
   --surface-elev: color-mix(in oklab, #000000 45%, transparent);
   --surface-shadow:
     0 1px 0 var(--surface-rim),
@@ -1012,10 +1014,10 @@ html[data-sidebar-collapsed="true"] .imx-sidebar-slot {
     0 1px 0 var(--surface-rim),
     0 14px 36px -14px var(--surface-elev);
 
-  --app-backdrop: #0f0f10;
-  --app-shell-bg: color-mix(in oklab, #19191b 90%, transparent);
-  --app-shell-border: color-mix(in oklab, #ededed 10%, transparent);
-  --app-shell-rim: color-mix(in oklab, #ffffff 10%, transparent);
+  --app-backdrop: #0c0e15;
+  --app-shell-bg: color-mix(in oklab, #171925 94%, transparent);
+  --app-shell-border: color-mix(in oklab, #e5e5ff 10%, transparent);
+  --app-shell-rim: color-mix(in oklab, #dadaff 9%, transparent);
   --app-shell-blur: 16px;
   --app-shell-shadow:
     0 1px 0 var(--app-shell-rim),

@@ -784,7 +784,7 @@ export function SettingsHub({
                 className={cn(
                   "flex items-center gap-3 rounded-xl border px-3.5 py-3 text-left transition-colors",
                   active
-                    ? "border-foreground/30 bg-foreground text-background dark:border-foreground/25 dark:bg-foreground/12 dark:text-foreground"
+                    ? "border-primary/40 bg-primary text-primary-foreground dark:border-primary/40"
                     : "border-border/50 bg-muted/30 text-foreground hover:bg-muted/50",
                 )}
               >
